@@ -8,173 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #f3efe6;
-    --paper-2: #e9e3d6;
-    --ink: #1c1b18;
-    --ink-soft: #5a564d;
-    --rule: #1c1b18;
-    --accent: #8f2a1c;
-    --sq-light: #e6dcc8;
-    --sq-dark: #a89a7e;
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-
-  /* Placeholders: data still to be filled in. Delete this rule once done. */
-  .todo { background: #fff2a8; outline: 1px dashed #b39b00; padding: 0 3px; }
-
-  /* ---------- Masthead ---------- */
-  .masthead { border-bottom: 3px double var(--rule); padding: 20px 0 14px; }
-  .masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
-  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
-  .brand small { font-weight: 400; font-size: 15px; color: var(--ink-soft); margin-left: 6px; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
-  nav a { text-decoration: none; }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 56px 0 64px; border-bottom: 1px solid var(--rule); color: var(--paper); background: #2b2925; }
-  .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-  /* Darken the left side, where the text sits, more than the right. */
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgba(20,19,17,.82) 0%, rgba(20,19,17,.62) 55%, rgba(20,19,17,.35) 100%); }
-  @media (max-width: 859px) { .hero::before { background: rgba(20,19,17,.72); } }
-  .hero .kicker { color: #f0b9a8; }
-  .hero h1 span { color: #d9d2c3; }
-  .hero .btn { border-color: var(--paper); }
-  .hero .btn.primary { background: var(--paper); color: var(--ink); }
-  .hero .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-  .hero .btn:not(.primary):hover { color: #f0b9a8; border-color: #f0b9a8; }
-  .hero .sq { color: var(--ink); }
-  .hero .board-frame { border-color: var(--paper); box-shadow: 0 0 0 6px rgba(243,239,230,.08); }
-  .hero .coord, .hero figcaption { color: #d9d2c3; }
-  .hero figcaption b { color: var(--paper); }
-  .hero-credit { position: absolute; right: 16px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: rgba(243,239,230,.7); margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .hero-bg { display: none; } .hero { background: #2b2925 url("media/plaza-dron.jpg") center / cover; } }
-  .hero .wrap { display: grid; gap: 40px; }
-  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
-  .kicker { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 14px; }
-  h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.02; letter-spacing: -0.025em; font-weight: 800; margin: 0 0 18px; }
-  h1 span { display: block; font-weight: 400; font-style: italic; font-size: 0.5em; letter-spacing: -0.01em; color: var(--ink-soft); margin-top: 10px; }
-  .lead { font-size: 20px; max-width: 34em; margin: 0 0 24px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; font-family: var(--mono); font-size: 14px; padding: 10px 16px; border: 1.5px solid var(--ink); text-decoration: none; }
-  .btn.primary { background: var(--ink); color: var(--paper); }
-  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-
-  /* ---------- Board ---------- */
-  figure.board { margin: 0; justify-self: center; width: min(100%, 400px); }
-  .grid { display: grid; grid-template-columns: 18px repeat(8, 1fr); border: 0; }
-  .sq { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: clamp(24px, 7.2vw, 38px); line-height: 1; font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", serif; }
-  .sq.l { background: var(--sq-light); }
-  .sq.d { background: var(--sq-dark); }
-  .coord { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; }
-  .files { display: grid; grid-template-columns: 18px repeat(8, 1fr); margin-top: 4px; }
-  .board-frame { border: 1.5px solid var(--ink); padding: 0; }
-  figcaption { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
-  figcaption b { color: var(--ink); font-weight: 500; }
-
-  /* ---------- Sections ---------- */
-  section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
-  .sec-head { display: grid; gap: 4px; margin-bottom: 28px; align-content: start; }
-  @media (min-width: 860px) { .sec-grid { display: grid; grid-template-columns: 240px 1fr; gap: 40px; } .sec-head { margin-bottom: 0; } }
-  .move { font-family: var(--mono); font-size: 14px; color: var(--accent); }
-  h2 { font-size: 34px; line-height: 1.1; margin: 0; letter-spacing: -0.015em; }
-  h2 + .es { font-style: italic; color: var(--ink-soft); font-size: 17px; }
-  p { margin: 0 0 1em; max-width: 38em; }
-
-  .facts { display: grid; gap: 0; border-top: 1px solid var(--rule); margin-top: 8px; }
-  .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid #cfc7b6; }
-  .facts dt { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding-top: 3px; }
-  .facts dd { margin: 0; }
-
-  /* Scoresheet-style calendar */
-  .sheet { width: 100%; border-collapse: collapse; font-size: 16px; background: #fbf9f4; border: 1.5px solid var(--ink); }
-  .sheet caption { text-align: left; font-family: var(--mono); font-size: 13px; color: var(--ink-soft); padding-bottom: 8px; }
-  .sheet th, .sheet td { border: 1px solid #bdb4a2; padding: 10px 12px; text-align: left; vertical-align: top; }
-  .sheet th { font-family: var(--mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; background: var(--paper-2); }
-  .sheet td:first-child { font-family: var(--mono); white-space: nowrap; width: 1%; }
-  .table-scroll { overflow-x: auto; }
-
-  /* History */
-  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #cfc7b6; }
-  .timeline .yr { font-family: var(--mono); font-weight: 500; }
-
-  /* Tournaments */
-  .tourneys { display: grid; gap: 0; border-top: 1px solid var(--rule); }
-  .tourney { display: grid; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid #cfc7b6; }
-  @media (min-width: 720px) { .tourney { grid-template-columns: 1fr 220px; } }
-  .tourney h3 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
-  .tourney p { margin: 0 0 6px; }
-  .tourney .meta { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
-  .tourney .meta b { color: var(--ink); font-weight: 500; }
-  .tag { display: inline-block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid var(--ink); padding: 1px 6px; margin-bottom: 8px; }
-  .tag.open { background: var(--ink); color: var(--paper); }
-
-  /* Photos (masonry via CSS columns) */
-  .photos { columns: 2 160px; column-gap: 12px; }
-  @media (min-width: 720px) { .photos { columns: 3; } }
-  .photos figure { margin: 0 0 12px; break-inside: avoid; }
-  .photos button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .photos img { display: block; width: 100%; height: auto; background: var(--paper-2); border: 1px solid #bdb4a2; }
-  .photos figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
-
-  .sub { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
-  .es-inline { color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
-  .sub-h { font-size: 22px; margin: 40px 0 14px; letter-spacing: -0.01em; }
-  .photos button:hover img { opacity: .88; }
-  dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
-  dialog.lightbox::backdrop { background: rgba(20,19,17,.92); }
-  dialog.lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; }
-  .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #e9e3d6; font-family: var(--mono); font-size: 13px; padding-top: 8px; }
-  .lb-bar button { background: none; border: 1px solid #e9e3d6; color: #e9e3d6; font: inherit; padding: 6px 12px; cursor: pointer; }
-  .videos { display: grid; gap: 14px; }
-  @media (min-width: 720px) { .videos { grid-template-columns: repeat(2, 1fr); } .videos .wide { grid-column: span 2; } }
-  .videos video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1c1b18; border: 1px solid #bdb4a2; }
-  .videos iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #bdb4a2; background: var(--paper-2); }
-
-  .note { font-size: 15px; color: var(--ink-soft); }
-
-  /* Footer */
-  footer { padding: 40px 0 56px; font-size: 16px; }
-  footer .wrap { display: grid; gap: 28px; }
-  @media (min-width: 720px) { footer .wrap { grid-template-columns: 1fr 1fr 1fr; } }
-  footer h3 { font-family: var(--mono); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 8px; color: var(--ink-soft); }
-  footer p { margin: 0 0 4px; }
-  .colophon { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-top: 32px; }
-</style>
+<link rel="stylesheet" href="styles.css">
+<script src="js/board.js" defer></script>
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap">
-    <a class="brand" href="#">ZKE Xake Taldea <small>Zarautz</small></a>
+    <a class="brand" href="index.html">ZKE Xake Taldea <small>Zarautz</small></a>
     <nav aria-label="Nagusia">
-      <a href="#kluba">Kluba</a>
-      <a href="#noiz">Noiz eta non</a>
-      <a href="#egutegia">Egutegia</a>
-      <a href="#txapelketak">Txapelketak</a>
-      <a href="#eskola">Eskola</a>
-      <a href="#argazkiak">Argazkiak</a>
-      <a href="#historia">Historia</a>
+      <a href="index.html" aria-current="page">Kluba</a>
+      <a href="egutegia.html">Egutegia</a>
+      <a href="eskola.html">Eskola</a>
+      <a href="argazkiak.html">Argazkiak</a>
+      <a href="historia.html">Historia</a>
       <a href="#harremanak">Harremanak</a>
     </nav>
   </div>
@@ -193,7 +40,7 @@
         <p class="lead">Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.</p>
         <div class="actions">
           <a class="btn primary" href="#noiz">Ven a jugar</a>
-          <a class="btn" href="#eskola">Escuela</a>
+          <a class="btn" href="eskola.html">Escuela</a>
         </div>
       </div>
 
@@ -239,7 +86,7 @@
             <span class="todo">[Local y dirección]</span>, Zarautz
           </dd></div>
           <div><dt>Juego libre</dt><dd><span class="todo">[Días y horario, p. ej. viernes 19:00–21:30]</span></dd></div>
-          <div><dt>Liga</dt><dd>Las partidas de equipo en casa se juegan en el mismo local. Fechas en el <a href="#egutegia">calendario</a>.</dd></div>
+          <div><dt>Liga</dt><dd>Las partidas de equipo en casa se juegan en el mismo local. Fechas en el <a href="egutegia.html">calendario</a>.</dd></div>
           <div><dt>Cuota</dt><dd><span class="todo">[Cuota anual / licencia federativa]</span></dd></div>
         </dl>
         <p class="note" style="margin-top:16px">La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.</p>
@@ -247,144 +94,22 @@
     </div>
   </section>
 
-  <section id="egutegia">
+  <section id="gehiago">
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">3.</span>
-        <h2>Egutegia</h2>
-        <span class="es">Calendario</span>
+        <h2>Gehiago</h2>
+        <span class="es">Más</span>
       </div>
-      <div class="table-scroll">
-        <table class="sheet">
-          <caption>Denboraldia / Temporada 2026–27</caption>
-          <thead>
-            <tr><th>Data</th><th>Zer</th><th>Non</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="todo">[dd.mm]</span></td><td><span class="todo">[Liga guipuzcoana, ronda 1: ZKE – rival]</span></td><td><span class="todo">[Lugar]</span></td></tr>
-            <tr><td><span class="todo">[dd.mm]</span></td><td><span class="todo">[Torneo rápido infantil]</span></td><td><span class="todo">[Lugar]</span></td></tr>
-            <tr><td><span class="todo">[dd.mm]</span></td><td><span class="todo">[…]</span></td><td><span class="todo">[…]</span></td></tr>
-          </tbody>
-        </table>
-        <p class="note" style="margin-top:12px">Clasificaciones y emparejamientos de la liga: <a href="https://www.fgajedrez.org/" rel="noopener">Federación Guipuzcoana de Ajedrez</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="txapelketak">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <span class="move">4.</span>
-        <h2>Txapelketak</h2>
-        <span class="es">Torneos</span>
-      </div>
-      <div>
-        <p>Torneos que organiza el club. Las bases y la inscripción se publican aquí unas semanas antes de cada uno.</p>
-        <div class="tourneys">
-          <article class="tourney">
-            <div>
-              <span class="tag">Txikienak · Infantil</span>
-              <h3>Xake Txapelketa Azkarra</h3>
-              <p>Torneo de partidas rápidas para los más pequeños de casa. Sin necesidad de licencia federativa.</p>
-            </div>
-            <div class="meta">
-              <b>Lekua</b><br>ZKEren egoitza, Musika Plaza<br>
-              <b>Data</b><br><span class="todo">[fecha]</span><br>
-              <b>Erritmoa</b><br><span class="todo">[p. ej. 10+5]</span>
-            </div>
-          </article>
-          <article class="tourney">
-            <div>
-              <span class="tag open">Irekia · Abierto</span>
-              <h3><span class="todo">[Nombre del torneo]</span></h3>
-              <p><span class="todo">[Descripción breve: quién puede jugar, sistema suizo, rondas…]</span></p>
-            </div>
-            <div class="meta">
-              <b>Lekua</b><br><span class="todo">[lugar]</span><br>
-              <b>Data</b><br><span class="todo">[fecha]</span><br>
-              <b>Izen-ematea</b><br><span class="todo">[enlace / precio]</span>
-            </div>
-          </article>
-        </div>
-        <p class="note" style="margin-top:12px">Resultados de ediciones anteriores: <span class="todo">[enlace a chess-results o al blog]</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="eskola">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <span class="move">5.</span>
-        <h2>Eskola</h2>
-        <span class="es">Escuela</span>
-      </div>
-      <div>
-        <p>Clases para chavales de todos los niveles, desde aprender cómo se mueve el caballo hasta preparar su primer torneo federado. Los que quieren competir entran en el equipo del club en la liga guipuzcoana.</p>
-        <dl class="facts">
-          <div><dt>Adinak</dt><dd><span class="todo">[Edades]</span></dd></div>
-          <div><dt>Ordutegia</dt><dd><span class="todo">[Días y horario]</span></dd></div>
-          <div><dt>Prezioa</dt><dd><span class="todo">[Precio por curso]</span></dd></div>
-          <div><dt>Izen-ematea</dt><dd><span class="todo">[Cómo apuntarse]</span></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="argazkiak">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <span class="move">6.</span>
-        <h2>Argazkiak</h2>
-        <span class="es">Fotos y vídeos</span>
-      </div>
-      <div>
-        <p class="sub">Txapelketa · 2026ko ekainaren 20a <span class="es-inline">/ Torneo del 20 de junio de 2026</span></p>
-        <div class="photos" id="photos"></div>
-        <p class="note" style="margin-top:12px"><a href="https://drive.google.com/drive/folders/1IGlVlcMXacN4TMegos2ICnHF9ruaHMvC" rel="noopener">Argazki guztiak ikusi · Ver todas las fotos</a></p>
-
-        <h3 class="sub-h">Bideoak <span class="es-inline">/ Vídeos</span></h3>
-        <div class="videos" id="videos">
-          <video class="wide" controls preload="none" playsinline poster="media/mesas-osmo.jpg">
-            <source src="media/mesas-osmo.mp4" type="video/mp4">
-            <a href="media/mesas-osmo.mp4">Bideoa deskargatu · Descargar vídeo</a>
-          </video>
-        </div>
-        <p class="note" style="margin-top:12px">
-          <a href="https://drive.google.com/drive/folders/1VwtQJGPfuPmAaU2UfkpxmcyaIBEulP3D" rel="noopener">Dron</a> ·
-          <a href="https://drive.google.com/drive/folders/1BFjtfBGkDCzmgFnTK5gfqhJnH8vkAqmZ" rel="noopener">Aretoan · En la sala</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="historia">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <span class="move">7.</span>
-        <h2>Historia</h2>
-        <span class="es">Algunas fechas</span>
-      </div>
-      <ol class="timeline">
-        <li><span class="yr">1944</span><span>Se funda el Club Deportivo Zarauz, hoy Zarautz Kirol Elkartea.</span></li>
-        <li><span class="yr">1945</span><span>Nace la sección de ajedrez.</span></li>
-        <li><span class="yr">2015</span><span>Taller de ajedrez y matemáticas con la asociación Zarautz On, como cierre del curso de la escuela.</span></li>
-        <li><span class="yr">2016</span><span>El club disputa la Copa de Euskadi.</span></li>
-        <li><span class="yr">2018</span><span>Zarautz gana el XXXIV Torneo Eibarko Hiria por equipos, con 43 puntos y medio punto por delante de Fomento Cultural de Errenteria.</span></li>
-        <li><span class="yr todo">[año]</span><span class="todo">[Añadir otros hitos]</span></li>
-      </ol>
+      <nav class="more" aria-label="Orriak">
+        <a href="egutegia.html"><b>Egutegia eta txapelketak</b><i>→</i></a>
+        <a href="eskola.html"><b>Eskola</b><i>→</i></a>
+        <a href="argazkiak.html"><b>Argazkiak eta bideoak</b><i>→</i></a>
+        <a href="historia.html"><b>Historia</b><i>→</i></a>
+      </nav>
     </div>
   </section>
 </main>
-
-<dialog class="lightbox" id="lightbox" aria-label="Argazkia">
-  <img id="lb-img" alt="">
-  <div class="lb-bar">
-    <button type="button" data-lb="prev" aria-label="Aurrekoa">←</button>
-    <span id="lb-count"></span>
-    <button type="button" data-lb="close">Itxi</button>
-    <button type="button" data-lb="next" aria-label="Hurrengoa">→</button>
-  </div>
-</dialog>
 
 <footer id="harremanak">
   <div class="wrap">
@@ -408,193 +133,5 @@
     <p class="colophon">Zarauzko Kirol Elkartea · Xake saila</p>
   </div>
 </footer>
-
-<script>
-  // Position shown on the board (FEN, piece placement only).
-  const FEN = "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R";
-
-  const GLYPHS = {
-    K: "\u2654", Q: "\u2655", R: "\u2656", B: "\u2657", N: "\u2658", P: "\u2659",
-    k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F",
-  };
-  const TEXT_STYLE = "\uFE0E"; // stop iOS from rendering pieces as emoji
-
-  function renderBoard(fen, el) {
-    const rows = fen.split("/");
-    rows.forEach((row, r) => {
-      const rank = document.createElement("span");
-      rank.className = "coord";
-      rank.textContent = 8 - r;
-      rank.setAttribute("aria-hidden", "true");
-      el.appendChild(rank);
-
-      let file = 0;
-      for (const ch of row) {
-        const empty = Number(ch);
-        const count = empty || 1;
-        for (let i = 0; i < count; i++) {
-          const sq = document.createElement("span");
-          sq.className = "sq " + ((r + file) % 2 === 0 ? "l" : "d");
-          if (!empty) sq.textContent = GLYPHS[ch] + TEXT_STYLE;
-          el.appendChild(sq);
-          file++;
-        }
-      }
-    });
-  }
-
-  renderBoard(FEN, document.getElementById("board"));
-
-  // Photos live in /fotos: "<name>-sm.jpg" (800px) for the grid, "<name>.jpg" (1600px) for the lightbox.
-  // Developed from the CR2 originals, EXIF/GPS stripped.
-  const PHOTOS = [
-    {
-      "f": "zke-2026-3176",
-      "alt": "Dos jugadoras se dan la mano antes de empezar la partida",
-      "w": 800,
-      "h": 533
-    },
-    {
-      "f": "zke-2026-3165",
-      "alt": "Un niño piensa su jugada con la mano en la barbilla",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3161",
-      "alt": "Jugador moviendo una pieza junto al reloj",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3183",
-      "alt": "Varias mesas de partidas en la plaza",
-      "w": 800,
-      "h": 533
-    },
-    {
-      "f": "zke-2026-3155",
-      "alt": "Jugadora concentrada frente al tablero",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3169",
-      "alt": "Joven jugador pensando la siguiente jugada",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3180",
-      "alt": "Dos jugadoras analizando la posición",
-      "w": 800,
-      "h": 533
-    },
-    {
-      "f": "zke-2026-3153",
-      "alt": "Niño concentrado con la mano en la frente",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3184",
-      "alt": "Partidas simultáneas de niños y adultos",
-      "w": 800,
-      "h": 533
-    },
-    {
-      "f": "zke-2026-3171",
-      "alt": "Jugador mirando el tablero",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3181",
-      "alt": "Mesas del torneo al aire libre",
-      "w": 800,
-      "h": 533
-    },
-    {
-      "f": "zke-2026-3157",
-      "alt": "Jugador en plena partida con otras mesas detrás",
-      "w": 533,
-      "h": 800
-    },
-    {
-      "f": "zke-2026-3190",
-      "alt": "Jugador estudiando la posición",
-      "w": 533,
-      "h": 800
-    }
-  ];
-
-  // Videos are still embedded from the club's shared Google Drive folder.
-  const VIDEO_IDS = [
-    { id: "1JefqI3km-fV_OO8Vzk2C5wSvzsycizRT" },             // drone
-    { id: "1ApGYviutPGl_Hrr6l4-K0AmfV6TqUGtd" },             // Osmo Pocket
-  ];
-
-  function renderPhotos(list, el) {
-    list.forEach((p, i) => {
-      const fig = document.createElement("figure");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.addEventListener("click", () => openLightbox(i));
-      const img = document.createElement("img");
-      img.src = `fotos/${p.f}-sm.jpg`;
-      img.alt = p.alt;
-      img.width = p.w;
-      img.height = p.h;
-      img.loading = "lazy";
-      img.decoding = "async";
-      btn.appendChild(img);
-      fig.appendChild(btn);
-      el.appendChild(fig);
-    });
-  }
-
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
-  const lbCount = document.getElementById("lb-count");
-  let lbIndex = 0;
-
-  function showPhoto(i) {
-    lbIndex = (i + PHOTOS.length) % PHOTOS.length;
-    const p = PHOTOS[lbIndex];
-    lbImg.src = `fotos/${p.f}.jpg`;
-    lbImg.alt = p.alt;
-    lbCount.textContent = `${lbIndex + 1} / ${PHOTOS.length}`;
-  }
-  function openLightbox(i) { showPhoto(i); lb.showModal(); }
-
-  lb.addEventListener("click", (e) => {
-    const action = e.target.dataset.lb;
-    if (action === "prev") showPhoto(lbIndex - 1);
-    else if (action === "next") showPhoto(lbIndex + 1);
-    else if (action === "close" || e.target === lb) lb.close();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!lb.open) return;
-    if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
-    if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
-  });
-
-  function renderVideos(list, el) {
-    list.forEach(({ id, wide }) => {
-      const f = document.createElement("iframe");
-      f.src = `https://drive.google.com/file/d/${id}/preview`;
-      f.loading = "lazy";
-      f.allow = "autoplay; fullscreen";
-      f.allowFullscreen = true;
-      f.title = "Bideoa · Vídeo del torneo";
-      if (wide) f.className = "wide";
-      el.appendChild(f);
-    });
-  }
-
-  renderPhotos(PHOTOS, document.getElementById("photos"));
-  renderVideos(VIDEO_IDS, document.getElementById("videos"));
-
-</script>
 </body>
 </html>
