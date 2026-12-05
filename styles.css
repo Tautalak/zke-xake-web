@@ -192,7 +192,5 @@ main > section:first-child { padding-top: 48px; }
 
 /* Full-bleed band with background video (home, "Giroa"): full width, native 16:9, no crop */
 .band { position: relative; overflow: hidden; background: #1c1b18; aspect-ratio: 16 / 9; width: 100%; border-bottom: 1px solid var(--rule); }
-@media (min-width: 1600px) { .band { aspect-ratio: auto; height: 900px; } } /* cap height on very wide screens */
 .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero .bg-video { z-index: -2; }
-.band .bg-toggle { top: 12px; bottom: auto; }
