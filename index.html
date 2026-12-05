@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="js/board.js" defer></script>
-<script src="js/hero.js" defer></script>
+<script src="js/bg-video.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,9 +65,9 @@
 
 <main id="main">
   <div class="hero">
-    <!-- Source is attached by js/hero.js, so visitors with reduced motion or data saver only get the poster. -->
-    <video class="hero-bg" muted loop playsinline preload="none" poster="media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="media/plaza-dron.mp4"></video>
-    <button type="button" class="hero-toggle" hidden aria-pressed="false">Gelditu · Pausa</button>
+    <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
+    <video class="hero-bg bg-video" muted loop playsinline preload="none" poster="media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="media/plaza-dron.mp4"></video>
+    <button type="button" class="hero-toggle bg-toggle" hidden aria-pressed="false">Gelditu · Pausa</button>
     <p class="hero-credit">2026ko ekainaren 20ko txapelketa, airetik</p>
     <div class="wrap">
       <div>
@@ -133,19 +133,19 @@
     </div>
   </section>
 
-  <section id="giroa">
+  <section id="giroa" class="band">
+    <!-- Source attached by js/bg-video.js (skipped with reduced motion / data saver). -->
+    <video class="bg-video" muted loop playsinline preload="none" poster="media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="media/mesas-fondo.mp4"></video>
+    <button type="button" class="bg-toggle" hidden aria-pressed="false">Gelditu · Pausa</button>
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">3.</span>
         <h2>Giroa</h2>
         <span class="es">El ambiente</span>
       </div>
-      <div>
-        <video class="home-video" controls preload="none" playsinline poster="media/mesas-osmo.jpg">
-          <source src="media/mesas-osmo.mp4" type="video/mp4">
-          <a href="media/mesas-osmo.mp4">Bideoa deskargatu · Descargar vídeo</a>
-        </video>
-        <p class="note" style="margin-top:10px">Mesas del torneo del 20 de junio de 2026. Más fotos y vídeos en <a href="txapelketak.html#argazkiak">Txapelketak</a>.</p>
+      <div class="band-text">
+        <p>Así fue el torneo del 20 de junio de 2026 en la plaza: mesas llenas, de los más txikis a los veteranos.</p>
+        <p><a class="btn" href="txapelketak.html#argazkiak">Argazkiak eta bideoak · Fotos y vídeos</a></p>
       </div>
     </div>
   </section>

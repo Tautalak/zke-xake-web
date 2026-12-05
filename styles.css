@@ -55,8 +55,8 @@ nav a { text-decoration: none; }
 .hero .board-frame { border-color: var(--paper); box-shadow: 0 0 0 6px rgba(243,239,230,.08); }
 .hero .coord, .hero figcaption { color: #d9d2c3; }
 .hero figcaption b { color: var(--paper); }
-.hero-toggle { position: absolute; left: 16px; bottom: 10px; z-index: 1; font-family: var(--mono); font-size: 11px; color: var(--paper); background: rgba(20,19,17,.5); border: 1px solid rgba(243,239,230,.6); padding: 4px 8px; cursor: pointer; }
-.hero-toggle:hover { border-color: var(--paper); }
+.bg-toggle { position: absolute; left: 16px; bottom: 10px; z-index: 1; font-family: var(--mono); font-size: 11px; color: var(--paper); background: rgba(20,19,17,.5); border: 1px solid rgba(243,239,230,.6); padding: 4px 8px; cursor: pointer; }
+.bg-toggle:hover { border-color: var(--paper); }
 .hero-credit { position: absolute; right: 16px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: rgba(243,239,230,.7); margin: 0; }
 
 .hero .wrap { display: grid; gap: 40px; }
@@ -189,4 +189,19 @@ main > section:first-child { padding-top: 48px; }
 .teaser i { font-style: normal; font-family: var(--mono); font-size: 14px; }
 .teaser:hover { border-color: var(--accent); }
 .teaser:hover i { color: var(--accent); }
-.home-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1c1b18; border: 1px solid #bdb4a2; }
+
+/* Full-bleed band with background video (home, "Giroa") */
+.band { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); background: #2b2925;
+  min-height: min(72vh, 600px); display: flex; align-items: flex-end; padding: 72px 0 56px; }
+.band > .wrap { width: 100%; }
+.bg-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.band::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(20,19,17,.2) 0%, rgba(20,19,17,.65) 50%, rgba(20,19,17,.9) 100%); }
+.band h2 { color: var(--paper); }
+.band .es, .band h2 + .es { color: #d9d2c3; }
+.band .move { color: #f0b9a8; }
+.band-text p { font-size: 20px; max-width: 30em; }
+.band .btn { border-color: var(--paper); color: var(--paper); }
+.band .btn:hover { color: #f0b9a8; border-color: #f0b9a8; }
+.band .bg-toggle { top: 12px; bottom: auto; }
+.band :focus-visible { outline-color: #f0b9a8; }
