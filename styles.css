@@ -167,3 +167,14 @@ main > section:first-child { padding-top: 48px; }
 .sponsors img { max-width: 100%; max-height: 64px; height: auto; }
 .show-more { margin-top: 4px; background: none; cursor: pointer; color: var(--ink); }
 .show-more:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Tautalak Series (featured monthly tournament) */
+.series { border: 1.5px solid var(--ink); background: #fbf9f4; padding: 24px; margin: 8px 0 32px; }
+@media (min-width: 720px) { .series { padding: 28px 32px; } }
+.series-title { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; letter-spacing: -0.02em; margin: 4px 0 2px; }
+.series-ed { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin: 0 0 16px; }
+.formats { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.formats li { border: 1px solid #bdb4a2; padding: 10px 12px; background: var(--paper); }
+.formats b { display: block; font-size: 17px; }
+.formats span { display: block; font-size: 14px; color: var(--ink-soft); font-style: italic; }
+.series .facts { margin-top: 0; }
