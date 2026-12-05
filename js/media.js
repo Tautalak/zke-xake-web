@@ -132,6 +132,22 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
 });
 
+// Show only the first `visible` photos; a button reveals the rest. The lightbox still cycles through all.
+function collapseGallery(el, visible) {
+  const hidden = [...el.children].slice(visible);
+  if (!hidden.length) return;
+  hidden.forEach((fig) => (fig.hidden = true));
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn show-more";
+  btn.textContent = `Argazki guztiak ikusi (${el.children.length}) · Ver todas`;
+  btn.addEventListener("click", () => {
+    hidden.forEach((fig) => (fig.hidden = false));
+    btn.remove();
+  });
+  el.after(btn);
+}
+
 function renderVideos(list, el) {
   list.forEach(({ id, wide }) => {
     const f = document.createElement("iframe");
@@ -146,4 +162,5 @@ function renderVideos(list, el) {
 }
 
 renderPhotos(PHOTOS, document.getElementById("photos"));
+collapseGallery(document.getElementById("photos"), 6);
 renderVideos(VIDEO_IDS, document.getElementById("videos"));
