@@ -33,6 +33,13 @@ a:hover { color: var(--accent); }
 /* ---------- Masthead ---------- */
 .masthead { border-bottom: 3px double var(--rule); padding: 20px 0 14px; }
 .masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+/* Mobile: brand + language switch on the first row, main nav below. Desktop: switch goes last, top right. */
+.main-nav { width: 100%; }
+@media (min-width: 860px) { .main-nav { width: auto; margin-left: auto; } .lang { order: 3; } }
+.lang { display: flex; align-items: center; gap: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; border: 1px solid var(--ink); }
+.lang > * { padding: 3px 8px; text-decoration: none; line-height: 1.4; }
+.lang [aria-current] { background: var(--ink); color: var(--paper); }
+.lang a:hover { color: var(--accent); }
 .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
 .brand small { font-weight: 400; font-size: 15px; color: var(--ink-soft); margin-left: 6px; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }

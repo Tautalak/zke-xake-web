@@ -2,27 +2,30 @@
 
 Static website for the chess section of Zarautz Kirol Elkartea (Zarautz, Gipuzkoa).
 
-Plain HTML/CSS/JS, no build step, no dependencies besides Google Fonts.
+Plain HTML/CSS/JS. The HTML pages are **generated** by `build.mjs` (Node ≥ 18, no dependencies) in two languages:
+
+- Basque (default) at the root: `/`, `/kluba.html`, …
+- Spanish under `/es/`: `/es/`, `/es/kluba.html`, …
+
+A language switch (top right) links each page to the same page in the other language. Pages carry `hreflang` alternates, and `sitemap.xml` lists both versions.
 
 ```
-index.html         Hasiera: hero, when & where, links to other pages
-txapelketak.html   Tautalak Series (monthly tournament)
-kluba.html         the club + history timeline
-eskola.html        chess school
-babesleak.html     sponsors
-harremana.html     contact
+build.mjs          content (both languages) + layout -> generates all HTML, 404.html and sitemap.xml
+index.html …       generated Basque pages (do not edit by hand)
+es/*.html          generated Spanish pages (do not edit by hand)
 styles.css         shared styles
 js/board.js        hero board diagram (home only)
-js/bg-video.js     background video loader + pause buttons (home only)
-fotos/             tournament photos, two sizes each (one used on home; the gallery was removed, see git history)
+js/bg-video.js     background video loader + pause button (home only)
+fotos/             tournament photos, two sizes each
 media/             background videos (hero, Giroa) and posters
-404.html           GitHub Pages not-found page (root-absolute URLs)
-sitemap.xml        page list for search engines
-robots.txt
-favicon.svg
+robots.txt, favicon.svg
 ```
 
-The header and footer are repeated in each HTML file. When changing them, update all six pages.
+### Workflow
+
+1. Edit text in `build.mjs` (each page has an `eu` and an `es` block; shared strings are in `T`).
+2. Run `node build.mjs`.
+3. Commit the generated files and push. GitHub Pages serves them as they are.
 
 ## Local preview
 
@@ -34,9 +37,9 @@ npx serve .
 
 ## Editing content
 
-- **Pending data** is wrapped in `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
-- **Sponsors**: one `<li>` per sponsor in `babesleak.html`; logos go in `babesleak/`.
-- **Board diagram**: change `FEN` in `js/board.js` and the `<figcaption>` in `index.html`.
+- **Pending data** is written as `todo("…")` in `build.mjs` and rendered as `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
+- **Sponsors**: the `babesleak` page in `build.mjs`; logos go in `babesleak/`.
+- **Board diagram**: change `FEN` in `js/board.js` and `moves`/`boardCaption` in the `index` page of `build.mjs`.
 - **Photos**: JPGs in `fotos/`, two sizes each: `<name>-sm.jpg` (800px) and `<name>.jpg` (1600px). Strip EXIF/GPS before adding new ones.
 
 ## Known limitations
@@ -48,6 +51,6 @@ Any static host works (GitHub Pages, Vercel, Netlify). For GitHub Pages: Setting
 
 ## Notes
 
-- The site URL `https://tautalak.github.io/zke-xake-web/` is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD on `index.html` and the links in `404.html`. Update them all if the site moves to its own domain.
+- The site URL `https://tautalak.github.io/zke-xake-web/` is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD and `404.html`. All of them come from `SITE` and `BASE_PATH` in `build.mjs`. Update them all if the site moves to its own domain.
 - Background videos (hero, ambience band) are attached by `js/bg-video.js` when they scroll into view and only when the visitor has not enabled reduced motion or data saver; otherwise only the poster image is shown.
-- CSS and JS are referenced with a `?v=YYYYMMDDx` suffix so browsers fetch the new version after a deploy. Bump it in every HTML file when you change `styles.css` or anything in `js/`.
+- CSS and JS are referenced with a `?v=` suffix (constant `V` in `build.mjs`) so browsers fetch the new version after a deploy. Bump it when you change `styles.css` or anything in `js/`, then rebuild.

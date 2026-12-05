@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZKE Xake Taldea · Ajedrez en Zarautz</title>
+<meta name="description" content="Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes, de 7 a 99 años.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tautalak.github.io/zke-xake-web/es/">
+<link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/">
+<link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/">
+<link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZKE Xake Taldea">
+<meta property="og:title" content="ZKE Xake Taldea · Ajedrez en Zarautz">
+<meta property="og:description" content="Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes, de 7 a 99 años.">
+<meta property="og:url" content="https://tautalak.github.io/zke-xake-web/es/">
+<meta property="og:image" content="https://tautalak.github.io/zke-xake-web/media/plaza-dron.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1b18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=20261205d">
+<script src="../js/board.js?v=20261205d" defer></script>
+<script src="../js/bg-video.js?v=20261205d" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "ZKE Xake Taldea",
+  "alternateName": "Zarautz Kirol Elkartea — sección de ajedrez",
+  "sport": "Chess",
+  "foundingDate": "1945",
+  "url": "https://tautalak.github.io/zke-xake-web/es/",
+  "email": "zke-cdz@zarautz.com",
+  "telephone": "+34 634 41 42 78",
+  "sameAs": [
+    "https://www.instagram.com/xakezarautz/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kale Nagusia 7, 1.",
+    "postalCode": "20800",
+    "addressLocality": "Zarautz",
+    "addressRegion": "Gipuzkoa",
+    "addressCountry": "ES"
+  },
+  "parentOrganization": {
+    "@type": "SportsOrganization",
+    "name": "Zarautz Kirol Elkartea"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html">ZKE Xake Taldea <small>Zarautz</small></a>
+    <nav class="lang" aria-label="Idioma">
+      <span aria-current="true">ES</span>
+      <a href="../index.html" hreflang="eu" lang="eu" title="Euskaraz">EU</a>
+    </nav>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="txapelketak.html">Torneos</a>
+      <a href="kluba.html">Club</a>
+      <a href="eskola.html">Escuela</a>
+      <a href="babesleak.html">Patrocinadores</a>
+      <a href="harremana.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
+    <video class="hero-bg bg-video" muted loop playsinline preload="none" poster="../media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="../media/plaza-dron.mp4"></video>
+    <button type="button" class="hero-toggle bg-toggle" hidden aria-pressed="false" data-pause="Pausa" data-play="Reanudar">Pausa</button>
+    <p class="hero-credit">Torneo del 20 de junio de 2026, desde el aire</p>
+    <div class="wrap">
+      <div>
+        <p class="kicker">Sección de ajedrez del Zarautz Kirol Elkartea</p>
+        <h1>Jugamos al ajedrez en Zarautz.<span>Desde 1945.</span></h1>
+        <p class="lead">Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.</p>
+        <div class="actions">
+          <a class="btn primary" href="#noiz">Ven a jugar</a>
+          <a class="btn" href="eskola.html">Escuela</a>
+        </div>
+      </div>
+
+      <figure class="board" aria-label="Diagrama de una posición de ajedrez">
+        <div class="board-frame">
+          <div class="grid" id="board"></div>
+        </div>
+        <div class="files" aria-hidden="true">
+          <span></span><span class="coord">a</span><span class="coord">b</span><span class="coord">c</span><span class="coord">d</span><span class="coord">e</span><span class="coord">f</span><span class="coord">g</span><span class="coord">h</span>
+        </div>
+        <!-- Replace FEN in js/board.js and this caption with a position from one of the club's own games. -->
+        <figcaption><b>1.e4 e5 2.Cf3 Cc6 3.Ab5 a6</b> — Apertura española. Juegan blancas.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="hurrengoa">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">1.</span>
+        <h2>Próxima cita</h2>
+      </div>
+      <a class="teaser" href="txapelketak.html#tautalak-series">
+        <div>
+          <span class="tag open">Primer domingo de cada mes</span><br>
+          <b>Tautalak Series</b>
+          <p>Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…</p>
+        </div>
+        <i>Más información →</i>
+      </a>
+    </div>
+  </section>
+
+  <section id="noiz">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">2.</span>
+        <h2>Cuándo y dónde</h2>
+        <img class="side-photo" src="../fotos/zke-2026-3180-sm.jpg" width="800" height="533" alt="Dos jugadoras analizan la posición en el torneo de junio de 2026" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <dl class="facts">
+          <!-- Previously used: ZKE headquarters at Musika Plaza, and Aritzbatalde kiroldegia (Zuberoa kalea) for league matches. Confirm which is current. -->
+          <div><dt>Lugar</dt><dd><span class="todo">[Local y dirección]</span>, Zarautz</dd></div>
+          <div><dt>Clase</dt><dd>Martes, 18:00–20:00. De 7 a 99 años. <a href="eskola.html">Más información</a></dd></div>
+          <div><dt>Liga</dt><dd>Las partidas de equipo en casa se juegan en el mismo local.</dd></div>
+          <div><dt>Cuota</dt><dd>5 € al mes</dd></div>
+        </dl>
+        <p class="note" style="margin-top:16px">La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="giroa" class="band" aria-label="El ambiente del torneo">
+    <video class="bg-video" muted loop playsinline preload="none" poster="../media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="../media/mesas-fondo.mp4"></video>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Contacto</h3>
+      <p><a href="mailto:zke-cdz@zarautz.com">zke-cdz@zarautz.com</a></p>
+      <p><a href="tel:+34634414278">634 41 42 78</a></p>
+      <p><a href="https://www.instagram.com/xakezarautz/" rel="noopener">Instagram: @xakezarautz</a></p>
+    </div>
+    <div>
+      <h3>Oficina del ZKE</h3>
+      <p>Kale Nagusia 7, 1.</p>
+      <p>20800 Zarautz, Gipuzkoa</p>
+    </div>
+    <div>
+      <h3>Enlaces</h3>
+      <p><a href="https://zkexake.wordpress.com/" rel="noopener">Blog del club</a></p>
+      <p><a href="https://www.fgajedrez.org/" rel="noopener">Federación Guipuzcoana de Ajedrez</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="colophon">Zarautz Kirol Elkartea · Sección de ajedrez</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,693 @@
+// Generates the static site in two languages:
+//   Basque (default) -> /            e.g. /kluba.html
+//   Spanish          -> /es/         e.g. /es/kluba.html
+// plus sitemap.xml and 404.html.
+//
+// Usage: node build.mjs   (no dependencies, Node >= 18)
+// Edit content here, run the script, commit the generated HTML.
+
+import { writeFileSync, mkdirSync } from "node:fs";
+
+const SITE = "https://tautalak.github.io/zke-xake-web/";
+const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
+const V = "20261205d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+
+const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
+const EMAIL = "zke-cdz@zarautz.com";
+const INSTAGRAM = { href: "https://www.instagram.com/xakezarautz/", text: "@xakezarautz" };
+const MAP = "https://www.openstreetmap.org/search?query=Kale%20Nagusia%207%2C%20Zarautz";
+
+const LANGS = {
+  eu: { dir: "", htmlLang: "eu", locale: "eu_ES", label: "EU", name: "Euskara" },
+  es: { dir: "es/", htmlLang: "es", locale: "es_ES", label: "ES", name: "Castellano" },
+};
+
+// Placeholder for data still missing (highlighted in yellow by .todo).
+const todo = (text) => `<span class="todo">[${text}]</span>`;
+
+// ---------------------------------------------------------------------------
+// Shared strings
+// ---------------------------------------------------------------------------
+const T = {
+  eu: {
+    skip: "Edukira joan",
+    navLabel: "Nagusia",
+    langLabel: "Hizkuntza",
+    switchTitle: "Gaztelaniaz",
+    nav: { index: "Hasiera", txapelketak: "Txapelketak", kluba: "Kluba", eskola: "Eskola", babesleak: "Babesleak", harremana: "Harremana" },
+    footer: {
+      contact: "Harremana",
+      office: "ZKE bulegoa",
+      links: "Estekak",
+      blog: "Klubaren bloga",
+      fed: "Gipuzkoako Xake Federakuntza",
+      colophon: "Zarauzko Kirol Elkartea · Xake saila",
+    },
+    pause: "Gelditu",
+    play: "Jarraitu",
+  },
+  es: {
+    skip: "Saltar al contenido",
+    navLabel: "Principal",
+    langLabel: "Idioma",
+    switchTitle: "Euskaraz",
+    nav: { index: "Inicio", txapelketak: "Torneos", kluba: "Club", eskola: "Escuela", babesleak: "Patrocinadores", harremana: "Contacto" },
+    footer: {
+      contact: "Contacto",
+      office: "Oficina del ZKE",
+      links: "Enlaces",
+      blog: "Blog del club",
+      fed: "Federación Guipuzcoana de Ajedrez",
+      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
+    },
+    pause: "Pausa",
+    play: "Reanudar",
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Pages: each returns { title, description, scripts, body, jsonLd? } for a language.
+// `a` is the asset prefix ("" for Basque, "../" for Spanish).
+// ---------------------------------------------------------------------------
+const PAGES = {
+  index: (l, a) => {
+    const c = {
+      eu: {
+        title: "ZKE Xake Taldea · Zarautz",
+        description: "Zarauzko Kirol Elkartearen xake saila, 1945etik. Klasea asteartero, 7 urtetik 99ra.",
+        credit: "2026ko ekainaren 20ko txapelketa, airetik",
+        kicker: "Zarauzko Kirol Elkartearen xake saila",
+        h1: "Xakean jokatzen dugu Zarautzen.",
+        h1sub: "1945etik hona.",
+        lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen gara, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Ez da beharrezkoa piezak mugitzen jakitea etortzeko.",
+        cta1: "Etorri jokatzera",
+        cta2: "Eskola",
+        boardLabel: "Xake posizio baten diagrama",
+        moves: "1.e4 e5 2.Zf3 Zc6 3.Ab5 a6", // Z = zaldia, A = alfila
+        boardCaption: "Espainiar irekiera. Zuriek jokatzen dute.",
+        nextH: "Hurrengoa",
+        nextTag: "Hilabeteko lehen igandea",
+        nextText: "Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin: 960, blitz, dorre bat gabe…",
+        nextMore: "Informazio gehiago →",
+        whenH: "Noiz eta non",
+        photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
+        dt: ["Lekua", "Klasea", "Liga", "Kuota"],
+        place: todo("Lokala eta helbidea"),
+        klass: `Asteartea, 18:00–20:00. 7 urtetik 99ra. <a href="eskola.html">Informazio gehiago</a>`,
+        league: "Etxeko talde-partidak lokal berean jokatzen dira.",
+        fee: "5 € hilean",
+        note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
+        ambience: "Txapelketaren giroa",
+      },
+      es: {
+        title: "ZKE Xake Taldea · Ajedrez en Zarautz",
+        description: "Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes, de 7 a 99 años.",
+        credit: "Torneo del 20 de junio de 2026, desde el aire",
+        kicker: "Sección de ajedrez del Zarautz Kirol Elkartea",
+        h1: "Jugamos al ajedrez en Zarautz.",
+        h1sub: "Desde 1945.",
+        lead: "Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.",
+        cta1: "Ven a jugar",
+        cta2: "Escuela",
+        boardLabel: "Diagrama de una posición de ajedrez",
+        moves: "1.e4 e5 2.Cf3 Cc6 3.Ab5 a6",
+        boardCaption: "Apertura española. Juegan blancas.",
+        nextH: "Próxima cita",
+        nextTag: "Primer domingo de cada mes",
+        nextText: "Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…",
+        nextMore: "Más información →",
+        whenH: "Cuándo y dónde",
+        photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
+        dt: ["Lugar", "Clase", "Liga", "Cuota"],
+        place: todo("Local y dirección"),
+        klass: `Martes, 18:00–20:00. De 7 a 99 años. <a href="eskola.html">Más información</a>`,
+        league: "Las partidas de equipo en casa se juegan en el mismo local.",
+        fee: "5 € al mes",
+        note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
+        ambience: "El ambiente del torneo",
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      scripts: ["js/board.js", "js/bg-video.js"],
+      jsonLd: true,
+      body: `  <div class="hero">
+    <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
+    <video class="hero-bg bg-video" muted loop playsinline preload="none" poster="${a}media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/plaza-dron.mp4"></video>
+    <button type="button" class="hero-toggle bg-toggle" hidden aria-pressed="false" data-pause="${T[l].pause}" data-play="${T[l].play}">${T[l].pause}</button>
+    <p class="hero-credit">${c.credit}</p>
+    <div class="wrap">
+      <div>
+        <p class="kicker">${c.kicker}</p>
+        <h1>${c.h1}<span>${c.h1sub}</span></h1>
+        <p class="lead">${c.lead}</p>
+        <div class="actions">
+          <a class="btn primary" href="#noiz">${c.cta1}</a>
+          <a class="btn" href="eskola.html">${c.cta2}</a>
+        </div>
+      </div>
+
+      <figure class="board" aria-label="${c.boardLabel}">
+        <div class="board-frame">
+          <div class="grid" id="board"></div>
+        </div>
+        <div class="files" aria-hidden="true">
+          <span></span><span class="coord">a</span><span class="coord">b</span><span class="coord">c</span><span class="coord">d</span><span class="coord">e</span><span class="coord">f</span><span class="coord">g</span><span class="coord">h</span>
+        </div>
+        <!-- Replace FEN in js/board.js and this caption with a position from one of the club's own games. -->
+        <figcaption><b>${c.moves}</b> — ${c.boardCaption}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="hurrengoa">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">1.</span>
+        <h2>${c.nextH}</h2>
+      </div>
+      <a class="teaser" href="txapelketak.html#tautalak-series">
+        <div>
+          <span class="tag open">${c.nextTag}</span><br>
+          <b>Tautalak Series</b>
+          <p>${c.nextText}</p>
+        </div>
+        <i>${c.nextMore}</i>
+      </a>
+    </div>
+  </section>
+
+  <section id="noiz">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">2.</span>
+        <h2>${c.whenH}</h2>
+        <img class="side-photo" src="${a}fotos/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <dl class="facts">
+          <!-- Previously used: ZKE headquarters at Musika Plaza, and Aritzbatalde kiroldegia (Zuberoa kalea) for league matches. Confirm which is current. -->
+          <div><dt>${c.dt[0]}</dt><dd>${c.place}, Zarautz</dd></div>
+          <div><dt>${c.dt[1]}</dt><dd>${c.klass}</dd></div>
+          <div><dt>${c.dt[2]}</dt><dd>${c.league}</dd></div>
+          <div><dt>${c.dt[3]}</dt><dd>${c.fee}</dd></div>
+        </dl>
+        <p class="note" style="margin-top:16px">${c.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="giroa" class="band" aria-label="${c.ambience}">
+    <video class="bg-video" muted loop playsinline preload="none" poster="${a}media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/mesas-fondo.mp4"></video>
+  </section>`,
+    };
+  },
+
+  txapelketak: (l) => {
+    const c = {
+      eu: {
+        title: "Txapelketak · ZKE Xake Taldea",
+        description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean, ezusteko sariekin eta formatu aldakorrarekin.",
+        h1: "Txapelketak",
+        tag: "Hilabeteko lehen igandea",
+        text: "Txapelketa berri bat hilabete bakoitzeko lehen igandean, ezusteko sariekin. Formatua aldatu egiten da edizio batetik bestera, eta ez dakizu inoiz zer aurkituko duzun: hilabete batean 960 xakea jokatzen da, beste batean blitza, beste batean dorre bat gabe, beste batean aukera librean…",
+        formatsLabel: "Formatu posibleak",
+        formats: [
+          ["Xake 960", "Atzeko piezak ausazko ordenan"],
+          ["Blitz", "Partida azkarrak"],
+          ["Dorre bat gabe", "Dorre bat gutxiagorekin"],
+          ["Aukera librea", "Formatua aukeran"],
+          ["…", "Eta bururatzen zaiguna"],
+        ],
+        dt: ["Data", "Ordua", "Lekua", "Formatua", "Sariak"],
+        dd: [todo("Lehen edizioaren data"), todo("Ordua"), todo("Lekua"), todo("Edizio honetako formatua"), "Ezustekoak"],
+      },
+      es: {
+        title: "Torneos · ZKE Xake Taldea",
+        description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes, con premios sorpresa y formato cambiante.",
+        h1: "Torneos",
+        tag: "Primer domingo de cada mes",
+        text: "Un torneo nuevo cada primer domingo de mes, con premios sorpresa. El formato cambia de una edición a otra, así que nunca sabes del todo qué te vas a encontrar: un mes se juega ajedrez 960, otro blitz, otro sin una torre, otro a libre elección…",
+        formatsLabel: "Formatos posibles",
+        formats: [
+          ["Ajedrez 960", "Piezas de atrás en orden aleatorio"],
+          ["Blitz", "Partidas rápidas"],
+          ["Sin una torre", "Con una torre menos"],
+          ["Libre elección", "Formato a elegir"],
+          ["…", "Y lo que se nos ocurra"],
+        ],
+        dt: ["Fecha", "Hora", "Lugar", "Formato", "Premios"],
+        dd: [todo("Fecha de la primera edición"), todo("Hora"), todo("Lugar"), todo("Formato de esta edición"), "Sorpresa"],
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section id="txapelketak">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <h1 class="page-title">${c.h1}</h1>
+      </div>
+      <div>
+        <article class="series" id="tautalak-series" style="margin-top:0">
+          <span class="tag open">${c.tag}</span>
+          <h2 class="series-title">Tautalak Series</h2>
+          <p class="series-ed">First edition</p>
+          <p>${c.text}</p>
+          <ul class="formats" aria-label="${c.formatsLabel}">
+${c.formats.map(([n, d]) => `            <li><b>${n}</b><span>${d}</span></li>`).join("\n")}
+          </ul>
+          <dl class="facts">
+${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).join("\n")}
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>`,
+    };
+  },
+
+  kluba: (l) => {
+    const c = {
+      eu: {
+        title: "Kluba · ZKE Xake Taldea",
+        description: "Zarauzko Kirol Elkartearen xake saila: kluba eta haren historia.",
+        h1: "Kluba",
+        p: [
+          "Club Deportivo Zarauz, gaur egungo Zarauzko Kirol Elkartea, 1944an sortu zen futbolarekin, pilotarekin eta atletismoarekin. Urtebete geroago jaio zen xake saila, eta harrezkero ez da taularik falta izan klubean.",
+          "Gaur egun Gipuzkoako taldekako ligan jokatzen dugu, Gipuzkoa osoko txapelketetan parte hartzen dugu eta adin guztietarako eskola dugu. Lekua dago aurkari gogorra bilatzen duenarentzat eta lasai partida bat jokatu nahi duenarentzat.",
+        ],
+        teams: "2026ko Gipuzkoako Ligan hiru talderekin jokatu genuen: Zarautz A Preferente mailan eta Zarautz B eta C Hirugarren mailan. 2027rako B taldea Bigarren mailara igo da eta A taldeak Lehen mailan jokatuko du.",
+        histH: "Historia",
+        hist: [
+          ["1944", "Club Deportivo Zarauz sortzen da, gaur egungo Zarauzko Kirol Elkartea."],
+          ["1945", "Xake saila jaiotzen da."],
+          ["2014", "Ángel Suárez Txapelketaren lehen edizioa (13 jokalari, 7 txanda) eta Teófilo Gil Memorialaren VIII. edizioa. Klubak beteranoen txapelketa bat eta emakumeen lagunarteko txapelketa bat ere antolatzen ditu."],
+          ["2015", "Xake eta matematika tailerra Zarautz On elkartearekin, eskolako ikasturtearen amaiera gisa."],
+          ["2016", "Klubak Euskadiko Kopa jokatzen du."],
+          ["2018", "III. Zarautz Xake Festa Orokieta ikastetxeko patioan, 150 haur eta gazterekin: suitzar sistema, 7 txanda, 15 minutu jokalari bakoitzeko."],
+          ["2018", "Zarautzek Eibarko Hiria XXXIV. taldekako txapelketa irabazten du, 43 punturekin, Errenteriako Fomento Culturalari puntu erdi aterata."],
+          ["2026", "Aire zabaleko txapelketa plazan, ekainaren 20an."],
+        ],
+        todoYear: "urtea",
+        todoMore: "Beste mugarri batzuk gehitu",
+      },
+      es: {
+        title: "Club · ZKE Xake Taldea",
+        description: "La sección de ajedrez del Zarautz Kirol Elkartea: el club y su historia.",
+        h1: "El club",
+        p: [
+          "El Club Deportivo Zarauz, hoy Zarautz Kirol Elkartea, se fundó en 1944 con fútbol, pelota y atletismo. Un año después nació la sección de ajedrez, y desde entonces no han faltado tableros en el club.",
+          "Hoy jugamos en la liga guipuzcoana por equipos, participamos en torneos de toda Gipuzkoa y tenemos escuela para todas las edades. Hay sitio para quien busca rival fuerte y para quien solo quiere echar una partida tranquila.",
+        ],
+        teams: "En la Liga Guipuzcoana 2026 jugamos con tres equipos: Zarautz A en Preferente y Zarautz B y C en Tercera. Para 2027 el B sube a Segunda y el A jugará en Primera.",
+        histH: "Historia",
+        hist: [
+          ["1944", "Se funda el Club Deportivo Zarauz, hoy Zarautz Kirol Elkartea."],
+          ["1945", "Nace la sección de ajedrez."],
+          ["2014", "Primera edición del Torneo Ángel Suárez (13 jugadores, 7 rondas) y VIII Memorial Teófilo Gil. El club organiza también un torneo de veteranos y un torneo femenino amistoso."],
+          ["2015", "Taller de ajedrez y matemáticas con la asociación Zarautz On, como cierre del curso de la escuela."],
+          ["2016", "El club disputa la Copa de Euskadi."],
+          ["2018", "III Zarautz Xake Festa en el patio del colegio Orokieta, con 150 niños y jóvenes: sistema suizo a 7 rondas, 15 minutos por jugador."],
+          ["2018", "Zarautz gana el XXXIV Torneo Eibarko Hiria por equipos, con 43 puntos y medio punto por delante de Fomento Cultural de Errenteria."],
+          ["2026", "Torneo al aire libre en la plaza el 20 de junio."],
+        ],
+        todoYear: "año",
+        todoMore: "Añadir otros hitos",
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section id="kluba">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">1.</span>
+        <h1 class="page-title">${c.h1}</h1>
+      </div>
+      <div>
+${c.p.map((p) => `        <p>${p}</p>`).join("\n")}
+        <p class="note">${c.teams}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">2.</span>
+        <h2>${c.histH}</h2>
+      </div>
+      <ol class="timeline">
+${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</span></li>`).join("\n")}
+        <li><span class="yr todo">[${c.todoYear}]</span>${todo(c.todoMore)}</li>
+      </ol>
+    </div>
+  </section>`,
+    };
+  },
+
+  eskola: (l) => {
+    const c = {
+      eu: {
+        title: "Eskola · ZKE Xake Taldea",
+        description: "Zarauzko Kirol Elkartearen xake eskola: asteartero 18:00etatik 20:00etara, 7 urtetik 99ra.",
+        h1: "Eskola",
+        p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
+        rows: [
+          ["Adinak", "7 urtetik 99ra"],
+          ["Ordutegia", "Asteartea, 18:00–20:00"],
+          ["Prezioa", "5 € hilean"],
+          ["Izen-ematea", todo("Nola eman izena")],
+        ],
+      },
+      es: {
+        title: "Escuela · ZKE Xake Taldea",
+        description: "Escuela de ajedrez del Zarautz Kirol Elkartea: martes de 18:00 a 20:00, de 7 a 99 años.",
+        h1: "Escuela",
+        p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
+        rows: [
+          ["Edades", "De 7 a 99 años"],
+          ["Horario", "Martes, 18:00–20:00"],
+          ["Precio", "5 € al mes"],
+          ["Inscripción", todo("Cómo apuntarse")],
+        ],
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section id="eskola">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <h1 class="page-title">${c.h1}</h1>
+      </div>
+      <div>
+        <p>${c.p}</p>
+        <dl class="facts">
+${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
+        </dl>
+      </div>
+    </div>
+  </section>`,
+    };
+  },
+
+  babesleak: (l) => {
+    const c = {
+      eu: {
+        title: "Babesleak · ZKE Xake Taldea",
+        description: "Zarauzko Kirol Elkartearen xake sailaren babesleak.",
+        h1: "Babesleak",
+        p: "Eskerrik asko Zarautzen xakea babesten duzuenoi. Zuen laguntzari esker egin daitezke txapelketak, materiala eta eskola.",
+        slot: "Babeslea",
+        h2: "Babesle izan nahi duzu?",
+        p2: "Zure enpresak edo dendak kluba babestu nahi badu, idatz iezaguzu eta aukerak azalduko dizkizugu.",
+        btn: "Jarri gurekin harremanetan",
+      },
+      es: {
+        title: "Patrocinadores · ZKE Xake Taldea",
+        description: "Patrocinadores de la sección de ajedrez del Zarautz Kirol Elkartea.",
+        h1: "Patrocinadores",
+        p: "Gracias a quienes apoyan el ajedrez en Zarautz. Su ayuda hace posibles los torneos, el material y la escuela.",
+        slot: "Patrocinador",
+        h2: "¿Quieres patrocinarnos?",
+        p2: "Si tu empresa o comercio quiere apoyar al club, escríbenos y te contamos las opciones.",
+        btn: "Contactar",
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section id="babesleak">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <h1 class="page-title">${c.h1}</h1>
+      </div>
+      <div>
+        <p>${c.p}</p>
+        <ul class="sponsors">
+          <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
+               <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
+${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n")}
+        </ul>
+        <h2 class="sub-h">${c.h2}</h2>
+        <p>${c.p2}</p>
+        <p><a class="btn" href="harremana.html">${c.btn}</a></p>
+      </div>
+    </div>
+  </section>`,
+    };
+  },
+
+  harremana: (l) => {
+    const c = {
+      eu: {
+        title: "Harremana · ZKE Xake Taldea",
+        description: "Zarauzko Kirol Elkartearen xake sailarekin harremanetan jartzeko.",
+        h1: "Harremana",
+        dt: ["Emaila", "Telefonoa", "Bulegoa", "Klasea", "Sareak"],
+        map: "Mapan ikusi",
+        klass: `Asteartea, 18:00–20:00 · ${todo("Klasearen lekua")}`,
+        note: "Telefonoa xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
+      },
+      es: {
+        title: "Contacto · ZKE Xake Taldea",
+        description: "Contacto de la sección de ajedrez del Zarautz Kirol Elkartea.",
+        h1: "Contacto",
+        dt: ["Email", "Teléfono", "Oficina", "Clase", "Redes"],
+        map: "Ver en el mapa",
+        klass: `Martes, 18:00–20:00 · ${todo("Lugar de la clase")}`,
+        note: "El teléfono es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section id="harremana">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <h1 class="page-title">${c.h1}</h1>
+      </div>
+      <div>
+        <dl class="facts">
+          <div><dt>${c.dt[0]}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
+          <div><dt>${c.dt[1]}</dt><dd><a href="${PHONE.href}">${PHONE.text}</a></dd></div>
+          <div><dt>${c.dt[2]}</dt><dd>Zarauzko Kirol Elkartea<br>Kale Nagusia 7, 1.<br>20800 Zarautz, Gipuzkoa<br>
+            <a href="${MAP}" rel="noopener">${c.map}</a></dd></div>
+          <div><dt>${c.dt[3]}</dt><dd>${c.klass}</dd></div>
+          <div><dt>${c.dt[4]}</dt><dd><a href="${INSTAGRAM.href}" rel="noopener">Instagram: ${INSTAGRAM.text}</a></dd></div>
+        </dl>
+        <p class="note" style="margin-top:16px">${c.note}</p>
+      </div>
+    </div>
+  </section>`,
+    };
+  },
+};
+
+const ORDER = ["index", "txapelketak", "kluba", "eskola", "babesleak", "harremana"];
+const file = (page) => `${page}.html`;
+const urlOf = (lang, page) => SITE + LANGS[lang].dir + (page === "index" ? "" : file(page));
+
+// ---------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------
+const jsonLd = (lang) => `<script type="application/ld+json">
+${JSON.stringify(
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    name: "ZKE Xake Taldea",
+    alternateName: lang === "eu" ? "Zarauzko Kirol Elkartea — xake saila" : "Zarautz Kirol Elkartea — sección de ajedrez",
+    sport: "Chess",
+    foundingDate: "1945",
+    url: urlOf(lang, "index"),
+    email: EMAIL,
+    telephone: "+34 634 41 42 78",
+    sameAs: [INSTAGRAM.href],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Kale Nagusia 7, 1.",
+      postalCode: "20800",
+      addressLocality: "Zarautz",
+      addressRegion: "Gipuzkoa",
+      addressCountry: "ES",
+    },
+    parentOrganization: { "@type": "SportsOrganization", name: "Zarautz Kirol Elkartea" },
+  },
+  null,
+  2,
+)}
+</script>
+`;
+
+function header(lang, page, a, { other, otherHref }) {
+  const t = T[lang];
+  const nav = ORDER.map((p) => `      <a href="${file(p)}"${p === page ? ' aria-current="page"' : ""}>${t.nav[p]}</a>`).join("\n");
+  const o = LANGS[other];
+  return `<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html">ZKE Xake Taldea <small>Zarautz</small></a>
+    <nav class="lang" aria-label="${t.langLabel}">
+      <span aria-current="true">${LANGS[lang].label}</span>
+      <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}</a>
+    </nav>
+    <nav class="main-nav" aria-label="${t.navLabel}">
+${nav}
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer(lang) {
+  const f = T[lang].footer;
+  return `<footer>
+  <div class="wrap">
+    <div>
+      <h3>${f.contact}</h3>
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <p><a href="${PHONE.href}">${PHONE.text}</a></p>
+      <p><a href="${INSTAGRAM.href}" rel="noopener">Instagram: ${INSTAGRAM.text}</a></p>
+    </div>
+    <div>
+      <h3>${f.office}</h3>
+      <p>Kale Nagusia 7, 1.</p>
+      <p>20800 Zarautz, Gipuzkoa</p>
+    </div>
+    <div>
+      <h3>${f.links}</h3>
+      <p><a href="https://zkexake.wordpress.com/" rel="noopener">${f.blog}</a></p>
+      <p><a href="https://www.fgajedrez.org/" rel="noopener">${f.fed}</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="colophon">${f.colophon}</p>
+  </div>
+</footer>`;
+}
+
+function head({ lang, title, description, canonical, alternates, a, scripts = [], ld = false, noindex = false }) {
+  const alt = alternates
+    .map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${href}">`)
+    .join("\n");
+  return `<!doctype html>
+<html lang="${LANGS[lang].htmlLang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="icon" href="${a}favicon.svg" type="image/svg+xml">
+${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + "\n" : ""}<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZKE Xake Taldea">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE}media/plaza-dron.jpg">
+<meta property="og:locale" content="${LANGS[lang].locale}">
+<meta name="twitter:card" content="summary_large_image">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#1c1b18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${a}styles.css?v=${V}">
+${scripts.map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
+}
+
+function render(lang, page) {
+  const other = lang === "eu" ? "es" : "eu";
+  const a = lang === "eu" ? "" : "../";
+  const p = PAGES[page](lang, a);
+  const otherHref = (lang === "eu" ? "es/" : "../") + file(page);
+  return `${head({
+    lang,
+    title: p.title,
+    description: p.description,
+    canonical: urlOf(lang, page),
+    alternates: [
+      ["eu", urlOf("eu", page)],
+      ["es", urlOf("es", page)],
+      ["x-default", urlOf("eu", page)],
+    ],
+    a,
+    scripts: p.scripts,
+    ld: p.jsonLd,
+  })}
+<body>
+<a class="skip" href="#main">${T[lang].skip}</a>
+
+${header(lang, page, a, { other, otherHref })}
+
+<main id="main">
+${p.body}
+</main>
+
+${footer(lang)}
+</body>
+</html>
+`;
+}
+
+// 404: one bilingual page at the root; GitHub Pages serves it for any path,
+// so every URL is absolute to the site root.
+function render404() {
+  const abs = (html) => html.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:)([^"]+)"/g, `$1="${BASE_PATH}$2"`);
+  const body = `  <section>
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">404</span>
+        <h1 class="page-title">Xake!</h1>
+      </div>
+      <div>
+        <p>Bilatzen duzun orria ez dago hemen. Agian lekuz aldatu da edo esteka gaizki idatzita dago.</p>
+        <p lang="es">La página que buscas no está aquí. Puede que se haya movido o que el enlace esté mal escrito.</p>
+        <p><a class="btn" href="index.html">Hasierara itzuli</a> <a class="btn" href="es/index.html" lang="es">Volver al inicio</a></p>
+      </div>
+    </div>
+  </section>`;
+  const html = `${head({ lang: "eu", title: "404 · ZKE Xake Taldea", description: "Orria ez da aurkitu.", alternates: [], a: "", noindex: true })}
+<body>
+<a class="skip" href="#main">${T.eu.skip}</a>
+
+${header("eu", null, "", { other: "es", otherHref: "es/index.html" })}
+
+<main id="main">
+${body}
+</main>
+
+${footer("eu")}
+</body>
+</html>
+`;
+  return abs(html);
+}
+
+function sitemap() {
+  const urls = ORDER.flatMap((page) =>
+    ["eu", "es"].map(
+      (lang) => `  <url>
+    <loc>${urlOf(lang, page)}</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="${urlOf("eu", page)}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${urlOf("es", page)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf("eu", page)}"/>
+  </url>`,
+    ),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
+// ---------------------------------------------------------------------------
+mkdirSync("es", { recursive: true });
+for (const lang of ["eu", "es"]) {
+  for (const page of ORDER) {
+    writeFileSync(LANGS[lang].dir + file(page), render(lang, page));
+  }
+}
+writeFileSync("404.html", render404());
+writeFileSync("sitemap.xml", sitemap());
+console.log(`Built ${ORDER.length * 2} pages + 404.html + sitemap.xml`);

@@ -32,6 +32,6 @@ document.querySelectorAll(".bg-video").forEach((video) => {
     if (pausing) video.pause();
     else video.play().catch(() => {});
     toggle.setAttribute("aria-pressed", String(pausing));
-    toggle.textContent = pausing ? "Jarraitu · Reanudar" : "Gelditu · Pausa";
+    toggle.textContent = pausing ? toggle.dataset.play : toggle.dataset.pause;
   });
 });

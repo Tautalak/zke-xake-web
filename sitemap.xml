@@ -1,9 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tautalak.github.io/zke-xake-web/</loc></url>
-  <url><loc>https://tautalak.github.io/zke-xake-web/txapelketak.html</loc></url>
-  <url><loc>https://tautalak.github.io/zke-xake-web/kluba.html</loc></url>
-  <url><loc>https://tautalak.github.io/zke-xake-web/eskola.html</loc></url>
-  <url><loc>https://tautalak.github.io/zke-xake-web/babesleak.html</loc></url>
-  <url><loc>https://tautalak.github.io/zke-xake-web/harremana.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/txapelketak.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/txapelketak.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/txapelketak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/txapelketak.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/txapelketak.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/txapelketak.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/txapelketak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/txapelketak.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/kluba.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/kluba.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/kluba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/kluba.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/kluba.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/kluba.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/kluba.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/kluba.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/eskola.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/eskola.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/eskola.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/eskola.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/eskola.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/eskola.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/eskola.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/eskola.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/babesleak.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/babesleak.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/babesleak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/babesleak.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/babesleak.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/babesleak.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/babesleak.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/babesleak.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/harremana.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/harremana.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/harremana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/harremana.html"/>
+  </url>
+  <url>
+    <loc>https://tautalak.github.io/zke-xake-web/es/harremana.html</loc>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://tautalak.github.io/zke-xake-web/harremana.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tautalak.github.io/zke-xake-web/es/harremana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tautalak.github.io/zke-xake-web/harremana.html"/>
+  </url>
 </urlset>
