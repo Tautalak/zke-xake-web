@@ -6,7 +6,7 @@ Plain HTML/CSS/JS, no build step, no dependencies besides Google Fonts.
 
 ```
 index.html         Hasiera: hero, when & where, links to other pages
-txapelketak.html   tournaments, calendar, photos + videos (lightbox)
+txapelketak.html   Tautalak Series (monthly tournament)
 kluba.html         the club + history timeline
 eskola.html        chess school
 babesleak.html     sponsors
@@ -14,9 +14,8 @@ harremana.html     contact
 styles.css         shared styles
 js/board.js        hero board diagram (home only)
 js/bg-video.js     background video loader + pause buttons (home only)
-js/media.js        gallery, lightbox and video embeds (txapelketak only)
-fotos/             photos, two sizes each
-media/             hero background loop + videos
+fotos/             tournament photos, two sizes each (one used on home; the gallery was removed, see git history)
+media/             background videos (hero, Giroa) and posters
 404.html           GitHub Pages not-found page (root-absolute URLs)
 sitemap.xml        page list for search engines
 robots.txt
@@ -38,12 +37,10 @@ npx serve .
 - **Pending data** is wrapped in `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
 - **Sponsors**: one `<li>` per sponsor in `babesleak.html`; logos go in `babesleak/`.
 - **Board diagram**: change `FEN` in `js/board.js` and the `<figcaption>` in `index.html`.
-- **Photos**: JPGs in `fotos/`, listed in the `PHOTOS` array in `js/media.js`. Each photo has two sizes: `<name>-sm.jpg` (800px, grid) and `<name>.jpg` (1600px, lightbox). Strip EXIF/GPS before adding new ones.
-- **Videos**: local files in `media/` (in `txapelketak.html`), plus `VIDEO_IDS` in `js/media.js`: Google Drive file IDs (`/file/d/<ID>/view`), rendered with Drive's `/preview` embed. The Drive folder must stay shared as "anyone with the link".
+- **Photos**: JPGs in `fotos/`, two sizes each: `<name>-sm.jpg` (800px) and `<name>.jpg` (1600px). Strip EXIF/GPS before adding new ones.
 
 ## Known limitations
 
-- Videos are served from Google Drive's player. This is an interim solution: Drive may rate-limit embeds. Long term, host them on YouTube/Vimeo.
 
 ## Deploy
 
