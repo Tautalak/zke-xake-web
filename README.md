@@ -16,12 +16,12 @@ npx serve .
 
 - **Pending data** is wrapped in `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
 - **Board diagram**: change `FEN` (piece placement only) and the `<figcaption>` next to the board.
-- **Photos**: `PHOTO_IDS` at the bottom of `index.html`. IDs come from Google Drive file links (`/file/d/<ID>/view`). The folder must stay shared as "anyone with the link".
-- **Videos**: `VIDEO_IDS`, same ID format. Rendered with Drive's `/preview` embed.
+- **Photos**: JPGs in `fotos/`, listed in the `PHOTOS` array at the bottom of `index.html`. Each photo has two sizes: `<name>-sm.jpg` (800px, grid) and `<name>.jpg` (1600px, lightbox). Strip EXIF/GPS before adding new ones.
+- **Videos**: `VIDEO_IDS`, Google Drive file IDs (`/file/d/<ID>/view`), rendered with Drive's `/preview` embed. The Drive folder must stay shared as "anyone with the link".
 
 ## Known limitations
 
-- Photos and videos are served from Google Drive (thumbnails of CR2 originals and Drive's video player). This is an interim solution: Drive may rate-limit or change these URLs. Long term, ship optimized JPGs in the repo and host videos on YouTube/Vimeo.
+- Videos are served from Google Drive's player. This is an interim solution: Drive may rate-limit embeds. Long term, host them on YouTube/Vimeo.
 
 ## Deploy
 
