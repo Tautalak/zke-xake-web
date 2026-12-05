@@ -194,3 +194,7 @@ main > section:first-child { padding-top: 48px; }
 .band { position: relative; overflow: hidden; background: #1c1b18; aspect-ratio: 16 / 9; width: 100%; border-bottom: 1px solid var(--rule); }
 .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero .bg-video { z-index: -2; }
+
+/* Photo filling the empty left column under a section title (desktop only) */
+.side-photo { display: none; }
+@media (min-width: 860px) { .side-photo { display: block; width: 100%; height: auto; margin-top: 20px; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #bdb4a2; } }
