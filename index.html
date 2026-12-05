@@ -5,13 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZKE Xake Taldea · Zarautz</title>
 <meta name="description" content="Zarauzko Kirol Elkartearen xake saila. Sección de ajedrez del Zarautz KE desde 1945.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tautalak.github.io/zke-xake-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZKE Xake Taldea">
+<meta property="og:title" content="ZKE Xake Taldea · Zarautz">
+<meta property="og:description" content="Zarauzko Kirol Elkartearen xake saila. Sección de ajedrez del Zarautz KE desde 1945.">
+<meta property="og:url" content="https://tautalak.github.io/zke-xake-web/">
+<meta property="og:image" content="https://tautalak.github.io/zke-xake-web/media/plaza-dron.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="js/board.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "ZKE Xake Taldea",
+  "alternateName": "Zarautz Kirol Elkartea — sección de ajedrez",
+  "sport": "Chess",
+  "foundingDate": "1945",
+  "url": "https://tautalak.github.io/zke-xake-web/",
+  "email": "zke-cdz@zarautz.com",
+  "telephone": "+34 943 83 14 63",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kale Nagusia 7, 1.",
+    "postalCode": "20800",
+    "addressLocality": "Zarautz",
+    "addressRegion": "Gipuzkoa",
+    "addressCountry": "ES"
+  },
+  "parentOrganization": { "@type": "SportsOrganization", "name": "Zarautz Kirol Elkartea" }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Edukira joan · Saltar al contenido</a>
 
 <header class="masthead">
   <div class="wrap">
@@ -27,11 +62,11 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
-    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="media/plaza-dron.jpg" aria-hidden="true" tabindex="-1">
-      <source src="media/plaza-dron.mp4" type="video/mp4">
-    </video>
+    <!-- Source is attached by js/hero.js, so visitors with reduced motion or data saver only get the poster. -->
+    <video class="hero-bg" muted loop playsinline preload="none" poster="media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="media/plaza-dron.mp4"></video>
+    <button type="button" class="hero-toggle" hidden aria-pressed="false">Gelditu · Pausa</button>
     <p class="hero-credit">2026ko ekainaren 20ko txapelketa, airetik</p>
     <div class="wrap">
       <div>
@@ -57,10 +92,28 @@
     </div>
   </div>
 
-  <section id="noiz">
+  <section id="hurrengoa">
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">1.</span>
+        <h2>Hurrengoa</h2>
+        <span class="es">Próxima cita</span>
+      </div>
+      <a class="teaser" href="txapelketak.html#tautalak-series">
+        <div>
+          <span class="tag open">Hilabeteko lehen igandea</span><br>
+          <b>Tautalak Series</b>
+          <p>Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…</p>
+        </div>
+        <i>Informazio gehiago →</i>
+      </a>
+    </div>
+  </section>
+
+  <section id="noiz">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">2.</span>
         <h2>Noiz eta non</h2>
         <span class="es">Cuándo y dónde</span>
       </div>
@@ -82,7 +135,7 @@
   <section id="gehiago">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <span class="move">2.</span>
+        <span class="move">3.</span>
         <h2>Gehiago</h2>
         <span class="es">Más</span>
       </div>

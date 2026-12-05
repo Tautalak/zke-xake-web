@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tautalak.github.io/zke-xake-web/sitemap.xml

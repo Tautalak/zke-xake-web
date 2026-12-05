@@ -13,9 +13,14 @@ babesleak.html     sponsors
 harremana.html     contact
 styles.css         shared styles
 js/board.js        hero board diagram (home only)
+js/hero.js         hero video loader + pause button (home only)
 js/media.js        gallery, lightbox and video embeds (txapelketak only)
 fotos/             photos, two sizes each
 media/             hero background loop + videos
+404.html           GitHub Pages not-found page (root-absolute URLs)
+sitemap.xml        page list for search engines
+robots.txt
+favicon.svg
 ```
 
 The header and footer are repeated in each HTML file. When changing them, update all six pages.
@@ -43,3 +48,8 @@ npx serve .
 ## Deploy
 
 Any static host works (GitHub Pages, Vercel, Netlify). For GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+
+## Notes
+
+- The site URL `https://tautalak.github.io/zke-xake-web/` is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD on `index.html` and the links in `404.html`. Update them all if the site moves to its own domain.
+- The hero video is attached by `js/hero.js` only when the visitor has not enabled reduced motion or data saver; otherwise only the poster image is shown.
