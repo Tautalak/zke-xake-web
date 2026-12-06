@@ -10,7 +10,8 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261205e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
 const EMAIL = "zke-cdz@zarautz.com";
@@ -327,7 +328,9 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
     return {
       title: c.title,
       description: c.description,
-      body: `  <section id="kluba">
+      // SHOW_CLUB_TEXT: the "club" text and "history" timeline were removed from the page
+      // on request; set to true to bring them back (their content is above in `c`).
+      body: `${SHOW_CLUB_TEXT ? `  <section id="kluba">
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">1.</span>
@@ -351,7 +354,11 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         <li><span class="yr todo">[${c.todoYear}]</span>${todo(c.todoMore)}</li>
       </ol>
     </div>
-  </section>${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + 3)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + 3)).join("")}`,
+  </section>` : `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
     };
   },
 

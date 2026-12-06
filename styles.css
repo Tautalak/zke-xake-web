@@ -237,3 +237,7 @@ main > section:first-child { padding-top: 48px; }
 .chapter > summary:hover b { color: var(--accent); }
 .chapter[open] > summary { margin-bottom: 20px; }
 .chapter-sec { padding: 36px 0; }
+
+/* Page title block for pages that start directly with chapters */
+.page-head { padding: 48px 0 8px; border-bottom: 0; }
+.page-head + .chapter-sec { padding-top: 24px; }
