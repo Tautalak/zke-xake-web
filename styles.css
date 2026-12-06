@@ -538,3 +538,5 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .foot-sponsors b { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--sq-light); }
 .foot-sponsors img { height: 30px; }
 .foot-sponsors { gap: 14px 32px; }
+.sponsor-card > div { gap: 18px; color: var(--sq-light); }
+.sponsor-card > div span { font-size: 15px; font-weight: 700; }
