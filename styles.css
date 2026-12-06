@@ -522,3 +522,9 @@ dialog.lightbox img { max-width: 100%; max-height: 100%; }
   .years { top: var(--head-h, 62px); }
   .chapter-sec { scroll-margin-top: calc(var(--head-h, 62px) + 72px); }
 }
+html.lb-open { overflow: hidden; }
+.lb-stage, .lb-stage img { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.lb-hint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); margin: 0; padding: 6px 12px; background: rgba(15,46,51,.8); color: var(--zuri); border-radius: 99px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+dialog.lightbox { position: fixed; }
+dialog.lightbox.used .lb-hint { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .lb-hint { display: none; } }

@@ -5,12 +5,13 @@ const links = [...document.querySelectorAll("a.lb")];
 if (links.length) {
   const lang = document.documentElement.lang;
   const L = lang === "eu"
-    ? { prev: "Aurrekoa", next: "Hurrengoa", close: "Itxi", zin: "Handitu", zout: "Txikitu" }
-    : { prev: "Anterior", next: "Siguiente", close: "Cerrar", zin: "Ampliar", zout: "Reducir" };
+    ? { prev: "Aurrekoa", next: "Hurrengoa", close: "Itxi", zin: "Handitu", zout: "Txikitu", hint: "Bi aldiz sakatu edo atzamarrekin zabaldu handitzeko" }
+    : { prev: "Anterior", next: "Siguiente", close: "Cerrar", zin: "Ampliar", zout: "Reducir", hint: "Toca dos veces o separa los dedos para ampliar" };
 
   const dlg = document.createElement("dialog");
   dlg.className = "lightbox";
   dlg.innerHTML = `<div class="lb-stage"><img alt="" draggable="false"></div>
+    <p class="lb-hint">${L.hint}</p>
     <div class="lb-bar">
       <button type="button" data-lb="prev" aria-label="${L.prev}">←</button>
       <span class="lb-zoom">
@@ -38,6 +39,7 @@ if (links.length) {
     clamp();
     img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     stage.classList.toggle("zoomed", s > 1);
+    if (s > 1) dlg.classList.add("used");
   };
   // Zoom to `ns`, keeping the point (cx, cy) (offsets from the stage centre) still.
   const zoomTo = (ns, cx = 0, cy = 0) => {
@@ -137,6 +139,17 @@ if (links.length) {
   stage.addEventListener("pointerup", end);
   stage.addEventListener("pointercancel", end);
   window.addEventListener("resize", () => dlg.open && apply());
+
+  // Safari on iPhone/iPad sends its own pinch events and would zoom the whole page instead.
+  let gs = 1;
+  stage.addEventListener("gesturestart", (e) => { e.preventDefault(); gs = s; });
+  stage.addEventListener("gesturechange", (e) => {
+    e.preventDefault();
+    zoomTo(gs * e.scale, ...centre(e.clientX ?? innerWidth / 2, e.clientY ?? innerHeight / 2));
+  });
+  stage.addEventListener("gestureend", (e) => e.preventDefault());
+  // Keep the page behind still while the viewer is open.
+  new MutationObserver(() => document.documentElement.classList.toggle("lb-open", dlg.open)).observe(dlg, { attributes: true, attributeFilter: ["open"] });
 }
 
 // Kluba year links: open the chapter you jump to.
