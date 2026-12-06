@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photos from the municipal photo archive of Zarautz (zarautzkoartxiboa.org); refs in 'original'.",
+  "published": true,
+  "slug": "zke-1990",
+  "date": "1990",
+  "source": "https://www.zarautzkoartxiboa.org/",
+  "eu": {
+    "title": "1990",
+    "intro": "Xake partidak 1990ean. Argazkia: Antxon Etxeberria.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": "Zarautzko Artxiboa"
+  },
+  "es": {
+    "title": "1990",
+    "intro": "Partidas de ajedrez en 1990. Foto de Antxon Etxeberria.",
+    "more": "Ver la foto",
+    "sourceLabel": "Archivo de Zarautz"
+  },
+  "photos": [
+    {
+      "file": "fotos/1990/artxiboa-002357",
+      "date": "1990",
+      "original": "Zarautzko Artxiboa, ref. 002357",
+      "caption_eu": "Xakea, 1990. Argazkia: Antxon Etxeberria (Zarautzko Artxiboa, ref. 002357).",
+      "caption_es": "Ajedrez, 1990. Foto: Antxon Etxeberria (Archivo de Zarautz, ref. 002357)."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photos from the municipal photo archive of Zarautz (zarautzkoartxiboa.org); refs in 'original'.",
+  "published": true,
+  "slug": "zke-1973",
+  "date": "1973",
+  "source": "https://www.zarautzkoartxiboa.org/",
+  "eu": {
+    "title": "1973",
+    "intro": "Xake saioa 1973an: jokalari bat hainbat taulatan aldi berean jokatzen. Egile ezezaguna.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": "Zarautzko Artxiboa"
+  },
+  "es": {
+    "title": "1973",
+    "intro": "Sesión de ajedrez en 1973: un jugador juega en varios tableros a la vez. Autor anónimo.",
+    "more": "Ver la foto",
+    "sourceLabel": "Archivo de Zarautz"
+  },
+  "photos": [
+    {
+      "file": "fotos/1973/artxiboa-004777",
+      "date": "1973",
+      "original": "Zarautzko Artxiboa, ref. 004777",
+      "caption_eu": "Xakea, 1973. Argazkia: egile ezezaguna (Zarautzko Artxiboa, ref. 004777).",
+      "caption_es": "Ajedrez, 1973. Foto: autor anónimo (Archivo de Zarautz, ref. 004777)."
+    }
+  ]
+}

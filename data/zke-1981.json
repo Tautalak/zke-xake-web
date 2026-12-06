@@ -1,28 +1,63 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photo by Xanti Iruretagoiena, sent by the club (watermarked zarautzkoartxiboa.org).",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photos from the municipal photo archive of Zarautz (zarautzkoartxiboa.org); refs in 'original'.",
   "published": true,
   "slug": "zke-1981",
   "date": "1981",
-  "source": "",
+  "source": "https://www.zarautzkoartxiboa.org/",
   "eu": {
     "title": "1981",
-    "intro": "Sari banaketa 1981ean: gazte xakelari batek bere garaikurra jasotzen du.",
-    "more": "Argazkia ikusi",
-    "sourceLabel": ""
+    "intro": "Xake txapelketa baten sari banaketa, 1981ean. Argazkiak: Xanti Iruretagoiena.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Zarautzko Artxiboa"
   },
   "es": {
     "title": "1981",
-    "intro": "Entrega de premios en 1981: un joven ajedrecista recibe su trofeo.",
-    "more": "Ver la foto",
-    "sourceLabel": ""
+    "intro": "Entrega de premios de un torneo de ajedrez en 1981. Fotos de Xanti Iruretagoiena.",
+    "more": "Ver las fotos",
+    "sourceLabel": "Archivo de Zarautz"
   },
   "photos": [
     {
-      "file": "fotos/1981/sari-banaketa-1981",
+      "file": "fotos/1981/artxiboa-011264",
       "date": "1981",
-      "original": "",
-      "caption_eu": "Sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa).",
-      "caption_es": "Entrega de premios, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz)."
+      "original": "Zarautzko Artxiboa, ref. 011264",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011264).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011264)."
+    },
+    {
+      "file": "fotos/1981/artxiboa-011265",
+      "date": "1981",
+      "original": "Zarautzko Artxiboa, ref. 011265",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011265).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011265)."
+    },
+    {
+      "file": "fotos/1981/artxiboa-011266",
+      "date": "1981",
+      "original": "Zarautzko Artxiboa, ref. 011266",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011266).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011266)."
+    },
+    {
+      "file": "fotos/1981/artxiboa-011267",
+      "date": "1981",
+      "original": "Zarautzko Artxiboa, ref. 011267",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011267).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011267)."
+    },
+    {
+      "file": "fotos/1981/artxiboa-011268",
+      "date": "1981",
+      "original": "Zarautzko Artxiboa, ref. 011268",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011268).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011268)."
+    },
+    {
+      "file": "fotos/1981/artxiboa-011269",
+      "date": "1981",
+      "original": "Zarautzko Artxiboa, ref. 011269",
+      "caption_eu": "Xake txapelketa baten sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa, ref. 011269).",
+      "caption_es": "Entrega de premios de un torneo de ajedrez, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz, ref. 011269)."
     }
   ]
 }
