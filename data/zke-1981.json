@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photo by Xanti Iruretagoiena, sent by the club (watermarked zarautzkoartxiboa.org).",
+  "published": true,
+  "slug": "zke-1981",
+  "date": "1981",
+  "source": "",
+  "eu": {
+    "title": "1981",
+    "intro": "Sari banaketa 1981ean: gazte xakelari batek bere garaikurra jasotzen du.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "1981",
+    "intro": "Entrega de premios en 1981: un joven ajedrecista recibe su trofeo.",
+    "more": "Ver la foto",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/1981/sari-banaketa-1981",
+      "date": "1981",
+      "original": "",
+      "caption_eu": "Sari banaketa, 1981. Argazkia: Xanti Iruretagoiena (Zarautzko Artxiboa).",
+      "caption_es": "Entrega de premios, 1981. Foto: Xanti Iruretagoiena (Archivo de Zarautz)."
+    }
+  ]
+}
