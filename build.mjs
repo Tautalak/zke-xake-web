@@ -24,6 +24,8 @@ const LANGS = {
 };
 
 // Placeholder for data still missing (highlighted in yellow by .todo).
+// Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
+const SPONSORS = [{ name: "BM Supermercados", url: "https://www.bmsupermercados.es/" }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -602,7 +604,7 @@ ${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.why
       <ul class="sponsors">
         <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
              <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
-${[1, 2, 3].map((n) => `        <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n")}
+${SPONSORS.map((sp) => `        <li><a class="sponsor-name" href="${sp.url}" rel="noopener">${sp.name}</a></li>`).join("\n")}
       </ul>
     </div>
   </section>`,

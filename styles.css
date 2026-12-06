@@ -371,3 +371,4 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .why h3, .why p { padding: 0 18px; }
 .why-sec { padding-bottom: clamp(32px, 5vw, 56px); }
 section.cta-band, section.stats-band { border-top: 0 !important; }
+.sponsor-name { font-family: var(--display); font-weight: 800; font-size: 30px; text-decoration: none; text-align: center; line-height: 1; }
