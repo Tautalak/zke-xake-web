@@ -181,7 +181,7 @@ main > section:first-child { padding-top: 48px; }
 .formats b { display: block; font-size: 17px; }
 .formats span { display: block; font-size: 14px; color: var(--ink-soft); font-style: italic; }
 .series .facts { margin-top: 0; }
-.poster { margin: 24px 0 0; max-width: 360px; }
+.poster { margin: 0 0 32px; max-width: 640px; }
 .poster img { display: block; width: 100%; height: auto; border: 1px solid #bdb4a2; }
 
 /* Accessibility */

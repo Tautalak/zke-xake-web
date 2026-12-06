@@ -221,7 +221,7 @@ const PAGES = {
           ["…", "Eta bururatzen zaiguna"],
         ],
         dt: ["Data", "Ordua", "Lekua", "Formatua", "Sariak"],
-        dd: ["Igandea, 2027ko otsailaren 7a", "17:00 (izen-ematea 16:45ean, 5 €)", "Txikipolit, Zarautz", todo("Edizio honetako formatua"), "Ezustekoak"],
+        dd: [todo("Lehen edizioaren data"), todo("Ordua"), todo("Lekua"), todo("Edizio honetako formatua"), "Ezustekoak"],
         posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Txikipolit, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
       },
@@ -240,7 +240,7 @@ const PAGES = {
           ["…", "Y lo que se nos ocurra"],
         ],
         dt: ["Fecha", "Hora", "Lugar", "Formato", "Premios"],
-        dd: ["Domingo, 7 de febrero de 2027", "17:00 (inscripción a las 16:45, 5 €)", "Txikipolit, Zarautz", todo("Formato de esta edición"), "Sorpresa"],
+        dd: [todo("Fecha de la primera edición"), todo("Hora"), todo("Lugar"), todo("Formato de esta edición"), "Sorpresa"],
         posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Txikipolit, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
       },
@@ -254,7 +254,11 @@ const PAGES = {
         <h1 class="page-title">${c.h1}</h1>
       </div>
       <div>
-        <article class="series" id="tautalak-series" style="margin-top:0">
+        <figure class="poster">
+          <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+          <figcaption><a href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
+        </figure>
+        <article class="series" id="tautalak-series">
           <span class="tag open">${c.tag}</span>
           <h2 class="series-title">Tautalak Series</h2>
           <p class="series-ed">First edition</p>
@@ -265,10 +269,6 @@ ${c.formats.map(([n, d]) => `            <li><b>${n}</b><span>${d}</span></li>`)
           <dl class="facts">
 ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).join("\n")}
           </dl>
-          <figure class="poster">
-            <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1-sm.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 720px) 360px, 100vw" width="800" height="1131" alt="${c.posterAlt}" loading="lazy" decoding="async"></a>
-            <figcaption><a href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
-          </figure>
         </article>
       </div>
     </div>
