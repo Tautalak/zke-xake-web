@@ -6,14 +6,14 @@
   "source": "https://www.facebook.com/zkechess/",
   "eu": {
     "title": "2016",
-    "intro": "III. Ángel Suárez Memoriala (klubeko txapelketa soziala), 2016ko apirilean, eta urteko bideoak.",
+    "intro": "III. Ángel Suárez Memoriala (klubeko txapelketa soziala), 2016ko apirilean, Xake Festa 2016 eta urteko bideoak.",
     "more": "Argazkiak ikusi",
     "sourceLabel": "Klubaren Facebook orria",
     "videosTitle": "Bideoak"
   },
   "es": {
     "title": "2016",
-    "intro": "III Memorial Ángel Suárez (torneo social del club), abril de 2016, y los vídeos del año.",
+    "intro": "III Memorial Ángel Suárez (torneo social del club), abril de 2016, la Xake Festa 2016 y los vídeos del año.",
     "more": "Ver las fotos",
     "sourceLabel": "Página de Facebook del club",
     "videosTitle": "Vídeos"
@@ -63,6 +63,12 @@
     }
   ],
   "videos": [
+    {
+      "id": "SfVSHYu7b-g",
+      "date": "2016",
+      "eu": "Xake Festa 2016",
+      "es": "Xake Festa 2016"
+    },
     {
       "id": "qfoVFZn3wXw",
       "date": "2016",
