@@ -14,8 +14,8 @@
   --itsaso-2: #1d474d;
   --harri: #eef1ee;       /* page background: cool stone */
   --zuri: #ffffff;
-  --laku: #2e7d73;        /* sea green: links, accents */
-  --laku-soft: #5b7f79;   /* secondary text */
+  --laku: #276b62;        /* sea green: links, accents */
+  --laku-soft: #4d6d68;   /* secondary text */
   --lerro: #c9d4cf;       /* rules */
   --sq-light: #d6e2dc;
   --sq-dark: #5e8c82;
@@ -387,3 +387,11 @@ section.cta-band, section.stats-band { border-top: 0 !important; }
 .foot-sponsors + .wrap .colophon { padding-top: 24px; }
 #gure-babesleak { padding-top: clamp(40px, 6vw, 72px); }
 #gure-babesleak + #babesleak { padding-top: 0; }
+.colophon { color: #a9bdb6; }
+
+/* Kluba: jump to a year */
+.years { position: sticky; top: 0; z-index: 3; background: var(--harri); border-bottom: 1px solid var(--lerro); }
+.years .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: thin; }
+.years a { flex: none; font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; padding: 8px 12px; border-radius: 3px; text-decoration: none; }
+.years a:hover { background: var(--itsaso); color: var(--zuri); }
+.chapter-sec { scroll-margin-top: 72px; }

@@ -47,3 +47,11 @@ if (links.length) {
     if (e.key === "ArrowRight") show(index + 1);
   });
 }
+
+// Kluba year links: open the chapter you jump to.
+const openTarget = () => {
+  const sec = location.hash && document.getElementById(location.hash.slice(1));
+  sec?.querySelector("details.chapter")?.setAttribute("open", "");
+};
+window.addEventListener("hashchange", openTarget);
+openTarget();

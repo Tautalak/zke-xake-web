@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206j"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206k"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -90,14 +90,14 @@ const PAGES = {
         crestAlt: "Zarauzko Kirol Elkartearen armarria",
         nextH: "Hurrengoa",
         nextTag: "Hilabeteko lehen igandea",
-        nextText: "Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin: 960, blitz, dorre bat gabe…",
+        nextText: "Lehen edizioa: igandea, otsailak 7, 17:00, Txikipolit. Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin.",
         nextMore: "Informazio gehiago",
         whenH: "Noiz eta non",
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Asteartea, 18:00–20:00. 7 urtetik 99ra. <a href="eskola.html">Informazio gehiago</a>`,
-        league: "Etxeko talde-partidak lokal berean jokatzen dira.",
+        klass: `Asteartea, 18:00–20:00, 7 urtetik 99ra. Orokieta eta Lizardi ikastetxeetan ere bai. <a href="eskola.html">Ordutegiak</a>`,
+        league: `Hiru talde 2026ko Gipuzkoako Ligan: ZKE Zarautz A Preferente mailan, eta B eta C Hirugarren mailan. Etxeko partidak lokal berean jokatzen dira. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Mailak (FGA)</a>`,
         fee: "5 € hilean",
         note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
         ambience: "Txapelketaren giroa",
@@ -115,14 +115,14 @@ const PAGES = {
         crestAlt: "Escudo del Zarautz Kirol Elkartea",
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
-        nextText: "Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…",
+        nextText: "Primera edición: domingo 7 de febrero, 17:00, Txikipolit. Torneo mensual con premios sorpresa y formato cambiante.",
         nextMore: "Más información",
         whenH: "Cuándo y dónde",
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Martes, 18:00–20:00. De 7 a 99 años. <a href="eskola.html">Más información</a>`,
-        league: "Las partidas de equipo en casa se juegan en el mismo local.",
+        klass: `Martes, 18:00–20:00, de 7 a 99 años. También en los colegios Orokieta y Lizardi. <a href="eskola.html">Horarios</a>`,
+        league: `Tres equipos en la Liga Guipuzcoana 2026: ZKE Zarautz A en Preferente, y B y C en Tercera. Las partidas en casa se juegan en el mismo local. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Divisiones (FGA)</a>`,
         fee: "5 € al mes",
         note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
         ambience: "El ambiente del torneo",
@@ -211,8 +211,8 @@ const PAGES = {
           ["Aukera librea", "Formatua aukeran"],
           ["…", "Eta bururatzen zaiguna"],
         ],
-        dt: ["Data", "Ordua", "Lekua", "Formatua", "Sariak"],
-        dd: [todo("Lehen edizioaren data"), todo("Ordua"), todo("Lekua"), todo("Edizio honetako formatua"), "Ezustekoak"],
+        dt: ["Lehen edizioa", "Ordua", "Lekua", "Izen-ematea", "Sariak"],
+        dd: ["Igandea, 2027ko otsailak 7", "17:00", "Txikipolit, Zarautz", "16:45ean, 5 €", "Ezustekoak"],
         posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Txikipolit, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
       },
@@ -230,8 +230,8 @@ const PAGES = {
           ["Libre elección", "Formato a elegir"],
           ["…", "Y lo que se nos ocurra"],
         ],
-        dt: ["Fecha", "Hora", "Lugar", "Formato", "Premios"],
-        dd: [todo("Fecha de la primera edición"), todo("Hora"), todo("Lugar"), todo("Formato de esta edición"), "Sorpresa"],
+        dt: ["Primera edición", "Hora", "Lugar", "Inscripción", "Premios"],
+        dd: ["Domingo, 7 de febrero de 2027", "17:00", "Txikipolit, Zarautz", "A las 16:45, 5 €", "Sorpresa"],
         posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Txikipolit, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
       },
@@ -247,6 +247,18 @@ const PAGES = {
 
   <section id="txapelketak" class="page-body">
     <div class="wrap">
+      <script type="application/ld+json">${JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Event",
+          name: "Tautalak Series #1",
+          startDate: "2027-02-07T17:00:00+01:00",
+          eventStatus: "https://schema.org/EventScheduled",
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          location: { "@type": "Place", name: "Txikipolit", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
+          offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
+          organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
+          image: SITE + "kartelak/tautalak-series-1.jpg",
+        })}</script>
       <div>
         <figure class="poster">
           <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
@@ -293,6 +305,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
           ["2026", "Aire zabaleko txapelketa plazan, ekainaren 20an."],
         ],
         todoYear: "urtea",
+        yearsLabel: "Urteak",
         todoMore: "Beste mugarri batzuk gehitu",
       },
       es: {
@@ -316,6 +329,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
           ["2026", "Torneo al aire libre en la plaza el 20 de junio."],
         ],
         todoYear: "año",
+        yearsLabel: "Años",
         todoMore: "Añadir otros hitos",
       },
     }[l];
@@ -353,7 +367,12 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
     </div>
-  </section>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1), a)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
+  </section>
+  <nav class="years" aria-label="${c.yearsLabel}">
+    <div class="wrap">
+${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join("\n")}
+    </div>
+  </nav>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1), a)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
     };
   },
 
