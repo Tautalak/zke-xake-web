@@ -366,7 +366,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
           ["Adinak", "7 urtetik 99ra"],
           ["Ordutegia", "Asteartea, 18:00–20:00"],
           ["Prezioa", "5 € hilean"],
-          ["Izen-ematea", todo("Nola eman izena")],
+          ["Izen-ematea", `Urte osoan zehar eman dezakezu izena. Idatzi <a href="${PHONE.href}">${PHONE.text}</a> zenbakira, <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> helbidera edo Instagrameko <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a> kontura.`],
         ],
       },
       es: {
@@ -378,7 +378,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
           ["Edades", "De 7 a 99 años"],
           ["Horario", "Martes, 18:00–20:00"],
           ["Precio", "5 € al mes"],
-          ["Inscripción", todo("Cómo apuntarse")],
+          ["Inscripción", `Puedes apuntarte durante todo el año. Escríbenos al <a href="${PHONE.href}">${PHONE.text}</a>, a <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> o por Instagram a <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a>.`],
         ],
       },
     }[l];
