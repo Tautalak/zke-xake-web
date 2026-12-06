@@ -1,0 +1,63 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos copied from the Facebook album 'liga_ equipos 2013' (2 March 2013) into fotos/liga-2013/.",
+  "published": true,
+  "slug": "liga-2013",
+  "date": "2013-03-02",
+  "source": "https://www.facebook.com/media/set/?set=a.478105875578200&type=3",
+  "eu": {
+    "title": "2013",
+    "intro": "Gipuzkoako taldekako liga 2013: jokalekua prest.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Jatorrizko albuma (Facebook)"
+  },
+  "es": {
+    "title": "2013",
+    "intro": "Liga guipuzcoana por equipos 2013: la sala preparada.",
+    "more": "Ver las fotos",
+    "sourceLabel": "Álbum original (Facebook)"
+  },
+  "photos": [
+    {
+      "file": "fotos/liga-2013/liga-2013-1",
+      "original": "https://www.facebook.com/photo/?fbid=478106008911520",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-2",
+      "original": "https://www.facebook.com/photo/?fbid=478106032244851",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-3",
+      "original": "https://www.facebook.com/photo/?fbid=478106028911518",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-4",
+      "original": "https://www.facebook.com/photo/?fbid=478106105578177",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-5",
+      "original": "https://www.facebook.com/photo/?fbid=478106145578173",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-6",
+      "original": "https://www.facebook.com/photo/?fbid=478106182244836",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/liga-2013/liga-2013-7",
+      "original": "https://www.facebook.com/photo/?fbid=478106255578162",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}

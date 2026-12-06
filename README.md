@@ -20,7 +20,7 @@ js/lightbox.js     in-page photo viewer for gallery links (Kluba)
 fotos/             photos, two sizes each (fotos/2013: prize-giving copied from the old blog, 958 px)
 media/             background videos (hero, Giroa) and posters
 robots.txt, favicon.svg
-data/*.json        extra sections at the end of Kluba: photo galleries (sari-banaketa-2013) and the Facebook archive (facebook-artxiboa)
+data/*.json        Kluba chapters: photo galleries (liga-2013, sari-banaketa-2013; order set in GALLERIES in build.mjs) and the Facebook archive (facebook-artxiboa, unpublished)
 ```
 
 ### Workflow
