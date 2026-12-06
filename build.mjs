@@ -522,7 +522,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
 // WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy,
 // falling back to the original file if that fails.
 // ---------------------------------------------------------------------------
-const GALLERIES = ["data/zke-2026.json", "data/zke-2018.json", "data/zke-2017.json", "data/zke-2016.json", "data/zke-2015.json", "data/sari-banaketa-2013.json", "data/liga-2013.json"] // order = order on the page (newest first)
+const GALLERIES = ["data/zke-2026.json", "data/zke-2018.json", "data/zke-2017.json", "data/zke-2016.json", "data/zke-2015.json", "data/sari-banaketa-2013.json", "data/liga-2013.json", "data/zke-1975.json"] // order = order on the page (newest first)
   .filter((f) => existsSync(f))
   .map((f) => JSON.parse(readFileSync(f, "utf8")))
   .filter((g) => g.published);

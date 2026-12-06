@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. Photo sent by the club (watermarked FotoGAR / photo archive).",
+  "published": true,
+  "slug": "zke-1975",
+  "date": "1975",
+  "source": "",
+  "eu": {
+    "title": "1975",
+    "intro": "Gipuzkoako xake txapelketako irabazleak beren garaikurrekin: Irungo Leontxo García (txapelduna), Hondarribiko Alonso eta Donostiako Cegudo.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "1975",
+    "intro": "Los ganadores del Campeonato de Gipuzkoa de ajedrez con sus trofeos: Leontxo García, de Irun (campeón), Alonso, de Hondarribia, y Cegudo, de Donostia.",
+    "more": "Ver la foto",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/1975/gipuzkoa-1975",
+      "date": "1975",
+      "original": "",
+      "caption_eu": "Gipuzkoako xake txapelketako irabazleak, 1975. Argazkia: FotoGAR.",
+      "caption_es": "Ganadores del Campeonato de Gipuzkoa de ajedrez, 1975. Foto: FotoGAR."
+    }
+  ]
+}
