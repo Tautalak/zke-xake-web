@@ -364,8 +364,8 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         placesH: "Hiru lekutan",
         placesP: "Orokieta eta Lizardi ikastetxeetan eta klubeko egoitzan ematen ditugu klaseak.",
         places: [
-          ["Orokieta ikastetxea", "", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
-          ["Lizardi ikastetxea", "", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
+          ["Orokieta ikastetxea", "LH2–LH6", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
+          ["Lizardi ikastetxea", "DBH1–DBH4", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
           ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartero · 18:00–20:00"]]],
         ],
         rows: [
@@ -381,8 +381,8 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         placesH: "En tres sitios",
         placesP: "Damos clase en los colegios Orokieta y Lizardi y en la sede del club.",
         places: [
-          ["Colegio Orokieta", "", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
-          ["Colegio Lizardi", "", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
+          ["Colegio Orokieta", "2.º a 6.º de Primaria", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
+          ["Colegio Lizardi", "1.º a 4.º de ESO", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
           ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Todos los martes · 18:00–20:00"]]],
         ],
         rows: [
