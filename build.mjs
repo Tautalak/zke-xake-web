@@ -577,10 +577,10 @@ function archiveSection(g, l, num) {
       </div>
       <details class="chapter">
         <summary><span>${esc(c.intro)}</span><b>${esc(c.open)}</b></summary>
-        <ol class="timeline">
+${items ? `        <ol class="timeline">
 ${items}
-        </ol>${vids ? `
-        <h3 class="sub-h">${esc(c.videosTitle)}</h3>
+        </ol>` : ""}${vids ? `
+        <h3 class="sub-h"${items ? "" : ' style="margin-top:0"'}>${esc(c.videosTitle)}</h3>
         <ul class="video-links">
 ${vids}
         </ul>` : ""}
