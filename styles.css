@@ -540,3 +540,13 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .foot-sponsors { gap: 14px 32px; }
 .sponsor-card > div { gap: 18px; color: var(--sq-light); }
 .sponsor-card > div span { font-size: 15px; font-weight: 700; }
+.series-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.series .note { margin: 0; }
+
+/* Mobile: one scrolling row of sections instead of two wrapped lines */
+@media (max-width: 899px) {
+  .main-nav { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav nav, nav.main-nav { flex-wrap: nowrap; }
+  .main-nav a { white-space: nowrap; }
+}

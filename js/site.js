@@ -9,3 +9,8 @@ if (head) {
   head.addEventListener("transitionend", set);
   addEventListener("scroll", onScroll, { passive: true });
 }
+
+// Mobile: keep the current section visible in the scrolling menu.
+const cur = document.querySelector(".main-nav [aria-current]");
+const nav = cur?.closest(".main-nav");
+if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;

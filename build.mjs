@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261207b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261207c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -261,6 +261,9 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         dd: ["Igandea, 2027ko otsailak 7", "17:00", "Txikipolit, Zarautz", "16:45ean, 5 €", "Ezustekoak"],
         posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Txikipolit, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
+        calendar: "Gehitu egutegira",
+        signup: "Izena eman WhatsAppez",
+        calendarNote: "Egutegiak hileko lehen igande guztiak gehitzen ditu. Lekua edizioz edizio alda daiteke: begiratu hemen.",
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
@@ -281,6 +284,9 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         dd: ["Domingo, 7 de febrero de 2027", "17:00", "Txikipolit, Zarautz", "A las 16:45, 5 €", "Sorpresa"],
         posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Txikipolit, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
+        calendar: "Añadir al calendario",
+        signup: "Apúntate por WhatsApp",
+        calendarNote: "El calendario añade todos los primeros domingos de mes. El lugar puede cambiar en cada edición: consúltalo aquí.",
       },
     }[l];
     return {
@@ -323,6 +329,8 @@ ${c.formats.map(([n, d, g]) => `            <li><i class="glyph${g.length < 5 ? 
           <dl class="facts">
 ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).join("\n")}
           </dl>
+          <p class="series-actions"><a class="btn primary" href="${a}tautalak-series.ics" download>${c.calendar}</a> <a class="btn" href="https://wa.me/34634414278" rel="noopener">${c.signup}</a></p>
+          <p class="note">${c.calendarNote}</p>
         </article>
       </div>
     </div>
