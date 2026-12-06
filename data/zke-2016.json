@@ -1,5 +1,5 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2016, copied into fotos/2016/. A newspaper clipping and a third-party tournament poster were left out. Videos link to YouTube.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2016, copied into fotos/2016/. A newspaper clipping and a third-party tournament poster were left out. Videos link to YouTube. Screenshots of computer standings/pairings were removed.",
   "published": true,
   "slug": "zke-2016",
   "date": "2016",
@@ -19,20 +19,6 @@
     "videosTitle": "Vídeos"
   },
   "photos": [
-    {
-      "file": "fotos/2016/zke-2016-01",
-      "date": "2016-04-23",
-      "original": "https://www.facebook.com/photo/?fbid=1000841053304677",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2016/zke-2016-02",
-      "date": "2016-04-23",
-      "original": "https://www.facebook.com/photo/?fbid=1000841056638010",
-      "caption_eu": "",
-      "caption_es": ""
-    },
     {
       "file": "fotos/2016/zke-2016-03",
       "date": "2016-04-23",
@@ -72,13 +58,6 @@
       "file": "fotos/2016/zke-2016-08",
       "date": "2016-04-23",
       "original": "https://www.facebook.com/photo/?fbid=1000841026638013",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2016/zke-2016-09",
-      "date": "2016-04-23",
-      "original": "https://www.facebook.com/photo/?fbid=1000841286637987",
       "caption_eu": "",
       "caption_es": ""
     }

@@ -1,19 +1,19 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2017, copied into fotos/2017/. Only 11 of the 109 photos of the 'Liga por equipos 2017, Ronda 2' album were copied (the rest are near-identical); a third-party tournament poster was left out. Videos link to YouTube.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2017, copied into fotos/2017/. Only 11 of the 109 photos of the 'Liga por equipos 2017, Ronda 2' album were copied (the rest are near-identical); a third-party tournament poster was left out. Videos link to YouTube. Screenshots of computer standings/pairings were removed.",
   "published": true,
   "slug": "zke-2017",
   "date": "2017",
   "source": "https://www.facebook.com/zkechess/",
   "eu": {
     "title": "2017",
-    "intro": "Taldekako liga (2. jardunaldia, Zarautzko kiroldegian, urtarrilean) eta IV. Ángel Suárez Memoriala (maiatzean).",
+    "intro": "Taldekako liga (2. jardunaldia, Zarautzko kiroldegian, 2017ko urtarrilean) eta urteko bideoak.",
     "more": "Argazkiak ikusi",
     "sourceLabel": "Klubaren Facebook orria",
     "videosTitle": "Bideoak"
   },
   "es": {
     "title": "2017",
-    "intro": "Liga por equipos (2.ª ronda, polideportivo de Zarautz, enero) y IV Memorial Ángel Suárez (mayo).",
+    "intro": "Liga por equipos (2.ª ronda, polideportivo de Zarautz, enero de 2017) y los vídeos del año.",
     "more": "Ver las fotos",
     "sourceLabel": "Página de Facebook del club",
     "videosTitle": "Vídeos"
@@ -93,34 +93,6 @@
       "file": "fotos/2017/zke-2017-11",
       "date": "2017-01-22",
       "original": "https://www.facebook.com/photo/?fbid=1204883692900411",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2017/zke-2017-12",
-      "date": "2017-05-12",
-      "original": "https://www.facebook.com/photo/?fbid=1309498935772219",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2017/zke-2017-13",
-      "date": "2017-05-12",
-      "original": "https://www.facebook.com/photo/?fbid=1309669319088514",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2017/zke-2017-14",
-      "date": "2017-05-12",
-      "original": "https://www.facebook.com/photo/?fbid=1309670139088432",
-      "caption_eu": "",
-      "caption_es": ""
-    },
-    {
-      "file": "fotos/2017/zke-2017-15",
-      "date": "2017-05-23",
-      "original": "https://www.facebook.com/photo/?fbid=1318842461504533",
       "caption_eu": "",
       "caption_es": ""
     }
