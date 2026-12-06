@@ -17,7 +17,7 @@ styles.css         shared styles
 js/board.js        hero board diagram (home only)
 js/bg-video.js     background video loader + pause button (home only)
 js/lightbox.js     in-page photo viewer for gallery links (Kluba)
-fotos/             tournament photos, two sizes each
+fotos/             photos, two sizes each (fotos/2013: prize-giving copied from the old blog, 958 px)
 media/             background videos (hero, Giroa) and posters
 robots.txt, favicon.svg
 data/*.json        extra sections at the end of Kluba: photo galleries (sari-banaketa-2013) and the Facebook archive (facebook-artxiboa)
@@ -40,7 +40,7 @@ npx serve .
 ## Editing content
 
 - **Pending data** is written as `todo("…")` in `build.mjs` and rendered as `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
-- **Galleries on Kluba** (`data/sari-banaketa-2013.json`): edit title/intro per language, remove or reorder photos (first 6 shown, the rest behind "see all"), add captions, or set `"published": false` to hide the section; then rebuild. Images are hotlinked from the old WordPress.com blog (resized with `?w=800`, falling back to the original if that fails); if that blog is ever deleted they will break, so download them into the repo before then.
+- **Galleries on Kluba** (`data/sari-banaketa-2013.json`): edit title/intro per language, remove or reorder photos (first 6 shown, the rest behind "see all"), add captions, or set `"published": false` to hide the section; then rebuild. Photos are stored in `fotos/2013/` (`file` in the JSON); `original` keeps the old blog URL for reference.
 - **Facebook archive on Kluba** (`data/facebook-artxiboa.json`): timeline items and linked YouTube videos per language; edit, reorder, delete or set `"published": false`, then rebuild.
 - **Sponsors**: the `babesleak` page in `build.mjs`; logos go in `babesleak/`.
 - **Board diagram**: change `FEN` in `js/board.js` and `moves`/`boardCaption` in the `index` page of `build.mjs`.
