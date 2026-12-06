@@ -207,3 +207,10 @@ main > section:first-child { padding-top: 48px; }
 /* Photo filling the empty left column under a section title (desktop only) */
 .side-photo { display: none; }
 @media (min-width: 860px) { .side-photo { display: block; width: 100%; height: auto; margin-top: 20px; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid #bdb4a2; } }
+
+/* "See all photos" for galleries (no JS: <details>) */
+.more-photos { margin-top: 4px; }
+.more-photos > summary { list-style: none; display: inline-block; cursor: pointer; background: none; color: var(--ink); }
+.more-photos > summary::-webkit-details-marker { display: none; }
+.more-photos > summary:hover { color: var(--accent); border-color: var(--accent); }
+.more-photos[open] > summary { display: none; }

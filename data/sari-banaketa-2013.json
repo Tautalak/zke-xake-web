@@ -1,5 +1,5 @@
 {
-  "_help": "Edit this file and run `node build.mjs`. 'published': false keeps the page out of the generated site. Remove a photo by deleting its line; reorder by moving lines. Captions are optional.",
+  "_help": "Shown as a section at the end of the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides the section. Remove a photo by deleting its entry; reorder by moving entries; the first 6 are shown, the rest behind a 'see all' button. Captions are optional.",
   "published": true,
   "slug": "sari-banaketa-2013",
   "date": "2013-12-16",
@@ -7,12 +7,14 @@
   "eu": {
     "title": "Sari banaketa 2013",
     "intro": "Sari banaketako argazkiak, klubaren blogean 2013ko abenduaren 16an argitaratuak.",
-    "sourceLabel": "Jatorrizko argitalpena"
+    "sourceLabel": "Jatorrizko argitalpena",
+    "more": "Argazki guztiak ikusi"
   },
   "es": {
     "title": "Entrega de premios 2013",
     "intro": "Fotos de la entrega de premios, publicadas en el blog del club el 16 de diciembre de 2013.",
-    "sourceLabel": "Publicación original"
+    "sourceLabel": "Publicación original",
+    "more": "Ver todas las fotos"
   },
   "photos": [
     {

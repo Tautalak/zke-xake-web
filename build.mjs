@@ -351,7 +351,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         <li><span class="yr todo">[${c.todoYear}]</span>${todo(c.todoMore)}</li>
       </ol>
     </div>
-  </section>`,
+  </section>${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + 3)).join("")}`,
     };
   },
 
@@ -496,9 +496,10 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
 
 
 // ---------------------------------------------------------------------------
-// Standalone gallery pages from data/*.json (not in the menu, not in the sitemap,
-// noindex). Edit the JSON and rebuild. See data/sari-banaketa-2013.json.
-// WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy.
+// Photo galleries shown as extra sections on the Kluba page, from data/*.json.
+// Edit the JSON and rebuild; "published": false hides a gallery.
+// WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy,
+// falling back to the original file if that fails.
 // ---------------------------------------------------------------------------
 const GALLERIES = ["data/sari-banaketa-2013.json"]
   .filter((f) => existsSync(f))
@@ -507,40 +508,40 @@ const GALLERIES = ["data/sari-banaketa-2013.json"]
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const sized = (src, w) => (/wordpress\.com\//.test(src) ? `${src}?w=${w}` : src);
+const VISIBLE = 6; // photos shown before "see all"
 
-for (const g of GALLERIES) {
-  PAGES[g.slug] = (l) => {
-    const c = g[l];
-    const figs = g.photos
-      .map((p, i) => {
-        const cap = p[`caption_${l}`];
-        const alt = cap || `${c.title} (${i + 1})`;
-        return `          <figure>
+function gallerySection(g, l, num) {
+  const c = g[l];
+  const fig = (p, i) => {
+    const cap = p[`caption_${l}`];
+    const alt = cap || `${c.title} (${i + 1})`;
+    return `          <figure>
             <a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(sized(p.src, 800))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="if(this.src!==this.parentNode.href)this.src=this.parentNode.href"></a>${cap ? `\n            <figcaption>${esc(cap)}</figcaption>` : ""}
           </figure>`;
-      })
-      .join("\n");
-    return {
-      title: `${c.title} · ZKE Xake Taldea`,
-      description: c.intro,
-      noindex: true,
-      body: `  <section id="${g.slug}">
+  };
+  const first = g.photos.slice(0, VISIBLE).map(fig).join("\n");
+  const rest = g.photos.slice(VISIBLE).map((p, i) => fig(p, i + VISIBLE)).join("\n");
+  return `  <section id="${g.slug}">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <span class="move">${g.date.slice(0, 4)}</span>
-        <h1 class="page-title">${esc(c.title)}</h1>
+        <span class="move">${num}.</span>
+        <h2>${esc(c.title)}</h2>
       </div>
       <div>
         <p>${esc(c.intro)}</p>
         <div class="photos">
-${figs}
-        </div>
+${first}
+        </div>${rest ? `
+        <details class="more-photos">
+          <summary class="btn">${esc(c.more)} (${g.photos.length})</summary>
+          <div class="photos">
+${rest}
+          </div>
+        </details>` : ""}
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
       </div>
     </div>
-  </section>`,
-    };
-  };
+  </section>`;
 }
 
 const ORDER = ["index", "txapelketak", "kluba", "eskola", "babesleak", "harremana"];
@@ -744,10 +745,7 @@ for (const lang of ["eu", "es"]) {
   for (const page of ORDER) {
     writeFileSync(LANGS[lang].dir + file(page), render(lang, page));
   }
-  for (const g of GALLERIES) {
-    writeFileSync(LANGS[lang].dir + file(g.slug), render(lang, g.slug));
-  }
 }
 writeFileSync("404.html", render404());
 writeFileSync("sitemap.xml", sitemap());
-console.log(`Built ${ORDER.length * 2} pages + ${GALLERIES.length * 2} gallery pages + 404.html + sitemap.xml`);
+console.log(`Built ${ORDER.length * 2} pages (${GALLERIES.length} gallery section(s) on Kluba) + 404.html + sitemap.xml`);
