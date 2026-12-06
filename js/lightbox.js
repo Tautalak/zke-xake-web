@@ -92,7 +92,10 @@ if (links.length) {
     e.preventDefault();
     zoomTo(s * Math.exp(-e.deltaY * 0.0025), ...centre(e.clientX, e.clientY));
   }, { passive: false });
+  let lastType = "mouse";
   stage.addEventListener("dblclick", (e) => {
+    // Touch double taps are handled in pointerdown; the browser's synthetic dblclick would undo them.
+    if (lastType !== "mouse") return;
     if (s > 1) zoomTo(1);
     else zoomTo(2.5, ...centre(e.clientX, e.clientY));
   });
@@ -101,6 +104,7 @@ if (links.length) {
   const pts = new Map();
   let start = null, lastTap = 0;
   stage.addEventListener("pointerdown", (e) => {
+    lastType = e.pointerType;
     stage.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, [e.clientX, e.clientY]);
     start = { x: e.clientX, y: e.clientY, tx, ty, s, d: null };
