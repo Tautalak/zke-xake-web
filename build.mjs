@@ -92,7 +92,7 @@ const PAGES = {
         whenH: "Noiz eta non",
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
-        place: todo("Lokala eta helbidea"),
+        place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
         klass: `Asteartea, 18:00–20:00. 7 urtetik 99ra. <a href="eskola.html">Informazio gehiago</a>`,
         league: "Etxeko talde-partidak lokal berean jokatzen dira.",
         fee: "5 € hilean",
@@ -119,7 +119,7 @@ const PAGES = {
         whenH: "Cuándo y dónde",
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
-        place: todo("Local y dirección"),
+        place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
         klass: `Martes, 18:00–20:00. De 7 a 99 años. <a href="eskola.html">Más información</a>`,
         league: "Las partidas de equipo en casa se juegan en el mismo local.",
         fee: "5 € al mes",
@@ -187,7 +187,6 @@ const PAGES = {
       </div>
       <div>
         <dl class="facts">
-          <!-- Previously used: ZKE headquarters at Musika Plaza, and Aritzbatalde kiroldegia (Zuberoa kalea) for league matches. Confirm which is current. -->
           <div><dt>${c.dt[0]}</dt><dd>${c.place}, Zarautz</dd></div>
           <div><dt>${c.dt[1]}</dt><dd>${c.klass}</dd></div>
           <div><dt>${c.dt[2]}</dt><dd>${c.league}</dd></div>
@@ -457,7 +456,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
         h1: "Harremana",
         dt: ["Emaila", "Telefonoa", "Bulegoa", "Klasea", "Sareak"],
         map: "Mapan ikusi",
-        klass: `Asteartea, 18:00–20:00 · ${todo("Klasearen lekua")}`,
+        klass: "Asteartea, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "Telefonoa xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
       },
       es: {
@@ -466,7 +465,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
         h1: "Contacto",
         dt: ["Email", "Teléfono", "Oficina", "Clase", "Redes"],
         map: "Ver en el mapa",
-        klass: `Martes, 18:00–20:00 · ${todo("Lugar de la clase")}`,
+        klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "El teléfono es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
       },
     }[l];
