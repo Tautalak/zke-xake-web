@@ -184,7 +184,7 @@ const PAGES = {
       <div class="sec-head">
         <span class="move">2.</span>
         <h2>${c.whenH}</h2>
-        <img class="side-photo" src="${a}fotos/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
+        <img class="side-photo" src="${a}fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
       </div>
       <div>
         <dl class="facts">
@@ -509,7 +509,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
 // WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy,
 // falling back to the original file if that fails.
 // ---------------------------------------------------------------------------
-const GALLERIES = ["data/liga-2013.json", "data/sari-banaketa-2013.json", "data/zke-2015.json", "data/zke-2016.json", "data/zke-2017.json", "data/zke-2018.json"] // order = order on the page
+const GALLERIES = ["data/liga-2013.json", "data/sari-banaketa-2013.json", "data/zke-2015.json", "data/zke-2016.json", "data/zke-2017.json", "data/zke-2018.json", "data/zke-2026.json"] // order = order on the page
   .filter((f) => existsSync(f))
   .map((f) => JSON.parse(readFileSync(f, "utf8")))
   .filter((g) => g.published);
@@ -545,8 +545,8 @@ ${all}
         <h3 class="sub-h">${esc(c.videosTitle)}</h3>
         <ul class="video-links">
 ${videoItems(g.videos, l)}
-        </ul>` : ""}
-        <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
+        </ul>` : ""}${g.source ? `
+        <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>` : ""}
       </details>
     </div>
   </section>`;

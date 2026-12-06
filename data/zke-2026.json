@@ -1,0 +1,462 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos of the open-air tournament on 20 June 2026 (project files, converted from CR2) in fotos/2026/.",
+  "published": true,
+  "slug": "zke-2026",
+  "date": "2026",
+  "source": "",
+  "eu": {
+    "title": "2026",
+    "intro": "Aire zabaleko txapelketa Zarautzko plazan, 2026ko ekainaren 20an: partidak eta sari banaketa.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2026",
+    "intro": "Torneo al aire libre en la plaza de Zarautz, 20 de junio de 2026: partidas y entrega de premios.",
+    "more": "Ver las fotos",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2026/zke-2026-3153",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3155",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3157",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3161",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3165",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3169",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3170",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3171",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3173",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3176",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3177",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3180",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3181",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3183",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3184",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3190",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3192",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3198",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3202",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3204",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3210",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3215",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3216",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3221",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3224",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3225",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3226",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3230",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3234",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3241",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3242",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3246",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3250",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3252",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3253",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3257",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3263",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3268",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3269",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3271",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3286",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3290",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3293",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3294",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3302",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3303",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3305",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3308",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3309",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3310",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3314",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3315",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3319",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3324",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3325",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3328",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3336",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3337",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3341",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3344",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3346",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3349",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/zke-2026-3351",
+      "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}
