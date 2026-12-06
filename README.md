@@ -14,7 +14,6 @@ build.mjs          content (both languages) + layout -> generates all HTML, 404.
 index.html …       generated Basque pages (do not edit by hand)
 es/*.html          generated Spanish pages (do not edit by hand)
 styles.css         shared styles
-js/board.js        hero board diagram (home only)
 js/bg-video.js     background video loader + pause button (home only)
 js/lightbox.js     in-page photo viewer for gallery links (Kluba)
 fotos/             photos, two sizes each (one folder per year; fotos/2026 converted from the CR2 originals)
@@ -44,7 +43,6 @@ npx serve .
 - **Galleries on Kluba** (`data/sari-banaketa-2013.json`): edit title/intro per language, remove or reorder photos (first 6 shown, the rest behind "see all"), add captions, or set `"published": false` to hide the section; then rebuild. Photos are stored in `fotos/2013/` (`file` in the JSON); `original` keeps the old blog URL for reference.
 - **Facebook archive on Kluba** (`data/facebook-artxiboa.json`): timeline items and linked YouTube videos per language; edit, reorder, delete or set `"published": false`, then rebuild.
 - **Sponsors**: the `babesleak` page in `build.mjs`; logos go in `babesleak/`.
-- **Board diagram**: change `FEN` in `js/board.js` and `moves`/`boardCaption` in the `index` page of `build.mjs`.
 - **Photos**: JPGs in `fotos/`, two sizes each: `<name>-sm.jpg` (800px) and `<name>.jpg` (1600px). Strip EXIF/GPS before adding new ones.
 
 ## Known limitations
