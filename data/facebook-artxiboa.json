@@ -1,6 +1,6 @@
 {
   "_help": "Shown as a section at the end of the Kluba page (both languages), after the photo galleries. Collected from the old Facebook page facebook.com/zkechess (posts 2013-2020). Edit and run `node build.mjs`. 'published': false hides the section. Delete, reorder or reword items freely. Videos are linked (thumbnail from YouTube), not embedded.",
-  "published": true,
+  "published": false,
   "slug": "facebook-artxiboa",
   "source": "https://www.facebook.com/zkechess/",
   "eu": {
@@ -18,54 +18,5 @@
     "open": "Ver el archivo"
   },
   "items": [],
-  "videos": [
-    {
-      "id": "cr9psieLcck",
-      "date": "2017-04",
-      "eu": "Xake Festa 2017",
-      "es": "Xake Festa 2017"
-    },
-    {
-      "id": "nqIEbAbtoCo",
-      "date": "2017-05",
-      "eu": "II. Zarautz Xake Festaren aurkezpena",
-      "es": "Presentación de la II Xake Festa Zarautz"
-    },
-    {
-      "id": "8h65au6wMUo",
-      "date": "2017-07",
-      "eu": "Teófilo Gil 2017 / Euskadiko beteranoen txapelketa 2017",
-      "es": "Teófilo Gil 2017 / Cto. de Euskadi de veteranos 2017"
-    },
-    {
-      "id": "XQEz3Rf_fy0",
-      "date": "2017-07",
-      "eu": "Teófilo Gil 2017 / Euskadiko beteranoen txapelketa 2017",
-      "es": "Teófilo Gil 2017 / Cto. de Euskadi de veteranos 2017"
-    },
-    {
-      "id": "OXJFdwuz8qA",
-      "date": "2017-07",
-      "eu": "Teófilo Gil 2017 / Euskadiko beteranoen txapelketa 2017",
-      "es": "Teófilo Gil 2017 / Cto. de Euskadi de veteranos 2017"
-    },
-    {
-      "id": "qfoVFZn3wXw",
-      "date": "2016-06",
-      "eu": "Sari banaketa (Bingen)",
-      "es": "Entrega de premios (Bingen)"
-    },
-    {
-      "id": "AaWLh3Tbd2U",
-      "date": "2016-06",
-      "eu": "Beteranoak 2015",
-      "es": "Veteranos 2015"
-    },
-    {
-      "id": "3N33e5IoE28",
-      "date": "2016-06",
-      "eu": "Beteranoak 2015",
-      "es": "Veteranos 2015"
-    }
-  ]
+  "videos": []
 }
