@@ -19,7 +19,7 @@ js/bg-video.js     background video loader + pause button (home only)
 fotos/             tournament photos, two sizes each
 media/             background videos (hero, Giroa) and posters
 robots.txt, favicon.svg
-data/*.json        photo galleries shown as sections at the end of Kluba (e.g. sari-banaketa-2013)
+data/*.json        extra sections at the end of Kluba: photo galleries (sari-banaketa-2013) and the Facebook archive (facebook-artxiboa)
 ```
 
 ### Workflow
@@ -40,6 +40,7 @@ npx serve .
 
 - **Pending data** is written as `todo("…")` in `build.mjs` and rendered as `<span class="todo">…</span>` and highlighted in yellow. Fill it in, then delete the `.todo` CSS rule.
 - **Galleries on Kluba** (`data/sari-banaketa-2013.json`): edit title/intro per language, remove or reorder photos (first 6 shown, the rest behind "see all"), add captions, or set `"published": false` to hide the section; then rebuild. Images are hotlinked from the old WordPress.com blog (resized with `?w=800`, falling back to the original if that fails); if that blog is ever deleted they will break, so download them into the repo before then.
+- **Facebook archive on Kluba** (`data/facebook-artxiboa.json`): timeline items and linked YouTube videos per language; edit, reorder, delete or set `"published": false`, then rebuild.
 - **Sponsors**: the `babesleak` page in `build.mjs`; logos go in `babesleak/`.
 - **Board diagram**: change `FEN` in `js/board.js` and `moves`/`boardCaption` in the `index` page of `build.mjs`.
 - **Photos**: JPGs in `fotos/`, two sizes each: `<name>-sm.jpg` (800px) and `<name>.jpg` (1600px). Strip EXIF/GPS before adding new ones.

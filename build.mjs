@@ -351,7 +351,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         <li><span class="yr todo">[${c.todoYear}]</span>${todo(c.todoMore)}</li>
       </ol>
     </div>
-  </section>${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + 3)).join("")}`,
+  </section>${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + 3)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + 3)).join("")}`,
     };
   },
 
@@ -538,6 +538,53 @@ ${first}
 ${rest}
           </div>
         </details>` : ""}
+        <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
+      </div>
+    </div>
+  </section>`;
+}
+
+// Archive section (timeline + linked videos) on Kluba, from data/facebook-artxiboa.json.
+const ARCHIVES = ["data/facebook-artxiboa.json"]
+  .filter((f) => existsSync(f))
+  .map((f) => JSON.parse(readFileSync(f, "utf8")))
+  .filter((g) => g.published);
+
+const MONTHS = {
+  eu: ["urt.", "ots.", "mar.", "api.", "mai.", "eka.", "uzt.", "abu.", "ira.", "urr.", "aza.", "abe."],
+  es: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."],
+};
+const ym = (d, l) => {
+  const [y, m] = d.split("-");
+  return m ? `${y} ${MONTHS[l][Number(m) - 1]}` : y;
+};
+
+function archiveSection(g, l, num) {
+  const c = g[l];
+  const items = g.items.map((it) => `        <li><span class="yr">${ym(it.date, l)}</span><span>${esc(it[l])}</span></li>`).join("\n");
+  const vids = (g.videos || [])
+    .map(
+      (v) => `          <li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">
+            <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span><b>${esc(v[l])}</b><i>${ym(v.date, l)} · YouTube</i></span>
+          </a></li>`,
+    )
+    .join("\n");
+  return `  <section id="${g.slug}">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">${num}.</span>
+        <h2>${esc(c.title)}</h2>
+      </div>
+      <div>
+        <p>${esc(c.intro)}</p>
+        <ol class="timeline">
+${items}
+        </ol>${vids ? `
+        <h3 class="sub-h">${esc(c.videosTitle)}</h3>
+        <ul class="video-links">
+${vids}
+        </ul>` : ""}
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
       </div>
     </div>
