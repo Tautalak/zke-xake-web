@@ -42,7 +42,7 @@ const T = {
       links: "Estekak",
       blog: "Klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
-      colophon: "Zarauzko Kirol Elkartea · Xake saila",
+      colophon: "Zarauzko Kirol Elkartea · Xake saila. Zarautzko armarria: Heralder, CC BY-SA 4.0 (Wikimedia Commons).",
     },
     pause: "Gelditu",
     play: "Jarraitu",
@@ -59,7 +59,7 @@ const T = {
       links: "Enlaces",
       blog: "Blog del club",
       fed: "Federación Guipuzcoana de Ajedrez",
-      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
+      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez. Escudo de Zarautz: Heralder, CC BY-SA 4.0 (Wikimedia Commons).",
     },
     pause: "Pausa",
     play: "Reanudar",
@@ -83,9 +83,7 @@ const PAGES = {
         lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen gara, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Ez da beharrezkoa piezak mugitzen jakitea etortzeko.",
         cta1: "Etorri jokatzera",
         cta2: "Eskola",
-        boardLabel: "Xake posizio baten diagrama",
-        moves: "1.e4 e5 2.Zf3 Zc6 3.Ab5 a6", // Z = zaldia, A = alfila
-        boardCaption: "Espainiar irekiera. Zuriek jokatzen dute.",
+        crestAlt: "Zarautzko armarria",
         nextH: "Hurrengoa",
         nextTag: "Hilabeteko lehen igandea",
         nextText: "Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin: 960, blitz, dorre bat gabe…",
@@ -110,9 +108,7 @@ const PAGES = {
         lead: "Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.",
         cta1: "Ven a jugar",
         cta2: "Escuela",
-        boardLabel: "Diagrama de una posición de ajedrez",
-        moves: "1.e4 e5 2.Cf3 Cc6 3.Ab5 a6",
-        boardCaption: "Apertura española. Juegan blancas.",
+        crestAlt: "Escudo de Zarautz",
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
         nextText: "Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…",
@@ -131,7 +127,7 @@ const PAGES = {
     return {
       title: c.title,
       description: c.description,
-      scripts: ["js/board.js", "js/bg-video.js"],
+      scripts: ["js/bg-video.js"],
       jsonLd: true,
       body: `  <div class="hero">
     <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
@@ -149,15 +145,8 @@ const PAGES = {
         </div>
       </div>
 
-      <figure class="board" aria-label="${c.boardLabel}">
-        <div class="board-frame">
-          <div class="grid" id="board"></div>
-        </div>
-        <div class="files" aria-hidden="true">
-          <span></span><span class="coord">a</span><span class="coord">b</span><span class="coord">c</span><span class="coord">d</span><span class="coord">e</span><span class="coord">f</span><span class="coord">g</span><span class="coord">h</span>
-        </div>
-        <!-- Replace FEN in js/board.js and this caption with a position from one of the club's own games. -->
-        <figcaption><b>${c.moves}</b> — ${c.boardCaption}</figcaption>
+      <figure class="crest">
+        <img src="${a}media/zarautz-armarria.webp" width="468" height="694" alt="${c.crestAlt}" fetchpriority="high" decoding="async">
       </figure>
     </div>
   </div>

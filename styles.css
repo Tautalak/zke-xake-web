@@ -277,3 +277,8 @@ main { flex: 1; }
 @media (min-width: 900px) { #eskola .wrap > div { max-width: none; display: grid; grid-template-columns: 1fr 360px; gap: 12px 48px; align-items: start; } #eskola .wrap > div > p { grid-column: 1; } #eskola .wide-photo { grid-column: 2; grid-row: 1 / span 2; margin: 0; } #eskola .facts { grid-column: 1; } }
 @media (max-width: 719px) { .chapter .peek { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) { #eskola .wrap > div { align-content: start; } #eskola .facts { margin-top: 16px; } }
+
+/* Hero crest (replaces the board diagram) */
+figure.crest { margin: 0; justify-self: center; width: min(62%, 300px); }
+figure.crest img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+@media (max-width: 899px) { figure.crest { width: min(44%, 200px); order: -1; justify-self: start; } }
