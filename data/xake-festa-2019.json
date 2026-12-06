@@ -1,0 +1,42 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page. Photos published by Zumaia Guka (posted by Kbi Zumaiako Xake Kluba), licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): keep the credit and the licence.",
+  "published": true,
+  "slug": "xake-festa-2019",
+  "date": "2019-05-18",
+  "source": "https://zumaiaguka.eus/zumaia/1558268520234-zumaiako-xake-jokalari-gazteak-bikain-zarauzko-iv-xake-festan",
+  "eu": {
+    "title": "IV. Xake Festa",
+    "intro": "Zarauzko IV. Xake Festa, 2019ko maiatzean: 200 haur baino gehiago, zazpi partida egun bakarrean.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Argazkiak: Zumaia Guka (CC BY-SA 3.0)"
+  },
+  "es": {
+    "title": "IV Xake Festa",
+    "intro": "IV Xake Festa de Zarautz, mayo de 2019: más de 200 niños y niñas, siete partidas en un solo día.",
+    "more": "Ver las fotos",
+    "sourceLabel": "Fotos: Zumaia Guka (CC BY-SA 3.0)"
+  },
+  "photos": [
+    {
+      "file": "fotos/2019-xake-festa/xake-festa-2019-01",
+      "date": "2019-05-18",
+      "original": "https://cloud.tokimedia.eus/d/zar/57333_1594020519.jpeg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2019-xake-festa/xake-festa-2019-02",
+      "date": "2019-05-18",
+      "original": "https://cloud.tokimedia.eus/d/zar/57334_1594020519.jpeg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2019-xake-festa/xake-festa-2019-03",
+      "date": "2019-05-18",
+      "original": "https://cloud.tokimedia.eus/d/zar/57335_1594020520.jpeg",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}
