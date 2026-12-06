@@ -362,6 +362,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
         p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
         rows: [
+          ["Lekua", `Klubean (<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>) eta Orokieta ikastetxean`],
           ["Adinak", "7 urtetik 99ra"],
           ["Ordutegia", "Asteartea, 18:00–20:00"],
           ["Prezioa", "5 € hilean"],
@@ -375,6 +376,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
         p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
         rows: [
+          ["Lugar", `En el club (<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>) y en el colegio Orokieta`],
           ["Edades", "De 7 a 99 años"],
           ["Horario", "Martes, 18:00–20:00"],
           ["Precio", "5 € al mes"],
