@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -276,7 +276,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
     };
   },
 
-  kluba: (l) => {
+  kluba: (l, a) => {
     const c = {
       eu: {
         title: "Kluba · ZKE Xake Taldea",
@@ -328,6 +328,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
     return {
       title: c.title,
       description: c.description,
+      scripts: GALLERIES.length ? ["js/lightbox.js"] : [],
       // SHOW_CLUB_TEXT: the "club" text and "history" timeline were removed from the page
       // on request; set to true to bring them back (their content is above in `c`).
       body: `${SHOW_CLUB_TEXT ? `  <section id="kluba">
@@ -358,7 +359,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
     </div>
-  </section>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
+  </section>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1), a)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
     };
   },
 
@@ -516,13 +517,17 @@ const GALLERIES = ["data/sari-banaketa-2013.json"]
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const sized = (src, w) => (/wordpress\.com\//.test(src) ? `${src}?w=${w}` : src);
 
-function gallerySection(g, l, num) {
+function gallerySection(g, l, num, a = "") {
   const c = g[l];
   const fig = (p, i) => {
     const cap = p[`caption_${l}`];
     const alt = cap || `${c.title} (${i + 1})`;
+    // Local photo: "file": "fotos/2013/dsc_0202" -> <file>-sm.jpg (grid) and <file>.jpg (viewer).
+    const local = Boolean(p.file);
+    const full = local ? `${a}${p.file}.jpg` : p.src;
+    const thumb = local ? `${a}${p.file}-sm.jpg` : sized(p.src, 800);
     return `          <figure>
-            <a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(sized(p.src, 800))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="if(this.src!==this.parentNode.href)this.src=this.parentNode.href"></a>${cap ? `\n            <figcaption>${esc(cap)}</figcaption>` : ""}
+            <a href="${esc(full)}" class="lb"><img src="${esc(thumb)}" alt="${esc(alt)}" loading="lazy" decoding="async"${local ? "" : ` onerror="if(this.src!==this.parentNode.href)this.src=this.parentNode.href"`}></a>${cap ? `\n            <figcaption>${esc(cap)}</figcaption>` : ""}
           </figure>`;
   };
   const all = g.photos.map(fig).join("\n");

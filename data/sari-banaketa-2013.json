@@ -1,5 +1,5 @@
 {
-  "_help": "Shown as a section at the end of the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides the section. Remove a photo by deleting its entry; reorder by moving entries; all photos are inside a collapsed chapter that opens on click. Captions are optional.",
+  "_help": "Shown as a section at the end of the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides the section. Remove a photo by deleting its entry; reorder by moving entries; all photos are inside a collapsed chapter that opens on click. Captions are optional. Each photo uses either 'src' (external URL, hotlinked) or 'file' (local path without extension, e.g. 'fotos/2013/dsc_0202', expecting <file>.jpg and <file>-sm.jpg in the repo).",
   "published": true,
   "slug": "sari-banaketa-2013",
   "date": "2013-12-16",

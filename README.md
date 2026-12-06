@@ -16,6 +16,7 @@ es/*.html          generated Spanish pages (do not edit by hand)
 styles.css         shared styles
 js/board.js        hero board diagram (home only)
 js/bg-video.js     background video loader + pause button (home only)
+js/lightbox.js     in-page photo viewer for gallery links (Kluba)
 fotos/             tournament photos, two sizes each
 media/             background videos (hero, Giroa) and posters
 robots.txt, favicon.svg
