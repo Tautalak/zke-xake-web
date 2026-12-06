@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206m"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206n"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -92,6 +92,7 @@ const PAGES = {
         nextTag: "Hilabeteko lehen igandea",
         nextText: "Lehen edizioa: igandea, otsailak 7, 17:00, Txikipolit. Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin.",
         nextMore: "Informazio gehiago",
+        countdown: "Hurrengo edizioa: {d}. {n} egun falta dira.|Hurrengo edizioa: {d}. Gaur da!|Hurrengo edizioa: {d}. Bihar da!",
         whenH: "Noiz eta non",
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
@@ -125,6 +126,7 @@ const PAGES = {
         nextTag: "Primer domingo de cada mes",
         nextText: "Primera edición: domingo 7 de febrero, 17:00, Txikipolit. Torneo mensual con premios sorpresa y formato cambiante.",
         nextMore: "Más información",
+        countdown: "Próxima edición: {d}. Faltan {n} días.|Próxima edición: {d}. ¡Es hoy!|Próxima edición: {d}. ¡Es mañana!",
         whenH: "Cuándo y dónde",
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
@@ -147,7 +149,7 @@ const PAGES = {
     return {
       title: c.title,
       description: c.description,
-      scripts: ["js/bg-video.js"],
+      scripts: ["js/bg-video.js", "js/countdown.js"],
       jsonLd: true,
       body: `  <div class="hero">
     <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
@@ -181,6 +183,7 @@ const PAGES = {
           <span class="tag open">${c.nextTag}</span><br>
           <b>Tautalak Series</b>
           <p>${c.nextText}</p>
+          <p class="countdown" data-countdown="2027-02-07" data-fmt="${c.countdown}" hidden></p>
         </div>
         <i>${c.nextMore}</i>
       </a>
@@ -645,7 +648,7 @@ ${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join(
       <ul class="sponsors">
         <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
              <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
-${SPONSORS.map((sp) => `        <li class="sponsor-card"><a href="${sp.url}" rel="noopener">${sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`}<span>${sp.name}</span></a></li>`).join("\n")}
+${SPONSORS.map((sp) => `        <li class="sponsor-card"><a href="${sp.url}" rel="noopener">${sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="" loading="lazy" decoding="async">` : ""}<span>${sp.name}</span></a></li>`).join("\n")}
       </ul>
     </div>
   </section>
@@ -659,11 +662,11 @@ ${c.intro.map((p) => `        <p class="places-lead">${p}</p>`).join("\n")}
       <div class="tiers">
 ${c.tiers.map(tier).join("\n")}
       </div>
-      <aside class="tier school">
+      <div class="tier school">
         <span class="tag">${c.schoolTag}</span>
         <h3>${c.schoolName} <span>${c.schoolPrice}</span></h3>
         <p>${c.schoolText}</p>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -924,18 +927,18 @@ function footer(lang, a = "") {
   return `<footer>
   <div class="wrap">
     <div>
-      <h3>${f.contact}</h3>
+      <h2 class="foot-h">${f.contact}</h2>
       <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
       <p><a href="${PHONE.href}">${PHONE.text}</a></p>
       <p><a href="${INSTAGRAM.href}" rel="noopener">Instagram: ${INSTAGRAM.text}</a></p>
     </div>
     <div>
-      <h3>${f.office}</h3>
+      <h2 class="foot-h">${f.office}</h2>
       <p>Kale Nagusia 7, 1.</p>
       <p>20800 Zarautz, Gipuzkoa</p>
     </div>
     <div>
-      <h3>${f.links}</h3>
+      <h2 class="foot-h">${f.links}</h2>
       <p><a href="https://zkexake.wordpress.com/" rel="noopener">${f.blog}</a></p>
       <p><a href="https://www.fgajedrez.org/" rel="noopener">${f.fed}</a></p>
     </div>
@@ -950,7 +953,7 @@ ${SPONSORS.filter((sp) => sp.logo).map((sp) => `    <a href="${sp.url}" rel="noo
 </footer>`;
 }
 
-function head({ lang, title, description, canonical, alternates, a, scripts = [], ld = false, noindex = false }) {
+function head({ lang, title, description, canonical, alternates, a, scripts = [], ld = false, noindex = false, ogImage = "media/plaza-dron.jpg" }) {
   const alt = alternates
     .map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${href}">`)
     .join("\n");
@@ -963,18 +966,19 @@ function head({ lang, title, description, canonical, alternates, a, scripts = []
 <meta name="description" content="${description}">
 <link rel="icon" href="${a}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${a}apple-touch-icon.png">
+<link rel="manifest" href="${a}manifest.webmanifest">
 ${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + "\n" : ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="ZKE Xake Taldea">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE}media/plaza-dron.jpg">
+${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE}${ogImage}">
 <meta property="og:locale" content="${LANGS[lang].locale}">
 <meta name="twitter:card" content="summary_large_image">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#0f2e33">
 <link rel="preload" href="${a}fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${a}fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}styles.css?v=${V}">
-${scripts.map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
+${["js/site.js", ...scripts].map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
 }
 
 function render(lang, page) {
@@ -995,6 +999,8 @@ function render(lang, page) {
     a,
     scripts: p.scripts,
     ld: p.jsonLd,
+    // Share image: the page's photo header if it has one.
+    ogImage: (p.body.match(/--bg:url\('([^']+)'\)/) || [])[1],
     noindex: p.noindex,
   })}
 <body>
@@ -1004,9 +1010,8 @@ ${header(lang, page, a, { other, otherHref })}
 
 <main id="main">
 ${p.body}
-</main>
+${page === "babesleak" ? "" : ctaBand(lang)}</main>
 
-${page === "babesleak" ? "" : ctaBand(lang)}
 ${footer(lang, a)}
 </body>
 </html>
