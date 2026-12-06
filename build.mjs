@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206r"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261207a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -25,7 +25,8 @@ const LANGS = {
 
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
-const SPONSORS = [{ name: "BM Supermercados", url: "https://www.bmsupermercados.es/", logo: "babesleak/bm-supermercados.png", w: 600, h: 158 }];
+// Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
+const SPONSORS = [{ name: "Osanai Cloud" }, { name: "Kooperatiba Laguntasuna" }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -44,7 +45,7 @@ const T = {
       links: "Estekak",
       blog: "Klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
-      sponsors: "Babeslea",
+      sponsors: "Babesleak",
       colophon: "Zarauzko Kirol Elkartea · Xake saila",
     },
     pause: "Gelditu",
@@ -62,7 +63,7 @@ const T = {
       links: "Enlaces",
       blog: "Blog del club",
       fed: "Federación Guipuzcoana de Ajedrez",
-      sponsors: "Patrocina",
+      sponsors: "Patrocinan",
       colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
     },
     pause: "Pausa",
@@ -648,7 +649,10 @@ ${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join(
       <ul class="sponsors">
         <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
              <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
-${SPONSORS.map((sp) => `        <li class="sponsor-card"><a href="${sp.url}" rel="noopener">${sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="" loading="lazy" decoding="async">` : ""}<span>${sp.name}</span></a></li>`).join("\n")}
+${SPONSORS.map((sp) => {
+  const inner = sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="" loading="lazy" decoding="async"><span>${sp.name}</span>` : `<b>${sp.name}</b>`;
+  return `        <li class="sponsor-card">${sp.url ? `<a href="${sp.url}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+}).join("\n")}
       </ul>
     </div>
   </section>
@@ -945,7 +949,10 @@ function footer(lang, a = "") {
   </div>
   <div class="wrap foot-sponsors">
     <p>${f.sponsors}</p>
-${SPONSORS.filter((sp) => sp.logo).map((sp) => `    <a href="${sp.url}" rel="noopener"><img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async"></a>`).join("\n")}
+${SPONSORS.map((sp) => {
+  const inner = sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`;
+  return `    ${sp.url ? `<a href="${sp.url}" rel="noopener">${inner}</a>` : `<span>${inner}</span>`}`;
+}).join("\n")}
   </div>
   <div class="wrap">
     <p class="colophon">${f.colophon}</p>
