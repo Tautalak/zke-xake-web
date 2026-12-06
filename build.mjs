@@ -461,19 +461,19 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
         title: "Harremana · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake sailarekin harremanetan jartzeko.",
         h1: "Harremana",
-        dt: ["Emaila", "Telefonoa", "Bulegoa", "Klasea", "Sareak"],
+        dt: ["Emaila", "WhatsAppa", "Bulegoa", "Klasea", "Sareak"],
         map: "Mapan ikusi",
         klass: "Asteartea, 18:00–20:00 · Kale Nagusia 7, 1.",
-        note: "Telefonoa xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
+        note: "WhatsApp zenbakia xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
       },
       es: {
         title: "Contacto · ZKE Xake Taldea",
         description: "Contacto de la sección de ajedrez del Zarautz Kirol Elkartea.",
         h1: "Contacto",
-        dt: ["Email", "Teléfono", "Oficina", "Clase", "Redes"],
+        dt: ["Email", "WhatsApp", "Oficina", "Clase", "Redes"],
         map: "Ver en el mapa",
         klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
-        note: "El teléfono es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
+        note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
       },
     }[l];
     return {
@@ -490,7 +490,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
       <div>
         <dl class="facts">
           <div><dt>${c.dt[0]}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
-          <div><dt>${c.dt[1]}</dt><dd><a href="${PHONE.href}">${PHONE.text}</a></dd></div>
+          <div><dt>${c.dt[1]}</dt><dd><a href="https://wa.me/34634414278" rel="noopener">${PHONE.text}</a></dd></div>
           <div><dt>${c.dt[2]}</dt><dd>Zarauzko Kirol Elkartea<br>Kale Nagusia 7, 1.<br>20800 Zarautz, Gipuzkoa<br>
             <a href="${MAP}" rel="noopener">${c.map}</a></dd></div>
           <div><dt>${c.dt[3]}</dt><dd>${c.klass}</dd></div>
