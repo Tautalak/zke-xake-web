@@ -1,0 +1,112 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2015, copied into fotos/2015/ (duplicates removed; a newspaper clipping and a third-party infographic were left out).",
+  "published": true,
+  "slug": "zke-2015",
+  "date": "2015",
+  "source": "https://www.facebook.com/zkechess/",
+  "eu": {
+    "title": "2015",
+    "intro": "II. Ángel Suárez Memoriala (klubeko txapelketa soziala), partidak eta klubeko egoitza, 2015ean.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Klubaren Facebook orria"
+  },
+  "es": {
+    "title": "2015",
+    "intro": "II Memorial Ángel Suárez (torneo social del club), partidas y la sede del club en 2015.",
+    "more": "Ver las fotos",
+    "sourceLabel": "Página de Facebook del club"
+  },
+  "photos": [
+    {
+      "file": "fotos/2015/zke-2015-01",
+      "date": "2015-04-22",
+      "original": "https://www.facebook.com/photo/?fbid=828995740489210",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-02",
+      "date": "2015-05-07",
+      "original": "https://www.facebook.com/photo/?fbid=836901009698683",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-03",
+      "date": "2015-05-08",
+      "original": "https://www.facebook.com/photo/?fbid=837899459598838",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-04",
+      "date": "2015-05-15",
+      "original": "https://www.facebook.com/photo/?fbid=840465022675615",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-05",
+      "date": "2015-05-15",
+      "original": "https://www.facebook.com/photo/?fbid=840465209342263",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-06",
+      "date": "2015-05-28",
+      "original": "https://www.facebook.com/photo/?fbid=844445422277575",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-07",
+      "date": "2015-06-11",
+      "original": "https://www.facebook.com/photo/?fbid=852891128099671",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-08",
+      "date": "2015-06-11",
+      "original": "https://www.facebook.com/photo/?fbid=852892751432842",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-09",
+      "date": "2015-06-14",
+      "original": "https://www.facebook.com/photo/?fbid=853960337992750",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-10",
+      "date": "2015-06-14",
+      "original": "https://www.facebook.com/photo/?fbid=853960344659416",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-11",
+      "date": "2015-06-16",
+      "original": "https://www.facebook.com/photo/?fbid=854665624588888",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-12",
+      "date": "2015-06-16",
+      "original": "https://www.facebook.com/photo/?fbid=854665647922219",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2015/zke-2015-13",
+      "date": "2015-06-22",
+      "original": "https://www.facebook.com/photo/?fbid=857342067654577",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}
