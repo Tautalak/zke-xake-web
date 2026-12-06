@@ -304,3 +304,4 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .place-cols .groups { grid-template-columns: 1fr; }
 .page-body > .wrap > .place-cols { max-width: none; }
 @media (min-width: 900px) { .place-cols { grid-template-columns: repeat(3, 1fr); } }
+#lekuak + #eskola { padding-top: 0; }

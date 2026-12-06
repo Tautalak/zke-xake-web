@@ -369,7 +369,6 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
           ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartero · 18:00–20:00"]]],
         ],
         rows: [
-          ["Prezioa", "5 € hilean"],
           ["Izen-ematea", `Urte osoan zehar eman dezakezu izena. Idatzi <a href="${PHONE.href}">${PHONE.text}</a> zenbakira, <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> helbidera edo Instagrameko <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a> kontura.`],
         ],
       },
@@ -387,7 +386,6 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
           ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Todos los martes · 18:00–20:00"]]],
         ],
         rows: [
-          ["Precio", "5 € al mes"],
           ["Inscripción", `Puedes apuntarte durante todo el año. Escríbenos al <a href="${PHONE.href}">${PHONE.text}</a>, a <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> o por Instagram a <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a>.`],
         ],
       },
@@ -398,18 +396,6 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
       body: `  <section class="page-head">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
-    </div>
-  </section>
-
-  <section id="eskola" class="page-body">
-    <div class="wrap">
-      <div>
-        <p>${c.p}</p>
-        <img class="wide-photo" src="${a}fotos/2026/zke-2026-3153.jpg" srcset="${a}fotos/2026/zke-2026-3153-sm.jpg 533w, ${a}fotos/2026/zke-2026-3153.jpg 1067w" sizes="(min-width: 900px) 360px, 100vw" width="1067" height="1600" alt="${c.photoAlt}" loading="lazy" decoding="async">
-        <dl class="facts">
-${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
-        </dl>
-      </div>
     </div>
   </section>
 
@@ -424,6 +410,18 @@ ${c.places.map(([name, addr, groups]) => `        <div>
 ${groups.map(([g, when]) => `            <li><b>${g}</b><span>${when}</span></li>`).join("\n")}
           </ul>
         </div>`).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <section id="eskola" class="page-body">
+    <div class="wrap">
+      <div>
+        <p>${c.p}</p>
+        <img class="wide-photo" src="${a}fotos/2026/zke-2026-3153.jpg" srcset="${a}fotos/2026/zke-2026-3153-sm.jpg 533w, ${a}fotos/2026/zke-2026-3153.jpg 1067w" sizes="(min-width: 900px) 360px, 100vw" width="1067" height="1600" alt="${c.photoAlt}" loading="lazy" decoding="async">
+        <dl class="facts">
+${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
+        </dl>
       </div>
     </div>
   </section>`,
