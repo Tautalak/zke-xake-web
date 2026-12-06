@@ -7,13 +7,15 @@
     "title": "Facebook-eko artxiboa",
     "intro": "Klubaren Facebook orri zaharrean (zkechess) 2013 eta 2018 artean argitaratutakoaren laburpena.",
     "videosTitle": "Bideoak",
-    "sourceLabel": "Facebook orria ikusi"
+    "sourceLabel": "Facebook orria ikusi",
+    "open": "Artxiboa ikusi"
   },
   "es": {
     "title": "Archivo de Facebook",
     "intro": "Resumen de lo publicado entre 2013 y 2018 en la antigua página de Facebook del club (zkechess).",
     "videosTitle": "Vídeos",
-    "sourceLabel": "Ver la página de Facebook"
+    "sourceLabel": "Ver la página de Facebook",
+    "open": "Ver el archivo"
   },
   "items": [
     {

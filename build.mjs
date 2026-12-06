@@ -508,7 +508,6 @@ const GALLERIES = ["data/sari-banaketa-2013.json"]
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const sized = (src, w) => (/wordpress\.com\//.test(src) ? `${src}?w=${w}` : src);
-const VISIBLE = 6; // photos shown before "see all"
 
 function gallerySection(g, l, num) {
   const c = g[l];
@@ -519,27 +518,20 @@ function gallerySection(g, l, num) {
             <a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(sized(p.src, 800))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="if(this.src!==this.parentNode.href)this.src=this.parentNode.href"></a>${cap ? `\n            <figcaption>${esc(cap)}</figcaption>` : ""}
           </figure>`;
   };
-  const first = g.photos.slice(0, VISIBLE).map(fig).join("\n");
-  const rest = g.photos.slice(VISIBLE).map((p, i) => fig(p, i + VISIBLE)).join("\n");
-  return `  <section id="${g.slug}">
+  const all = g.photos.map(fig).join("\n");
+  return `  <section id="${g.slug}" class="chapter-sec">
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">${num}.</span>
         <h2>${esc(c.title)}</h2>
       </div>
-      <div>
-        <p>${esc(c.intro)}</p>
+      <details class="chapter">
+        <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} (${g.photos.length})</b></summary>
         <div class="photos">
-${first}
-        </div>${rest ? `
-        <details class="more-photos">
-          <summary class="btn">${esc(c.more)} (${g.photos.length})</summary>
-          <div class="photos">
-${rest}
-          </div>
-        </details>` : ""}
+${all}
+        </div>
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
-      </div>
+      </details>
     </div>
   </section>`;
 }
@@ -570,14 +562,14 @@ function archiveSection(g, l, num) {
           </a></li>`,
     )
     .join("\n");
-  return `  <section id="${g.slug}">
+  return `  <section id="${g.slug}" class="chapter-sec">
     <div class="wrap sec-grid">
       <div class="sec-head">
         <span class="move">${num}.</span>
         <h2>${esc(c.title)}</h2>
       </div>
-      <div>
-        <p>${esc(c.intro)}</p>
+      <details class="chapter">
+        <summary><span>${esc(c.intro)}</span><b>${esc(c.open)}</b></summary>
         <ol class="timeline">
 ${items}
         </ol>${vids ? `
@@ -586,7 +578,7 @@ ${items}
 ${vids}
         </ul>` : ""}
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
-      </div>
+      </details>
     </div>
   </section>`;
 }

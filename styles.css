@@ -224,3 +224,16 @@ main > section:first-child { padding-top: 48px; }
 .video-links i { display: block; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
 .video-links a:hover b { color: var(--accent); }
 #facebook-artxiboa .timeline li { grid-template-columns: 96px 1fr; }
+
+/* Collapsible chapters (Kluba): one row closed, full content when open */
+.chapter > summary { list-style: none; cursor: pointer; display: grid; gap: 4px 24px; align-items: center; border: 1.5px solid var(--ink); background: #fbf9f4; padding: 16px 20px; }
+@media (min-width: 720px) { .chapter > summary { grid-template-columns: 1fr auto; } }
+.chapter > summary::-webkit-details-marker { display: none; }
+.chapter > summary span { color: var(--ink-soft); }
+.chapter > summary b { font-family: var(--mono); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.chapter > summary b::after { content: " ↓"; }
+.chapter[open] > summary b::after { content: " ↑"; }
+.chapter > summary:hover { border-color: var(--accent); }
+.chapter > summary:hover b { color: var(--accent); }
+.chapter[open] > summary { margin-bottom: 20px; }
+.chapter-sec { padding: 36px 0; }
