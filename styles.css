@@ -305,3 +305,36 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .page-body > .wrap > .place-cols { max-width: none; }
 @media (min-width: 900px) { .place-cols { grid-template-columns: repeat(3, 1fr); } }
 #lekuak + #eskola { padding-top: 0; }
+
+/* Babesleak: sponsorship tiers */
+.page-body > .wrap > .tiers, .page-body > .wrap > .why, .page-body > .wrap > .sponsors { max-width: none; }
+#babesleak h2, .why-sec h2, #gure-babesleak h2 { font-size: clamp(40px, 5vw, 60px); margin-bottom: 14px; }
+.tiers { display: grid; gap: 16px; margin-top: 36px; }
+@media (min-width: 820px) { .tiers { grid-template-columns: 1fr 1fr; } }
+.tier { background: var(--zuri); border-radius: 3px; padding: 28px; display: flex; flex-direction: column; border-top: 6px solid var(--sq-dark); }
+.tier.main { background: var(--itsaso); color: var(--zuri); border-top-color: var(--txanda); }
+.tier h3 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; margin: 0 0 10px; }
+.tier-price { margin: 0 0 18px; color: var(--laku-soft); }
+.tier-price b { font-size: 24px; color: var(--itsaso); margin-right: 4px; }
+.tier.main .tier-price { color: var(--sq-light); }
+.tier.main .tier-price b { color: var(--txanda); }
+.tier ul { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--lerro); }
+.tier.main ul { border-top-color: var(--itsaso-2); }
+.tier li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--lerro); position: relative; }
+.tier.main li { border-bottom-color: var(--itsaso-2); }
+.tier li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 9px; height: 9px; background: var(--checker); background-size: 4.5px 4.5px; outline: 1px solid currentColor; }
+.tier.main li::before { background: repeating-conic-gradient(var(--zuri) 0 25%, transparent 0 50%) 0 0 / 4.5px 4.5px; }
+.tier-note { margin: auto 0 0; font-size: 15px; font-weight: 700; color: var(--laku); }
+.tier.main .tier-note { color: var(--txanda); }
+.tier.school { margin-top: 16px; border-top: 0; border-left: 6px solid var(--txanda); border-radius: 0 3px 3px 0; display: block; }
+.tier.school h3 { margin-top: 12px; }
+.tier.school h3 span { color: var(--laku); margin-left: 8px; }
+.tier.school p { margin: 0; }
+.cta { margin-top: 32px; }
+.cta .note { margin-top: 12px; }
+.why { display: grid; gap: 16px; margin-top: 28px; }
+@media (min-width: 720px) { .why { grid-template-columns: 1fr 1fr; } }
+.why > div { border-top: 2px solid var(--itsaso); padding-top: 14px; }
+.why h3 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.05; margin: 0 0 8px; }
+.why p { margin: 0; }
+#gure-babesleak { padding-top: 0; }

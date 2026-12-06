@@ -429,28 +429,115 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
   },
 
   babesleak: (l) => {
+    const WA = "https://wa.me/34634414278";
     const c = {
       eu: {
         title: "Babesleak · ZKE Xake Taldea",
-        description: "Zarauzko Kirol Elkartearen xake sailaren babesleak.",
+        description: "Babestu Zarautzen xakea: lau babesle maila, txapelketak, eskola eta Xake Festa.",
         h1: "Babesleak",
-        p: "Eskerrik asko Zarautzen xakea babesten duzuenoi. Zuen laguntzari esker egin daitezke txapelketak, materiala eta eskola.",
+        h2: "Enpresa bakoitzarentzat bere neurria",
+        intro: [
+          "Zarauzko Kirol Elkartearen xake saila kirol elkarte bat da, eta babesle bakoitzaren ekarpena zuzenean doa txapelketetara, materialera eta eskolara.",
+          "Lau maila daude. Maila bakoitzak beheko mailen abantaila guztiak ere baditu.",
+        ],
+        season: "denboraldiko",
+        tiers: [
+          { name: "Babesle nagusia", price: "1.500 €", main: true, items: [
+            "Zure logoa klubeko kamisetaren aurrealdean, lehiaketa guztietan",
+            "Tautalak Series txapelketen kartel eta sarietan zure izena",
+            "Xake Festan eta plazako txapelketan pankarta nagusia",
+            "Sektore esklusibotasuna: zure sektoreko beste enpresarik ez",
+          ], note: "Plaza bakarra" },
+          { name: "Txapelketa babeslea", price: "600 €", items: [
+            "Zure logoa kamisetaren mahukan",
+            "Tautalak Series edizio batek zure izena darama, eta zuk banatzen dituzu sariak",
+            "Aipamena klubaren Instagramean edizio horretan",
+          ], note: "Gehienez hiru plaza" },
+          { name: "Enpresa laguntzailea", price: "250 €", items: [
+            "Zure logoa txapelketetako pankartan",
+            "Zure logoa webgune honetan, zure webgunerako estekarekin",
+            "Denboraldi amaierako txostena: txapelketak, partaideak eta argazkiak",
+          ], note: "Plaza kopuru mugagabea" },
+          { name: "Merkataritza laguntzailea", price: "100 €", items: [
+            "Zure izena webguneko babesleen zerrendan",
+            "Zure izena Tautalak Series kartelean",
+            "Gonbidapena sari banaketetara",
+          ], note: "Dendak, tabernak eta ostalaritza" },
+        ],
+        schoolTag: "Ekarpen berezia",
+        schoolName: "Eskola babeslea",
+        schoolPrice: "200 €",
+        schoolText: "Orokieta eta Lizardi ikastetxeetako klaseetarako materiala ordaintzen du: taulak, piezak eta erlojuak. Zure logoa eskolako materialean agertuko da.",
+        cta: "Idatzi WhatsAppez",
+        ctaNote: `Edo idatzi <a href="mailto:${EMAIL}">${EMAIL}</a> helbidera. Babes bakoitza hitzarmen batekin ixten da, eta zuregana egokitu dezakegu.`,
+        whyH: "Zergatik babestu",
+        why: [
+          ["1945etik Zarautzen", "Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. Zure marka herriko kirol elkarte zaharrenetako batekin lotzen da."],
+          ["Haurrekin lanean", "Orokieta eta Lizardi ikastetxeetan eta klubean ematen ditugu klaseak, LH2tik helduetara."],
+          ["Hilero txapelketa", "Tautalak Series hilabete bakoitzeko lehen igandean jokatzen da: babesleak hilero agertzen dira kartel eta sarietan."],
+          ["Plazan ikusgai", "Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen."],
+        ],
+        listH: "Gure babesleak",
         slot: "Babeslea",
-        h2: "Babesle izan nahi duzu?",
-        p2: "Zure enpresak edo dendak kluba babestu nahi badu, idatz iezaguzu eta aukerak azalduko dizkizugu.",
-        btn: "Jarri gurekin harremanetan",
       },
       es: {
         title: "Patrocinadores · ZKE Xake Taldea",
-        description: "Patrocinadores de la sección de ajedrez del Zarautz Kirol Elkartea.",
+        description: "Patrocina el ajedrez en Zarautz: cuatro niveles de patrocinio, torneos, escuela y Xake Festa.",
         h1: "Patrocinadores",
-        p: "Gracias a quienes apoyan el ajedrez en Zarautz. Su ayuda hace posibles los torneos, el material y la escuela.",
+        h2: "Un nivel para cada tamaño de empresa",
+        intro: [
+          "La sección de ajedrez del Zarautz Kirol Elkartea es una asociación deportiva, y lo que aporta cada patrocinador va directo a los torneos, el material y la escuela.",
+          "Hay cuatro niveles. Cada nivel incluye también las ventajas de los niveles inferiores.",
+        ],
+        season: "por temporada",
+        tiers: [
+          { name: "Patrocinador principal", price: "1.500 €", main: true, items: [
+            "Tu logo en la parte delantera de la camiseta del club, en todas las competiciones",
+            "Tu nombre en los carteles y premios de los torneos Tautalak Series",
+            "Pancarta principal en la Xake Festa y en el torneo de la plaza",
+            "Exclusividad de sector: ninguna otra empresa de tu sector",
+          ], note: "Plaza única" },
+          { name: "Patrocinador de torneo", price: "600 €", items: [
+            "Tu logo en la manga de la camiseta",
+            "Una edición de Tautalak Series lleva tu nombre y tú entregas los premios",
+            "Mención en el Instagram del club en esa edición",
+          ], note: "Máximo tres plazas" },
+          { name: "Empresa colaboradora", price: "250 €", items: [
+            "Tu logo en la pancarta de los torneos",
+            "Tu logo en esta web, con enlace a la tuya",
+            "Memoria de fin de temporada: torneos, participantes y fotos",
+          ], note: "Sin límite de plazas" },
+          { name: "Comercio colaborador", price: "100 €", items: [
+            "Tu nombre en la lista de patrocinadores de la web",
+            "Tu nombre en el cartel de Tautalak Series",
+            "Invitación a las entregas de premios",
+          ], note: "Tiendas, bares y hostelería" },
+        ],
+        schoolTag: "Aportación especial",
+        schoolName: "Patrocinador de la escuela",
+        schoolPrice: "200 €",
+        schoolText: "Paga el material de las clases en los colegios Orokieta y Lizardi: tableros, piezas y relojes. Tu logo aparecerá en el material de la escuela.",
+        cta: "Escríbenos por WhatsApp",
+        ctaNote: `O escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>. Cada patrocinio se cierra con un convenio y podemos adaptarlo a tu empresa.`,
+        whyH: "Por qué patrocinar",
+        why: [
+          ["En Zarautz desde 1945", "La sección de ajedrez del Zarautz Kirol Elkartea nació en 1945. Tu marca se asocia a una de las asociaciones deportivas más antiguas del pueblo."],
+          ["Trabajo con niños y niñas", "Damos clase en los colegios Orokieta y Lizardi y en el club, desde 2.º de Primaria hasta adultos."],
+          ["Un torneo cada mes", "Tautalak Series se juega el primer domingo de cada mes: los patrocinadores aparecen cada mes en carteles y premios."],
+          ["Visibles en la plaza", "La Xake Festa reunió a más de 200 niños y niñas en 2019, y en 2026 jugamos en la propia plaza."],
+        ],
+        listH: "Nuestros patrocinadores",
         slot: "Patrocinador",
-        h2: "¿Quieres patrocinarnos?",
-        p2: "Si tu empresa o comercio quiere apoyar al club, escríbenos y te contamos las opciones.",
-        btn: "Contactar",
       },
     }[l];
+    const tier = (t) => `        <article class="tier${t.main ? " main" : ""}">
+          <h3>${t.name}</h3>
+          <p class="tier-price"><b>${t.price}</b> ${c.season}</p>
+          <ul>
+${t.items.map((i) => `            <li>${i}</li>`).join("\n")}
+          </ul>
+          <p class="tier-note">${t.note}</p>
+        </article>`;
     return {
       title: c.title,
       description: c.description,
@@ -463,16 +550,41 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
   <section id="babesleak" class="page-body">
     <div class="wrap">
       <div>
-        <p>${c.p}</p>
-        <ul class="sponsors">
-          <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
-               <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
-${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n")}
-        </ul>
-        <h2 class="sub-h">${c.h2}</h2>
-        <p>${c.p2}</p>
-        <p><a class="btn" href="harremana.html">${c.btn}</a></p>
+        <h2>${c.h2}</h2>
+${c.intro.map((p) => `        <p class="places-lead">${p}</p>`).join("\n")}
       </div>
+      <div class="tiers">
+${c.tiers.map(tier).join("\n")}
+      </div>
+      <aside class="tier school">
+        <span class="tag">${c.schoolTag}</span>
+        <h3>${c.schoolName} <span>${c.schoolPrice}</span></h3>
+        <p>${c.schoolText}</p>
+      </aside>
+      <div class="cta">
+        <a class="btn primary" href="${WA}" rel="noopener">${c.cta}</a>
+        <p class="note">${c.ctaNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zergatik" class="page-body why-sec">
+    <div class="wrap">
+      <h2>${c.whyH}</h2>
+      <div class="why">
+${c.why.map(([h, p]) => `        <div><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <section id="gure-babesleak" class="page-body">
+    <div class="wrap">
+      <h2>${c.listH}</h2>
+      <ul class="sponsors">
+        <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
+             <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
+${[1, 2, 3].map((n) => `        <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n")}
+      </ul>
     </div>
   </section>`,
     };
