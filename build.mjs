@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206h"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -89,7 +89,7 @@ const PAGES = {
         nextH: "Hurrengoa",
         nextTag: "Hilabeteko lehen igandea",
         nextText: "Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin: 960, blitz, dorre bat gabe…",
-        nextMore: "Informazio gehiago →",
+        nextMore: "Informazio gehiago",
         whenH: "Noiz eta non",
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
@@ -116,7 +116,7 @@ const PAGES = {
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
         nextText: "Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…",
-        nextMore: "Más información →",
+        nextMore: "Más información",
         whenH: "Cuándo y dónde",
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
@@ -165,7 +165,6 @@ const PAGES = {
   <section id="hurrengoa">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <span class="move">1.</span>
         <h2>${c.nextH}</h2>
       </div>
       <a class="teaser" href="txapelketak.html#tautalak-series">
@@ -182,7 +181,6 @@ const PAGES = {
   <section id="noiz">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <span class="move">2.</span>
         <h2>${c.whenH}</h2>
         <img class="side-photo" src="${a}fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
       </div>
@@ -248,11 +246,14 @@ const PAGES = {
     return {
       title: c.title,
       description: c.description,
-      body: `  <section id="txapelketak">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h1 class="page-title">${c.h1}</h1>
-      </div>
+      body: `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>
+
+  <section id="txapelketak" class="page-body">
+    <div class="wrap">
       <div>
         <figure class="poster">
           <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
@@ -363,12 +364,13 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
     };
   },
 
-  eskola: (l) => {
+  eskola: (l, a) => {
     const c = {
       eu: {
         title: "Eskola · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake eskola: asteartero 18:00etatik 20:00etara, 7 urtetik 99ra.",
         h1: "Eskola",
+        photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
         p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
         rows: [
           ["Adinak", "7 urtetik 99ra"],
@@ -381,6 +383,7 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         title: "Escuela · ZKE Xake Taldea",
         description: "Escuela de ajedrez del Zarautz Kirol Elkartea: martes de 18:00 a 20:00, de 7 a 99 años.",
         h1: "Escuela",
+        photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
         p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
         rows: [
           ["Edades", "De 7 a 99 años"],
@@ -393,13 +396,17 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
     return {
       title: c.title,
       description: c.description,
-      body: `  <section id="eskola">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h1 class="page-title">${c.h1}</h1>
-      </div>
+      body: `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>
+
+  <section id="eskola" class="page-body">
+    <div class="wrap">
       <div>
         <p>${c.p}</p>
+        <img class="wide-photo" src="${a}fotos/2026/zke-2026-3153.jpg" srcset="${a}fotos/2026/zke-2026-3153-sm.jpg 533w, ${a}fotos/2026/zke-2026-3153.jpg 1067w" sizes="(min-width: 900px) 360px, 100vw" width="1067" height="1600" alt="${c.photoAlt}" loading="lazy" decoding="async">
         <dl class="facts">
 ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
         </dl>
@@ -435,11 +442,14 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
     return {
       title: c.title,
       description: c.description,
-      body: `  <section id="babesleak">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h1 class="page-title">${c.h1}</h1>
-      </div>
+      body: `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>
+
+  <section id="babesleak" class="page-body">
+    <div class="wrap">
       <div>
         <p>${c.p}</p>
         <ul class="sponsors">
@@ -480,11 +490,14 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
     return {
       title: c.title,
       description: c.description,
-      body: `  <section id="harremana">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h1 class="page-title">${c.h1}</h1>
-      </div>
+      body: `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>
+
+  <section id="harremana" class="page-body">
+    <div class="wrap">
       <div>
         <dl class="facts">
           <div><dt>${c.dt[0]}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
@@ -534,11 +547,11 @@ function gallerySection(g, l, num, a = "") {
   return `  <section id="${g.slug}" class="chapter-sec">
     <div class="wrap sec-grid">
       <div class="sec-head">
-        <span class="move">${num}.</span>
-        <h2>${esc(c.title)}</h2>
+        <h2 class="year${c.title.length > 6 ? " long" : ""}">${esc(c.title)}</h2>
       </div>
       <details class="chapter">
-        <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} (${g.photos.length})</b></summary>
+        <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} <small>${g.photos.length}</small></b>
+          <span class="peek" aria-hidden="true">${g.photos.slice(0, 5).map((p) => `<img src="${esc(p.file ? `${a}${p.file}-sm.jpg` : sized(p.src, 400))}" alt="" loading="lazy" decoding="async">`).join("")}</span></summary>
         <div class="photos">
 ${all}
         </div>${g.videos?.length ? `
@@ -645,7 +658,7 @@ function header(lang, page, a, { other, otherHref }) {
   const o = LANGS[other];
   return `<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html">ZKE Xake Taldea <small>Zarautz</small></a>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>ZKE Xake Taldea <small>Zarautz</small></a>
     <nav class="lang" aria-label="${t.langLabel}">
       <span aria-current="true">${LANGS[lang].label}</span>
       <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}</a>
@@ -703,10 +716,9 @@ ${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + 
 ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE}media/plaza-dron.jpg">
 <meta property="og:locale" content="${LANGS[lang].locale}">
 <meta name="twitter:card" content="summary_large_image">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#1c1b18">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,800;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#0f2e33">
+<link rel="preload" href="${a}fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${a}fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}styles.css?v=${V}">
 ${scripts.map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
 }
