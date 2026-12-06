@@ -361,10 +361,11 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         h1: "Eskola",
         photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
         p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
-        placesH: "Bi lekutan",
-        placesP: "Orokieta ikastetxean eta klubeko egoitzan ematen ditugu klaseak.",
+        placesH: "Hiru lekutan",
+        placesP: "Orokieta eta Lizardi ikastetxeetan eta klubeko egoitzan ematen ditugu klaseak.",
         places: [
           ["Orokieta ikastetxea", "", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
+          ["Lizardi ikastetxea", "", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
           ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartero · 18:00–20:00"]]],
         ],
         rows: [
@@ -378,10 +379,11 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         h1: "Escuela",
         photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
         p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
-        placesH: "En dos sitios",
-        placesP: "Damos clase en el colegio Orokieta y en la sede del club.",
+        placesH: "En tres sitios",
+        placesP: "Damos clase en los colegios Orokieta y Lizardi y en la sede del club.",
         places: [
           ["Colegio Orokieta", "", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
+          ["Colegio Lizardi", "", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
           ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Todos los martes · 18:00–20:00"]]],
         ],
         rows: [
