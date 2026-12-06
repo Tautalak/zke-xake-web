@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206k"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206l"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -101,6 +101,14 @@ const PAGES = {
         fee: "5 € hilean",
         note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
         ambience: "Txapelketaren giroa",
+        schoolH: "Eskola, hiru lekutan",
+        school: [["Orokieta", "LH2–LH6", "12:30–13:30 · 13:30–14:30"], ["Lizardi", "DBH1–DBH4", "12:30–13:30 · 13:30–14:30"], ["Kluba", "7 urtetik 99ra", "Asteartero · 18:00–20:00"]],
+        schoolMore: "Eskola",
+        mosaicH: "Klubaren bizitza",
+        mosaicMore: "Argazki guztiak",
+        mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
+        manifesto: "Ez da beharrezkoa piezak mugitzen jakitea.",
+        manifestoSub: "Etorri asteartean. Aurkaria guk jarriko dugu.",
       },
       es: {
         title: "ZKE Xake Taldea · Ajedrez en Zarautz",
@@ -126,6 +134,14 @@ const PAGES = {
         fee: "5 € al mes",
         note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
         ambience: "El ambiente del torneo",
+        schoolH: "Escuela, en tres sitios",
+        school: [["Orokieta", "2.º–6.º de Primaria", "12:30–13:30 · 13:30–14:30"], ["Lizardi", "1.º–4.º de ESO", "12:30–13:30 · 13:30–14:30"], ["Club", "De 7 a 99 años", "Todos los martes · 18:00–20:00"]],
+        schoolMore: "Escuela",
+        mosaicH: "La vida del club",
+        mosaicMore: "Todas las fotos",
+        mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
+        manifesto: "No hace falta saber mover las piezas.",
+        manifestoSub: "Ven un martes. El rival lo ponemos nosotros.",
       },
     }[l];
     return {
@@ -171,6 +187,15 @@ const PAGES = {
     </div>
   </section>
 
+  <section id="eskola-teaser">
+    <div class="wrap">
+      <div class="row-head"><h2>${c.schoolH}</h2><a class="more" href="eskola.html">${c.schoolMore}</a></div>
+      <ul class="school-cards">
+${c.school.map(([n, who, when]) => `        <li><b>${n}</b><span class="who">${who}</span><span>${when}</span></li>`).join("\n")}
+      </ul>
+    </div>
+  </section>
+
   <section id="noiz">
     <div class="wrap sec-grid">
       <div class="sec-head">
@@ -189,6 +214,22 @@ const PAGES = {
     </div>
   </section>
 
+  <section id="argazkiak">
+    <div class="wrap">
+      <div class="row-head"><h2>${c.mosaicH}</h2><a class="more" href="kluba.html">${c.mosaicMore}</a></div>
+      <div class="mosaic">
+${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i + 1}"><img src="${a}${f}${i === 0 ? "" : "-sm"}.jpg" alt="" loading="lazy" decoding="async"><span>${y}</span></a>`).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p class="big">${c.manifesto}</p>
+      <p>${c.manifestoSub}</p>
+    </div>
+  </section>
+
   <section id="giroa" class="band" aria-label="${c.ambience}">
     <video class="bg-video" muted loop playsinline preload="none" poster="${a}media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/mesas-fondo.mp4"></video>
   </section>`,
@@ -199,17 +240,18 @@ const PAGES = {
     const c = {
       eu: {
         title: "Txapelketak · ZKE Xake Taldea",
+        headLead: "Hilabete bakoitzeko lehen igandean, txapelketa bat. Formatua, ezustekoa.",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean, ezusteko sariekin eta formatu aldakorrarekin.",
         h1: "Txapelketak",
         tag: "Hilabeteko lehen igandea",
         text: "Txapelketa berri bat hilabete bakoitzeko lehen igandean, ezusteko sariekin. Formatua aldatu egiten da edizio batetik bestera, eta ez dakizu inoiz zer aurkituko duzun: hilabete batean 960 xakea jokatzen da, beste batean blitza, beste batean dorre bat gabe, beste batean aukera librean…",
         formatsLabel: "Formatu posibleak",
         formats: [
-          ["Xake 960", "Atzeko piezak ausazko ordenan"],
-          ["Blitz", "Partida azkarrak"],
-          ["Dorre bat gabe", "Dorre bat gutxiagorekin"],
-          ["Aukera librea", "Formatua aukeran"],
-          ["…", "Eta bururatzen zaiguna"],
+          ["Xake 960", "Atzeko piezak ausazko ordenan", "♝♜♚♛♞♜♞♝"],
+          ["Blitz", "Partida azkarrak", "3+2"],
+          ["Dorre bat gabe", "Dorre bat gutxiagorekin", "♜♞♝♛♚♝♞<s>♜</s>"],
+          ["Aukera librea", "Formatua aukeran", "?"],
+          ["Eta gehiago", "Bururatzen zaiguna", "…"],
         ],
         dt: ["Lehen edizioa", "Ordua", "Lekua", "Izen-ematea", "Sariak"],
         dd: ["Igandea, 2027ko otsailak 7", "17:00", "Txikipolit, Zarautz", "16:45ean, 5 €", "Ezustekoak"],
@@ -218,17 +260,18 @@ const PAGES = {
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
+        headLead: "Un torneo el primer domingo de cada mes. El formato, una sorpresa.",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes, con premios sorpresa y formato cambiante.",
         h1: "Torneos",
         tag: "Primer domingo de cada mes",
         text: "Un torneo nuevo cada primer domingo de mes, con premios sorpresa. El formato cambia de una edición a otra, así que nunca sabes del todo qué te vas a encontrar: un mes se juega ajedrez 960, otro blitz, otro sin una torre, otro a libre elección…",
         formatsLabel: "Formatos posibles",
         formats: [
-          ["Ajedrez 960", "Piezas de atrás en orden aleatorio"],
-          ["Blitz", "Partidas rápidas"],
-          ["Sin una torre", "Con una torre menos"],
-          ["Libre elección", "Formato a elegir"],
-          ["…", "Y lo que se nos ocurra"],
+          ["Ajedrez 960", "Piezas de atrás en orden aleatorio", "♝♜♚♛♞♜♞♝"],
+          ["Blitz", "Partidas rápidas", "3+2"],
+          ["Sin una torre", "Con una torre menos", "♜♞♝♛♚♝♞<s>♜</s>"],
+          ["Libre elección", "Formato a elegir", "?"],
+          ["Y más", "Lo que se nos ocurra", "…"],
         ],
         dt: ["Primera edición", "Hora", "Lugar", "Inscripción", "Premios"],
         dd: ["Domingo, 7 de febrero de 2027", "17:00", "Txikipolit, Zarautz", "A las 16:45, 5 €", "Sorpresa"],
@@ -239,9 +282,10 @@ const PAGES = {
     return {
       title: c.title,
       description: c.description,
-      body: `  <section class="page-head">
+      body: `  <section class="page-head photo-head" style="--bg:url('fotos/2026/zke-2026-3221.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
+      <p class="head-lead">${c.headLead}</p>
     </div>
   </section>
 
@@ -270,7 +314,7 @@ const PAGES = {
           <p class="series-ed">First edition</p>
           <p>${c.text}</p>
           <ul class="formats" aria-label="${c.formatsLabel}">
-${c.formats.map(([n, d]) => `            <li><b>${n}</b><span>${d}</span></li>`).join("\n")}
+${c.formats.map(([n, d, g]) => `            <li><i class="glyph${g.length < 5 ? " big" : ""}" aria-hidden="true">${g}</i><b>${n}</b><span>${d}</span></li>`).join("\n")}
           </ul>
           <dl class="facts">
 ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).join("\n")}
@@ -286,6 +330,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
     const c = {
       eu: {
         title: "Kluba · ZKE Xake Taldea",
+        headLead: "1973tik gaur arte: klubaren argazkiak eta bideoak, urtez urte.",
         description: "Zarauzko Kirol Elkartearen xake saila: kluba eta haren historia.",
         h1: "Kluba",
         p: [
@@ -310,6 +355,7 @@ ${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).
       },
       es: {
         title: "Club · ZKE Xake Taldea",
+        headLead: "De 1973 a hoy: fotos y vídeos del club, año a año.",
         description: "La sección de ajedrez del Zarautz Kirol Elkartea: el club y su historia.",
         h1: "El club",
         p: [
@@ -363,9 +409,10 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         <li><span class="yr todo">[${c.todoYear}]</span>${todo(c.todoMore)}</li>
       </ol>
     </div>
-  </section>` : `  <section class="page-head">
+  </section>` : `  <section class="page-head photo-head" style="--bg:url('fotos/2017-xake-festa/xake-festa-2017-03.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
+      <p class="head-lead">${c.headLead}</p>
     </div>
   </section>
   <nav class="years" aria-label="${c.yearsLabel}">
@@ -380,6 +427,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
     const c = {
       eu: {
         title: "Eskola · ZKE Xake Taldea",
+        headLead: "Zaldia nola mugitzen den ikastetik lehen txapelketara. Hiru lekutan, 7 urtetik aurrera.",
         description: "Zarauzko Kirol Elkartearen xake eskola: asteartero 18:00etatik 20:00etara, 7 urtetik 99ra.",
         h1: "Eskola",
         photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
@@ -397,6 +445,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
+        headLead: "De aprender a mover el caballo al primer torneo. En tres sitios, a partir de los 7 años.",
         description: "Escuela de ajedrez del Zarautz Kirol Elkartea: martes de 18:00 a 20:00, de 7 a 99 años.",
         h1: "Escuela",
         photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
@@ -416,9 +465,10 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
     return {
       title: c.title,
       description: c.description,
-      body: `  <section class="page-head">
+      body: `  <section class="page-head photo-head" style="--bg:url('fotos/2026/zke-2026-3246.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
+      <p class="head-lead">${c.headLead}</p>
     </div>
   </section>
 
@@ -639,18 +689,26 @@ ${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.why
     const c = {
       eu: {
         title: "Harremana · ZKE Xake Taldea",
+        headLead: "Idatzi WhatsAppez, emailez edo Instagramen. Edo etorri asteartean, zuzenean.",
         description: "Zarauzko Kirol Elkartearen xake sailarekin harremanetan jartzeko.",
         h1: "Harremana",
         dt: ["Emaila", "WhatsAppa", "Bulegoa", "Klasea", "Sareak"],
+        waNote: "Azkarrena. Xake sailak erantzuten du.",
+        mailNote: "Zarauzko Kirol Elkartearen bulegoa.",
+        igNote: "Argazkiak eta hurrengo txapelketak.",
         map: "Mapan ikusi",
         klass: "Asteartea, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "WhatsApp zenbakia xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
       },
       es: {
         title: "Contacto · ZKE Xake Taldea",
+        headLead: "Escríbenos por WhatsApp, email o Instagram. O pásate un martes, sin más.",
         description: "Contacto de la sección de ajedrez del Zarautz Kirol Elkartea.",
         h1: "Contacto",
         dt: ["Email", "WhatsApp", "Oficina", "Clase", "Redes"],
+        waNote: "Lo más rápido. Contesta la sección de ajedrez.",
+        mailNote: "Oficina del Zarautz Kirol Elkartea.",
+        igNote: "Fotos y próximos torneos.",
         map: "Ver en el mapa",
         klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
@@ -659,23 +717,32 @@ ${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.why
     return {
       title: c.title,
       description: c.description,
-      body: `  <section class="page-head">
+      body: `  <section class="page-head photo-head" style="--bg:url('media/plaza-dron.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
+      <p class="head-lead">${c.headLead}</p>
     </div>
   </section>
 
   <section id="harremana" class="page-body">
     <div class="wrap">
       <div>
-        <dl class="facts">
-          <div><dt>${c.dt[0]}</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
-          <div><dt>${c.dt[1]}</dt><dd><a href="https://wa.me/34634414278" rel="noopener">${PHONE.text}</a></dd></div>
-          <div><dt>${c.dt[2]}</dt><dd>Zarauzko Kirol Elkartea<br>Kale Nagusia 7, 1.<br>20800 Zarautz, Gipuzkoa<br>
-            <a href="${MAP}" rel="noopener">${c.map}</a></dd></div>
-          <div><dt>${c.dt[3]}</dt><dd>${c.klass}</dd></div>
-          <div><dt>${c.dt[4]}</dt><dd><a href="${INSTAGRAM.href}" rel="noopener">Instagram: ${INSTAGRAM.text}</a></dd></div>
-        </dl>
+        <ul class="contact-tiles">
+          <li><a href="https://wa.me/34634414278" rel="noopener"><small>${c.dt[1]}</small><b>${PHONE.text}</b><span>${c.waNote}</span></a></li>
+          <li><a href="mailto:${EMAIL}"><small>${c.dt[0]}</small><b>${EMAIL}</b><span>${c.mailNote}</span></a></li>
+          <li><a href="${INSTAGRAM.href}" rel="noopener"><small>Instagram</small><b>${INSTAGRAM.text}</b><span>${c.igNote}</span></a></li>
+        </ul>
+        <div class="office">
+          <div>
+            <h2>${c.dt[2]}</h2>
+            <p>Zarauzko Kirol Elkartea<br>Kale Nagusia 7, 1.<br>20800 Zarautz, Gipuzkoa</p>
+            <p><a class="btn" href="${MAP}" rel="noopener">${c.map}</a></p>
+          </div>
+          <div>
+            <h2>${c.dt[3]}</h2>
+            <p>${c.klass}</p>
+          </div>
+        </div>
         <p class="note" style="margin-top:16px">${c.note}</p>
       </div>
     </div>
@@ -839,6 +906,19 @@ ${nav}
 </header>`;
 }
 
+function ctaBand(lang) {
+  const t = { eu: ["Etorri jokatzera", "Asteartero, 18:00etatik 20:00etara, Kale Nagusia 7an. Ez duzu abisatu beharrik.", "Idatzi WhatsAppez"],
+              es: ["Ven a jugar", "Todos los martes, de 18:00 a 20:00, en Kale Nagusia 7. No hace falta avisar.", "Escríbenos por WhatsApp"] }[lang];
+  return `<section class="cta-end">
+  <div class="wrap">
+    <h2>${t[0]}</h2>
+    <p>${t[1]}</p>
+    <p class="cta-end-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">${t[2]}</a> <a class="btn" href="${INSTAGRAM.href}" rel="noopener">Instagram</a></p>
+  </div>
+</section>
+`;
+}
+
 function footer(lang, a = "") {
   const f = T[lang].footer;
   return `<footer>
@@ -926,6 +1006,7 @@ ${header(lang, page, a, { other, otherHref })}
 ${p.body}
 </main>
 
+${page === "babesleak" ? "" : ctaBand(lang)}
 ${footer(lang, a)}
 </body>
 </html>
