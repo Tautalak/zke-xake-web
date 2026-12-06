@@ -16,7 +16,7 @@ es/*.html          generated Spanish pages (do not edit by hand)
 styles.css         shared styles
 js/bg-video.js     background video loader + pause button (home only)
 js/lightbox.js     in-page photo viewer for gallery links (Kluba)
-fotos/             photos, two sizes each (one folder per year; fotos/2026 converted from the CR2 originals)
+fotos/             photos per year: <name>.jpg (viewer), <name>-sm.jpg (grid, 800 px), <name>-xs.jpg (previews, 320 px)
 media/             background videos (hero, Giroa) and posters
 fonts/             self-hosted Big Shoulders Display + Figtree (SIL OFL)
 robots.txt, favicon.png, apple-touch-icon.png (club crest)

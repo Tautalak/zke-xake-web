@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206n"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206o"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -790,7 +790,7 @@ function gallerySection(g, l, num, a = "") {
       </div>
       <details class="chapter">
         <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} <small>${g.photos.length}</small></b>
-          <span class="peek" aria-hidden="true">${g.photos.slice(0, 5).map((p) => `<img src="${esc(p.file ? `${a}${p.file}-sm.jpg` : sized(p.src, 400))}" alt="" loading="lazy" decoding="async">`).join("")}</span></summary>
+          <span class="peek" aria-hidden="true">${g.photos.slice(0, 5).map((p) => `<img src="${esc(p.file ? `${a}${p.file}-xs.jpg` : sized(p.src, 320))}" alt="" width="160" height="160" loading="lazy" decoding="async">`).join("")}</span></summary>
         <div class="photos">
 ${all}
         </div>${g.videos?.length ? `
@@ -1022,16 +1022,18 @@ ${footer(lang, a)}
 // so every URL is absolute to the site root.
 function render404() {
   const abs = (html) => html.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:)([^"]+)"/g, `$1="${BASE_PATH}$2"`);
-  const body = `  <section>
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <span class="move">404</span>
-        <h1 class="page-title">Xake!</h1>
-      </div>
+  const body = `  <section class="page-head photo-head" style="--bg:url('media/plaza-dron.jpg')">
+    <div class="wrap">
+      <h1 class="page-title">Xake!</h1>
+      <p class="head-lead">Orri hau ez dago taulan. <span lang="es">Esta página no está en el tablero.</span></p>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="wrap">
       <div>
         <p>Bilatzen duzun orria ez dago hemen. Agian lekuz aldatu da edo esteka gaizki idatzita dago.</p>
         <p lang="es">La página que buscas no está aquí. Puede que se haya movido o que el enlace esté mal escrito.</p>
-        <p><a class="btn" href="index.html">Hasierara itzuli</a> <a class="btn" href="es/index.html" lang="es">Volver al inicio</a></p>
+        <p class="actions"><a class="btn primary" href="index.html">Hasierara itzuli</a> <a class="btn" href="es/index.html" lang="es">Volver al inicio</a></p>
       </div>
     </div>
   </section>`;
