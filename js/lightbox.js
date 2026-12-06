@@ -10,7 +10,7 @@ if (links.length) {
 
   const dlg = document.createElement("dialog");
   dlg.className = "lightbox";
-  dlg.innerHTML = `<div class="lb-stage"><img alt="" draggable="false"></div>
+  dlg.innerHTML = `<button type="button" class="sr-only" data-lb="close">${L.close}</button><div class="lb-stage"><img alt="" draggable="false"></div>
     <p class="lb-hint">${L.hint}</p>
     <div class="lb-bar">
       <button type="button" data-lb="prev" aria-label="${L.prev}">←</button>
@@ -19,7 +19,6 @@ if (links.length) {
         <span class="lb-count"></span>
         <button type="button" data-lb="in" aria-label="${L.zin}">+</button>
       </span>
-      <button type="button" data-lb="close">${L.close}</button>
       <button type="button" data-lb="next" aria-label="${L.next}">→</button>
     </div>`;
   document.body.appendChild(dlg);
@@ -27,7 +26,7 @@ if (links.length) {
   const img = stage.querySelector("img");
   const count = dlg.querySelector(".lb-count");
   const MAX = 4;
-  let index = 0, s = 1, tx = 0, ty = 0;
+  let index = 0, s = 1, tx = 0, ty = 0, dragged = false;
 
   const clamp = () => {
     const mx = Math.max(0, (img.offsetWidth * s - stage.clientWidth) / 2);
@@ -49,6 +48,10 @@ if (links.length) {
     s = ns;
     if (s === 1) tx = ty = 0;
     apply();
+  };
+  const onPhoto = (e) => {
+    const r = img.getBoundingClientRect();
+    return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   };
   const centre = (x, y) => {
     const r = stage.getBoundingClientRect();
@@ -77,7 +80,11 @@ if (links.length) {
     else if (action === "next") show(index + 1);
     else if (action === "in") zoomTo(s * 1.5);
     else if (action === "out") zoomTo(s / 1.5);
-    else if (action === "close" || e.target === dlg) dlg.close();
+    else if (action === "close") dlg.close();
+    // Anywhere outside the photo (and not the end of a drag) closes the viewer.
+    // (Pointer capture retargets clicks to the stage, so test the position, not the target.)
+    else if (!action && !dragged && !onPhoto(e)) dlg.close();
+    dragged = false;
   });
   document.addEventListener("keydown", (e) => {
     if (!dlg.open) return;
@@ -127,6 +134,7 @@ if (links.length) {
       const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
       zoomTo(start.s * (d / start.d), ...start.mid);
     } else if (pts.size === 1 && s > 1) {
+      if (Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 4) dragged = true;
       tx = start.tx + (e.clientX - start.x);
       ty = start.ty + (e.clientY - start.y);
       apply();
@@ -135,7 +143,7 @@ if (links.length) {
   const end = (e) => {
     if (pts.size === 1 && start && s === 1 && start.s === 1) {
       const dx = e.clientX - start.x;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.clientY - start.y)) show(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.clientY - start.y)) { dragged = true; show(index + (dx < 0 ? 1 : -1)); }
     }
     pts.delete(e.pointerId);
     if (pts.size === 0) start = null;
