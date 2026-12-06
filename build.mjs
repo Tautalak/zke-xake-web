@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206i"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206j"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -428,7 +428,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
     };
   },
 
-  babesleak: (l) => {
+  babesleak: (l, a) => {
     const WA = "https://wa.me/34634414278";
     const c = {
       eu: {
@@ -479,6 +479,9 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         ],
         listH: "Gure babesleak",
         slot: "Babeslea",
+        headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
+        stats: [["1945", "xake saila sortu zen urtea"], ["12", "Tautalak Series txapelketa urtean"], ["3", "leku klaseak emateko"], ["200+", "haur 2019ko Xake Festan"]],
+        whyImgs: [["fotos/1975/gipuzkoa-1975", "Gipuzkoako txapelketako irabazleak, 1975"], ["fotos/2026/zke-2026-3170", "Haur bat partida batean"], ["fotos/2026/zke-2026-3216", "Partidak 2026ko txapelketan"], ["media/plaza-dron", "Zarautzko plaza airetik, txapelketa egunean"]],
       },
       es: {
         title: "Patrocinadores · ZKE Xake Taldea",
@@ -528,11 +531,15 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         ],
         listH: "Nuestros patrocinadores",
         slot: "Patrocinador",
+        headLead: "La ayuda de tu empresa hace posibles los torneos, el material y las clases para niños y niñas en Zarautz.",
+        stats: [["1945", "año en que nació la sección"], ["12", "torneos Tautalak Series al año"], ["3", "sitios donde damos clase"], ["200+", "niños y niñas en la Xake Festa 2019"]],
+        whyImgs: [["fotos/1975/gipuzkoa-1975", "Ganadores del campeonato de Gipuzkoa, 1975"], ["fotos/2026/zke-2026-3170", "Un niño durante una partida"], ["fotos/2026/zke-2026-3216", "Partidas en el torneo de 2026"], ["media/plaza-dron", "La plaza de Zarautz desde el aire, el día del torneo"]],
       },
     }[l];
-    const tier = (t) => `        <article class="tier${t.main ? " main" : ""}">
+    const tier = (t) => `        <article class="tier${t.main ? " main" : ""}">${t.main ? `
+          <img class="tier-crest" src="${a}media/zke-armarria.png" alt="" width="281" height="349">` : ""}
           <h3>${t.name}</h3>
-          <p class="tier-price"><b>${t.price}</b> ${c.season}</p>
+          <p class="tier-price"><b>${t.price}</b><span>${c.season}</span></p>
           <ul>
 ${t.items.map((i) => `            <li>${i}</li>`).join("\n")}
           </ul>
@@ -541,9 +548,18 @@ ${t.items.map((i) => `            <li>${i}</li>`).join("\n")}
     return {
       title: c.title,
       description: c.description,
-      body: `  <section class="page-head">
+      body: `  <section class="page-head photo-head" style="--bg:url('${a}fotos/2017-xake-festa/xake-festa-2017-08.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
+      <p class="head-lead">${c.headLead}</p>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="${c.whyH}">
+    <div class="wrap">
+      <dl class="stats">
+${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join("\n")}
+      </dl>
     </div>
   </section>
 
@@ -561,10 +577,13 @@ ${c.tiers.map(tier).join("\n")}
         <h3>${c.schoolName} <span>${c.schoolPrice}</span></h3>
         <p>${c.schoolText}</p>
       </aside>
-      <div class="cta">
-        <a class="btn primary" href="${WA}" rel="noopener">${c.cta}</a>
-        <p class="note">${c.ctaNote}</p>
-      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <a class="btn primary" href="${WA}" rel="noopener">${c.cta}</a>
+      <p>${c.ctaNote}</p>
     </div>
   </section>
 
@@ -572,7 +591,7 @@ ${c.tiers.map(tier).join("\n")}
     <div class="wrap">
       <h2>${c.whyH}</h2>
       <div class="why">
-${c.why.map(([h, p]) => `        <div><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
+${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.whyImgs[i][0].startsWith("media/") ? "" : "-sm"}.jpg" alt="${c.whyImgs[i][1]}" loading="lazy" decoding="async"><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
       </div>
     </div>
   </section>
