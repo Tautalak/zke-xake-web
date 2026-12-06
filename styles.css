@@ -372,3 +372,18 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .why-sec { padding-bottom: clamp(32px, 5vw, 56px); }
 section.cta-band, section.stats-band { border-top: 0 !important; }
 .sponsor-name { font-family: var(--display); font-weight: 800; font-size: 30px; text-decoration: none; text-align: center; line-height: 1; }
+.sponsors { margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.sponsors .sponsor-card { padding: 0; min-height: 0; background: none; display: block; }
+.sponsor-card a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 220px; padding: 36px 32px 22px; background: var(--itsaso); color: var(--sq-light); text-decoration: none; border-radius: 3px; position: relative; overflow: hidden; }
+.sponsor-card a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-conic-gradient(var(--itsaso-2) 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
+.sponsor-card img { width: 78%; max-width: 300px; height: auto; max-height: none; transition: transform .3s ease; }
+.sponsor-card span { font-size: 15px; font-weight: 700; }
+.sponsor-card a:hover { background: var(--itsaso-2); color: var(--zuri); }
+.sponsor-card a:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .sponsor-card img { transition: none; } .sponsor-card a:hover img { transform: none; } }
+.foot-sponsors { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--itsaso-2); }
+.foot-sponsors p { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--zuri); }
+.foot-sponsors img { display: block; height: 40px; width: auto; }
+.foot-sponsors + .wrap .colophon { padding-top: 24px; }
+#gure-babesleak { padding-top: clamp(40px, 6vw, 72px); }
+#gure-babesleak + #babesleak { padding-top: 0; }

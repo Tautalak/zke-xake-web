@@ -25,7 +25,7 @@ const LANGS = {
 
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
-const SPONSORS = [{ name: "BM Supermercados", url: "https://www.bmsupermercados.es/" }];
+const SPONSORS = [{ name: "BM Supermercados", url: "https://www.bmsupermercados.es/", logo: "babesleak/bm-supermercados.png", w: 600, h: 158 }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -44,6 +44,7 @@ const T = {
       links: "Estekak",
       blog: "Klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
+      sponsors: "Babeslea",
       colophon: "Zarauzko Kirol Elkartea · Xake saila",
     },
     pause: "Gelditu",
@@ -61,6 +62,7 @@ const T = {
       links: "Enlaces",
       blog: "Blog del club",
       fed: "Federación Guipuzcoana de Ajedrez",
+      sponsors: "Patrocina",
       colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
     },
     pause: "Pausa",
@@ -480,6 +482,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ["Plazan ikusgai", "Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen."],
         ],
         listH: "Gure babesleak",
+        thanks: "Eskerrik asko gurekin zaudetenoi: zuei esker jokatzen dugu.",
         slot: "Babeslea",
         headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
         stats: [["1945", "xake saila sortu zen urtea"], ["12", "Tautalak Series txapelketa urtean"], ["3", "leku klaseak emateko"], ["200+", "haur 2019ko Xake Festan"]],
@@ -532,6 +535,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ["Visibles en la plaza", "La Xake Festa reunió a más de 200 niños y niñas en 2019, y en 2026 jugamos en la propia plaza."],
         ],
         listH: "Nuestros patrocinadores",
+        thanks: "Gracias a quienes estáis con nosotros: gracias a vosotros jugamos.",
         slot: "Patrocinador",
         headLead: "La ayuda de tu empresa hace posibles los torneos, el material y las clases para niños y niñas en Zarautz.",
         stats: [["1945", "año en que nació la sección"], ["12", "torneos Tautalak Series al año"], ["3", "sitios donde damos clase"], ["200+", "niños y niñas en la Xake Festa 2019"]],
@@ -565,6 +569,18 @@ ${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join(
     </div>
   </section>
 
+  <section id="gure-babesleak" class="page-body">
+    <div class="wrap">
+      <h2>${c.listH}</h2>
+      <p class="places-lead">${c.thanks}</p>
+      <ul class="sponsors">
+        <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
+             <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
+${SPONSORS.map((sp) => `        <li class="sponsor-card"><a href="${sp.url}" rel="noopener">${sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`}<span>${sp.name}</span></a></li>`).join("\n")}
+      </ul>
+    </div>
+  </section>
+
   <section id="babesleak" class="page-body">
     <div class="wrap">
       <div>
@@ -595,17 +611,6 @@ ${c.tiers.map(tier).join("\n")}
       <div class="why">
 ${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.whyImgs[i][0].startsWith("media/") ? "" : "-sm"}.jpg" alt="${c.whyImgs[i][1]}" loading="lazy" decoding="async"><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
       </div>
-    </div>
-  </section>
-
-  <section id="gure-babesleak" class="page-body">
-    <div class="wrap">
-      <h2>${c.listH}</h2>
-      <ul class="sponsors">
-        <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
-             <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
-${SPONSORS.map((sp) => `        <li><a class="sponsor-name" href="${sp.url}" rel="noopener">${sp.name}</a></li>`).join("\n")}
-      </ul>
     </div>
   </section>`,
     };
@@ -815,7 +820,7 @@ ${nav}
 </header>`;
 }
 
-function footer(lang) {
+function footer(lang, a = "") {
   const f = T[lang].footer;
   return `<footer>
   <div class="wrap">
@@ -835,6 +840,10 @@ function footer(lang) {
       <p><a href="https://zkexake.wordpress.com/" rel="noopener">${f.blog}</a></p>
       <p><a href="https://www.fgajedrez.org/" rel="noopener">${f.fed}</a></p>
     </div>
+  </div>
+  <div class="wrap foot-sponsors">
+    <p>${f.sponsors}</p>
+${SPONSORS.filter((sp) => sp.logo).map((sp) => `    <a href="${sp.url}" rel="noopener"><img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async"></a>`).join("\n")}
   </div>
   <div class="wrap">
     <p class="colophon">${f.colophon}</p>
@@ -898,7 +907,7 @@ ${header(lang, page, a, { other, otherHref })}
 ${p.body}
 </main>
 
-${footer(lang)}
+${footer(lang, a)}
 </body>
 </html>
 `;
