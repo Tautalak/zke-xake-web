@@ -6,19 +6,26 @@
   "source": "https://www.facebook.com/zkechess/",
   "eu": {
     "title": "2017",
-    "intro": "Taldekako liga (2. jardunaldia, Zarautzko kiroldegian, 2017ko urtarrilean) eta urteko bideoak.",
+    "intro": "Taldekako liga (2. jardunaldia, Zarautzko kiroldegian, 2017ko urtarrilean), II. Xake Festaren aurkezpena eta urteko bideoak.",
     "more": "Argazkiak ikusi",
     "sourceLabel": "Klubaren Facebook orria",
     "videosTitle": "Bideoak"
   },
   "es": {
     "title": "2017",
-    "intro": "Liga por equipos (2.ª ronda, polideportivo de Zarautz, enero de 2017) y los vídeos del año.",
+    "intro": "Liga por equipos (2.ª ronda, polideportivo de Zarautz, enero de 2017), la presentación de la II Xake Festa y los vídeos del año.",
     "more": "Ver las fotos",
     "sourceLabel": "Página de Facebook del club",
     "videosTitle": "Vídeos"
   },
   "photos": [
+    {
+      "file": "fotos/2017/xake-festa-aurkezpena-2017",
+      "date": "2017-05",
+      "original": "",
+      "caption_eu": "Eskola arteko II. Xake Festaren aurkezpena, 2017. Argazkia: ciriondo.com.",
+      "caption_es": "Presentación de la II Xake Festa escolar, 2017. Foto: ciriondo.com."
+    },
     {
       "file": "fotos/2017/zke-2017-01",
       "date": "2017-01-22",
