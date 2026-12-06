@@ -1,0 +1,169 @@
+{
+  "_help": "Edit this file and run `node build.mjs`. 'published': false keeps the page out of the generated site. Remove a photo by deleting its line; reorder by moving lines. Captions are optional.",
+  "published": true,
+  "slug": "sari-banaketa-2013",
+  "date": "2013-12-16",
+  "source": "https://zkexake.wordpress.com/sari-banaketa-argazkiak/",
+  "eu": {
+    "title": "Sari banaketa 2013",
+    "intro": "Sari banaketako argazkiak, klubaren blogean 2013ko abenduaren 16an argitaratuak.",
+    "sourceLabel": "Jatorrizko argitalpena"
+  },
+  "es": {
+    "title": "Entrega de premios 2013",
+    "intro": "Fotos de la entrega de premios, publicadas en el blog del club el 16 de diciembre de 2013.",
+    "sourceLabel": "Publicación original"
+  },
+  "photos": [
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0202.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0203.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0204.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0205.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0207.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0192.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0193.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0194.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0195.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0196.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0197.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0198.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0199.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0200.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0208.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0209.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0210.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0211.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0212.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0213.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0214.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0215.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0216.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0217.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0219.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0220.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0221.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0222.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0223.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "src": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0224.jpg",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}

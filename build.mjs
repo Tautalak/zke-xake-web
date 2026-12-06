@@ -6,7 +6,7 @@
 // Usage: node build.mjs   (no dependencies, Node >= 18)
 // Edit content here, run the script, commit the generated HTML.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
@@ -494,6 +494,55 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
   },
 };
 
+
+// ---------------------------------------------------------------------------
+// Standalone gallery pages from data/*.json (not in the menu, not in the sitemap,
+// noindex). Edit the JSON and rebuild. See data/sari-banaketa-2013.json.
+// WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy.
+// ---------------------------------------------------------------------------
+const GALLERIES = ["data/sari-banaketa-2013.json"]
+  .filter((f) => existsSync(f))
+  .map((f) => JSON.parse(readFileSync(f, "utf8")))
+  .filter((g) => g.published);
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const sized = (src, w) => (/wordpress\.com\//.test(src) ? `${src}?w=${w}` : src);
+
+for (const g of GALLERIES) {
+  PAGES[g.slug] = (l) => {
+    const c = g[l];
+    const figs = g.photos
+      .map((p, i) => {
+        const cap = p[`caption_${l}`];
+        const alt = cap || `${c.title} (${i + 1})`;
+        return `          <figure>
+            <a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(sized(p.src, 800))}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="if(this.src!==this.parentNode.href)this.src=this.parentNode.href"></a>${cap ? `\n            <figcaption>${esc(cap)}</figcaption>` : ""}
+          </figure>`;
+      })
+      .join("\n");
+    return {
+      title: `${c.title} · ZKE Xake Taldea`,
+      description: c.intro,
+      noindex: true,
+      body: `  <section id="${g.slug}">
+    <div class="wrap sec-grid">
+      <div class="sec-head">
+        <span class="move">${g.date.slice(0, 4)}</span>
+        <h1 class="page-title">${esc(c.title)}</h1>
+      </div>
+      <div>
+        <p>${esc(c.intro)}</p>
+        <div class="photos">
+${figs}
+        </div>
+        <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
+      </div>
+    </div>
+  </section>`,
+    };
+  };
+}
+
 const ORDER = ["index", "txapelketak", "kluba", "eskola", "babesleak", "harremana"];
 const file = (page) => `${page}.html`;
 const urlOf = (lang, page) => SITE + LANGS[lang].dir + (page === "index" ? "" : file(page));
@@ -620,6 +669,7 @@ function render(lang, page) {
     a,
     scripts: p.scripts,
     ld: p.jsonLd,
+    noindex: p.noindex,
   })}
 <body>
 <a class="skip" href="#main">${T[lang].skip}</a>
@@ -694,7 +744,10 @@ for (const lang of ["eu", "es"]) {
   for (const page of ORDER) {
     writeFileSync(LANGS[lang].dir + file(page), render(lang, page));
   }
+  for (const g of GALLERIES) {
+    writeFileSync(LANGS[lang].dir + file(g.slug), render(lang, g.slug));
+  }
 }
 writeFileSync("404.html", render404());
 writeFileSync("sitemap.xml", sitemap());
-console.log(`Built ${ORDER.length * 2} pages + 404.html + sitemap.xml`);
+console.log(`Built ${ORDER.length * 2} pages + ${GALLERIES.length * 2} gallery pages + 404.html + sitemap.xml`);
