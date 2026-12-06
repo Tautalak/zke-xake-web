@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206h"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206i"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -42,7 +42,7 @@ const T = {
       links: "Estekak",
       blog: "Klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
-      colophon: "Zarauzko Kirol Elkartea · Xake saila. Zarautzko armarria: Heralder, CC BY-SA 4.0 (Wikimedia Commons).",
+      colophon: "Zarauzko Kirol Elkartea · Xake saila.",
     },
     pause: "Gelditu",
     play: "Jarraitu",
@@ -59,7 +59,7 @@ const T = {
       links: "Enlaces",
       blog: "Blog del club",
       fed: "Federación Guipuzcoana de Ajedrez",
-      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez. Escudo de Zarautz: Heralder, CC BY-SA 4.0 (Wikimedia Commons).",
+      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez.",
     },
     pause: "Pausa",
     play: "Reanudar",
@@ -83,7 +83,7 @@ const PAGES = {
         lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen gara, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Ez da beharrezkoa piezak mugitzen jakitea etortzeko.",
         cta1: "Etorri jokatzera",
         cta2: "Eskola",
-        crestAlt: "Zarautzko armarria",
+        crestAlt: "Zarauzko Kirol Elkartearen armarria",
         nextH: "Hurrengoa",
         nextTag: "Hilabeteko lehen igandea",
         nextText: "Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin: 960, blitz, dorre bat gabe…",
@@ -108,7 +108,7 @@ const PAGES = {
         lead: "Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.",
         cta1: "Ven a jugar",
         cta2: "Escuela",
-        crestAlt: "Escudo de Zarautz",
+        crestAlt: "Escudo del Zarautz Kirol Elkartea",
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
         nextText: "Torneo mensual con premios sorpresa y formato cambiante: 960, blitz, sin una torre…",
@@ -146,7 +146,7 @@ const PAGES = {
       </div>
 
       <figure class="crest">
-        <img src="${a}media/zarautz-armarria.webp" width="468" height="694" alt="${c.crestAlt}" fetchpriority="high" decoding="async">
+        <img src="${a}media/zke-armarria.png" width="281" height="349" alt="${c.crestAlt}" fetchpriority="high" decoding="async">
       </figure>
     </div>
   </div>
@@ -647,7 +647,7 @@ function header(lang, page, a, { other, otherHref }) {
   const o = LANGS[other];
   return `<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>ZKE Xake Taldea <small>Zarautz</small></a>
+    <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-sm.png" width="77" height="96" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
     <nav class="lang" aria-label="${t.langLabel}">
       <span aria-current="true">${LANGS[lang].label}</span>
       <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}</a>
@@ -697,7 +697,8 @@ function head({ lang, title, description, canonical, alternates, a, scripts = []
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<link rel="icon" href="${a}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${a}favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="${a}apple-touch-icon.png">
 ${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + "\n" : ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="ZKE Xake Taldea">
 <meta property="og:title" content="${title}">

@@ -19,7 +19,7 @@ js/lightbox.js     in-page photo viewer for gallery links (Kluba)
 fotos/             photos, two sizes each (one folder per year; fotos/2026 converted from the CR2 originals)
 media/             background videos (hero, Giroa) and posters
 fonts/             self-hosted Big Shoulders Display + Figtree (SIL OFL)
-robots.txt, favicon.svg
+robots.txt, favicon.png, apple-touch-icon.png (club crest)
 data/*.json        Kluba chapters: photo galleries (liga-2013, sari-banaketa-2013, zke-2015…zke-2018, zke-2026; optional "videos": [{id, date, eu, es}] adds YouTube links; order set in GALLERIES in build.mjs) and the Facebook archive (facebook-artxiboa, unpublished)
 ```
 

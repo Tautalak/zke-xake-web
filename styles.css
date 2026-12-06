@@ -282,3 +282,7 @@ main { flex: 1; }
 figure.crest { margin: 0; justify-self: center; width: min(62%, 300px); }
 figure.crest img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
 @media (max-width: 899px) { figure.crest { width: min(44%, 200px); order: -1; justify-self: start; } }
+img.mark { width: auto; height: 34px; background: none; outline: 0; }
+figure.crest { width: min(62%, 270px); }
+figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
+@media (max-width: 899px) { figure.crest { width: min(40%, 160px); } }
