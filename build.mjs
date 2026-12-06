@@ -26,7 +26,7 @@ const LANGS = {
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
 // Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
-const SPONSORS = [{ name: "Osanai Cloud" }, { name: "Kooperatiba Laguntasuna" }];
+const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna" }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -650,7 +650,7 @@ ${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join(
         <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
              <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
 ${SPONSORS.map((sp) => {
-  const inner = sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="" loading="lazy" decoding="async"><span>${sp.name}</span>` : `<b>${sp.name}</b>`;
+  const inner = sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`;
   return `        <li class="sponsor-card">${sp.url ? `<a href="${sp.url}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }).join("\n")}
       </ul>

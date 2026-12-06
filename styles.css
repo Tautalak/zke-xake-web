@@ -536,3 +536,5 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .sponsor-card > div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-conic-gradient(var(--itsaso-2) 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
 .sponsor-card b { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 4vw, 52px); line-height: .95; color: var(--zuri); }
 .foot-sponsors b { font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--sq-light); }
+.foot-sponsors img { height: 30px; }
+.foot-sponsors { gap: 14px 32px; }
