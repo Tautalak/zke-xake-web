@@ -181,6 +181,8 @@ main > section:first-child { padding-top: 48px; }
 .formats b { display: block; font-size: 17px; }
 .formats span { display: block; font-size: 14px; color: var(--ink-soft); font-style: italic; }
 .series .facts { margin-top: 0; }
+.poster { margin: 0 0 32px; max-width: 640px; }
+.poster img { display: block; width: 100%; height: auto; border: 1px solid #bdb4a2; }
 
 /* Accessibility */
 .skip { position: absolute; left: 16px; top: -48px; z-index: 10; background: var(--ink); color: var(--paper); padding: 8px 12px; font-family: var(--mono); font-size: 14px; text-decoration: none; }

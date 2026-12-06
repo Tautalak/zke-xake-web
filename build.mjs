@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261205d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261205e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
 const EMAIL = "zke-cdz@zarautz.com";
@@ -204,7 +204,7 @@ const PAGES = {
     };
   },
 
-  txapelketak: (l) => {
+  txapelketak: (l, a) => {
     const c = {
       eu: {
         title: "Txapelketak · ZKE Xake Taldea",
@@ -222,6 +222,8 @@ const PAGES = {
         ],
         dt: ["Data", "Ordua", "Lekua", "Formatua", "Sariak"],
         dd: [todo("Lehen edizioaren data"), todo("Ordua"), todo("Lekua"), todo("Edizio honetako formatua"), "Ezustekoak"],
+        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Txikipolit, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
+        posterLink: "Kartela deskargatu (PDF, A3)",
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
@@ -239,6 +241,8 @@ const PAGES = {
         ],
         dt: ["Fecha", "Hora", "Lugar", "Formato", "Premios"],
         dd: [todo("Fecha de la primera edición"), todo("Hora"), todo("Lugar"), todo("Formato de esta edición"), "Sorpresa"],
+        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Txikipolit, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
+        posterLink: "Descargar el cartel (PDF, A3)",
       },
     }[l];
     return {
@@ -250,7 +254,11 @@ const PAGES = {
         <h1 class="page-title">${c.h1}</h1>
       </div>
       <div>
-        <article class="series" id="tautalak-series" style="margin-top:0">
+        <figure class="poster">
+          <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+          <figcaption><a href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
+        </figure>
+        <article class="series" id="tautalak-series">
           <span class="tag open">${c.tag}</span>
           <h2 class="series-title">Tautalak Series</h2>
           <p class="series-ed">First edition</p>
