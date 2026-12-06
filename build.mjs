@@ -548,7 +548,7 @@ ${t.items.map((i) => `            <li>${i}</li>`).join("\n")}
     return {
       title: c.title,
       description: c.description,
-      body: `  <section class="page-head photo-head" style="--bg:url('${a}fotos/2017-xake-festa/xake-festa-2017-08.jpg')">
+      body: `  <section class="page-head photo-head" style="--bg:url('fotos/2017-xake-festa/xake-festa-2017-08.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
       <p class="head-lead">${c.headLead}</p>

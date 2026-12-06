@@ -339,7 +339,7 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .why p { margin: 0; }
 #gure-babesleak { padding-top: 0; }
 
-/* Babesleak, visual version */
+/* Babesleak, visual version. --bg is set inline; its url() resolves against this stylesheet (site root), so it must not carry the ../ prefix. */
 .photo-head { position: relative; isolation: isolate; color: var(--zuri); padding-bottom: 0; background: var(--itsaso); }
 .photo-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15,46,51,.94) 0%, rgba(15,46,51,.78) 55%, rgba(15,46,51,.45) 100%), var(--bg) center / cover no-repeat; }
 .photo-head .wrap { padding-bottom: clamp(32px, 5vw, 64px); }
