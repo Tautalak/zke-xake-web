@@ -1,0 +1,156 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2018, copied into fotos/2018/. One low-resolution photo was left out.",
+  "published": true,
+  "slug": "zke-2018",
+  "date": "2018",
+  "source": "https://www.facebook.com/zkechess/",
+  "eu": {
+    "title": "2018",
+    "intro": "Taldekako ligako partidak, 2018ko urtarrilean eta otsailean (besteak beste, Zarautzko kiroldegian).",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Klubaren Facebook orria",
+    "videosTitle": "Bideoak"
+  },
+  "es": {
+    "title": "2018",
+    "intro": "Partidas de la liga por equipos en enero y febrero de 2018 (entre otras, en el polideportivo de Zarautz).",
+    "more": "Ver las fotos",
+    "sourceLabel": "Página de Facebook del club",
+    "videosTitle": "Vídeos"
+  },
+  "photos": [
+    {
+      "file": "fotos/2018/zke-2018-01",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541867689202008",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-02",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541867762535334",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-03",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541867839201993",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-04",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541867912535319",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-05",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541869009201876",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-06",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541869052535205",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-07",
+      "date": "2018-01-21",
+      "original": "https://www.facebook.com/photo/?fbid=1541869129201864",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-08",
+      "date": "2018-02-05",
+      "original": "https://www.facebook.com/photo/?fbid=1556540891068021",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-09",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568987829823327",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-10",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568987836489993",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-11",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568987833156660",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-12",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568987826489994",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-13",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988039823306",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-14",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988169823293",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-15",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988023156641",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-16",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988026489974",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-17",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988206489956",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-18",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988303156613",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-19",
+      "date": "2018-02-17",
+      "original": "https://www.facebook.com/photo/?fbid=1568988179823292",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}

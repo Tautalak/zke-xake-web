@@ -1,0 +1,106 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos published on facebook.com/zkechess during 2016, copied into fotos/2016/. A newspaper clipping and a third-party tournament poster were left out. Videos link to YouTube.",
+  "published": true,
+  "slug": "zke-2016",
+  "date": "2016",
+  "source": "https://www.facebook.com/zkechess/",
+  "eu": {
+    "title": "2016",
+    "intro": "III. Ángel Suárez Memoriala (klubeko txapelketa soziala), 2016ko apirilean, eta urteko bideoak.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": "Klubaren Facebook orria",
+    "videosTitle": "Bideoak"
+  },
+  "es": {
+    "title": "2016",
+    "intro": "III Memorial Ángel Suárez (torneo social del club), abril de 2016, y los vídeos del año.",
+    "more": "Ver las fotos",
+    "sourceLabel": "Página de Facebook del club",
+    "videosTitle": "Vídeos"
+  },
+  "photos": [
+    {
+      "file": "fotos/2016/zke-2016-01",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841053304677",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-02",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841056638010",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-03",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841186637997",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-04",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841169971332",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-05",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841153304667",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-06",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841136638002",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-07",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841086638007",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-08",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841026638013",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2016/zke-2016-09",
+      "date": "2016-04-23",
+      "original": "https://www.facebook.com/photo/?fbid=1000841286637987",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ],
+  "videos": [
+    {
+      "id": "qfoVFZn3wXw",
+      "date": "2016",
+      "eu": "Sari banaketa (Bingen)",
+      "es": "Entrega Bingen"
+    },
+    {
+      "id": "AaWLh3Tbd2U",
+      "date": "2016",
+      "eu": "Beteranoen txapelketaren hasiera (2015)",
+      "es": "Inicio veteranos 2015"
+    },
+    {
+      "id": "3N33e5IoE28",
+      "date": "2016",
+      "eu": "Beteranoak 2015 (muntaketa)",
+      "es": "Veteranos 2015 (montaje)"
+    }
+  ]
+}

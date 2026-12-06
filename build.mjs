@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261206e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261206f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -509,7 +509,7 @@ ${[1, 2, 3].map((n) => `          <li>${todo(`${c.slot} ${n}`)}</li>`).join("\n"
 // WordPress.com images are hotlinked; `?w=` asks its CDN for a resized copy,
 // falling back to the original file if that fails.
 // ---------------------------------------------------------------------------
-const GALLERIES = ["data/liga-2013.json", "data/sari-banaketa-2013.json", "data/zke-2015.json"] // order = order on the page
+const GALLERIES = ["data/liga-2013.json", "data/sari-banaketa-2013.json", "data/zke-2015.json", "data/zke-2016.json", "data/zke-2017.json", "data/zke-2018.json"] // order = order on the page
   .filter((f) => existsSync(f))
   .map((f) => JSON.parse(readFileSync(f, "utf8")))
   .filter((g) => g.published);
@@ -541,7 +541,11 @@ function gallerySection(g, l, num, a = "") {
         <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} (${g.photos.length})</b></summary>
         <div class="photos">
 ${all}
-        </div>
+        </div>${g.videos?.length ? `
+        <h3 class="sub-h">${esc(c.videosTitle)}</h3>
+        <ul class="video-links">
+${videoItems(g.videos, l)}
+        </ul>` : ""}
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>
       </details>
     </div>
@@ -563,10 +567,8 @@ const ym = (d, l) => {
   return m ? `${y} ${MONTHS[l][Number(m) - 1]}` : y;
 };
 
-function archiveSection(g, l, num) {
-  const c = g[l];
-  const items = g.items.map((it) => `        <li><span class="yr">${ym(it.date, l)}</span><span>${esc(it[l])}</span></li>`).join("\n");
-  const vids = (g.videos || [])
+function videoItems(videos, l) {
+  return videos
     .map(
       (v) => `          <li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">
             <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
@@ -574,6 +576,12 @@ function archiveSection(g, l, num) {
           </a></li>`,
     )
     .join("\n");
+}
+
+function archiveSection(g, l, num) {
+  const c = g[l];
+  const items = g.items.map((it) => `        <li><span class="yr">${ym(it.date, l)}</span><span>${esc(it[l])}</span></li>`).join("\n");
+  const vids = videoItems(g.videos || [], l);
   return `  <section id="${g.slug}" class="chapter-sec">
     <div class="wrap sec-grid">
       <div class="sec-head">
