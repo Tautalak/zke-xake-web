@@ -1,22 +1,134 @@
 {
-  "_help": "Shown as a section at the end of the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides the section. Remove a photo by deleting its entry; reorder by moving entries; all photos are inside a collapsed chapter that opens on click. Captions are optional. Each photo uses either 'src' (external URL, hotlinked) or 'file' (local path without extension, e.g. 'fotos/2013/dsc_0202', expecting <file>.jpg and <file>-sm.jpg in the repo).",
+  "_help": "Shown as a section at the end of the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides the section. Remove a photo by deleting its entry; reorder by moving entries; all photos are inside a collapsed chapter that opens on click. Captions are optional. Each photo uses either 'src' (external URL, hotlinked) or 'file' (local path without extension, e.g. 'fotos/2013/dsc_0202', expecting <file>.jpg and <file>-sm.jpg in the repo). Also includes 16 photos of the II Gazte Txapelketa (Nov-Dec 2014) from the old blog's galleries.",
   "published": true,
   "slug": "sari-banaketa-2013",
   "date": "2013-12-16",
   "source": "https://zkexake.wordpress.com/sari-banaketa-argazkiak/",
   "eu": {
     "title": "2014",
-    "intro": "2014ko gazte txapelketako sari banaketaren argazkiak.",
+    "intro": "2014ko gazte txapelketaren sari banaketa, eta II. Gazte Txapelketaren lehen jardunaldiak klubeko egoitzan (2014ko azaroa eta abendua).",
     "sourceLabel": "Jatorrizko argitalpena",
     "more": "Argazkiak ikusi"
   },
   "es": {
     "title": "2014",
-    "intro": "Fotos de la entrega de premios del torneo juvenil 2014.",
+    "intro": "La entrega de premios del torneo juvenil 2014 y las primeras jornadas del II Torneo Juvenil en la sede del club (noviembre y diciembre de 2014).",
     "sourceLabel": "Publicación original",
     "more": "Ver las fotos"
   },
   "photos": [
+    {
+      "file": "fotos/2014/gazte-2014-01",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/dsc_0502.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-02",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/img1.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-03",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/dsc_0508.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-04",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/dsc_0507.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-05",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/dsc_0504.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-06",
+      "date": "2014-11-15",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/11/dsc_0503.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-07",
+      "date": "2014-11-22",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141122_161427.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-08",
+      "date": "2014-11-22",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141122_161433.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-09",
+      "date": "2014-11-22",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141122_161505.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-10",
+      "date": "2014-11-22",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141122_163535.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-11",
+      "date": "2014-11-29",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141129_161628.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-12",
+      "date": "2014-11-29",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141129_173706.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-13",
+      "date": "2014-11-29",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141129_161520.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-14",
+      "date": "2014-12-13",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141213_161538.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-15",
+      "date": "2014-12-13",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141213_161608.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
+    {
+      "file": "fotos/2014/gazte-2014-16",
+      "date": "2014-12-13",
+      "original": "https://zkexake.wordpress.com/wp-content/uploads/2014/12/20141213_162531.jpg",
+      "caption_eu": "II. Gazte Txapelketa, 2014",
+      "caption_es": "II Torneo Juvenil, 2014"
+    },
     {
       "caption_eu": "",
       "caption_es": "",
