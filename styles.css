@@ -286,3 +286,16 @@ img.mark { width: auto; height: 34px; background: none; outline: 0; }
 figure.crest { width: min(62%, 270px); }
 figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 @media (max-width: 899px) { figure.crest { width: min(40%, 160px); } }
+
+/* Eskola: where and when, one card per group */
+.places { padding-top: 0; }
+.places h2 { font-size: clamp(40px, 5vw, 60px); }
+.places-lead { font-size: 19px; margin: 14px 0 8px; }
+.place { font-family: var(--body); font-weight: 700; font-size: 19px; margin: 36px 0 14px; }
+.place span { font-weight: 400; color: var(--laku-soft); margin-left: 6px; }
+.groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.groups li { background: var(--zuri); border-left: 4px solid var(--txanda); border-radius: 0 3px 3px 0; padding: 22px 24px; }
+.groups b { display: block; font-size: 19px; }
+.groups span { display: block; color: var(--laku-soft); margin-top: 4px; }
+@media (min-width: 720px) { .groups { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { #eskola .wrap > div { grid-template-rows: auto 1fr; } #eskola .facts { align-self: start; } }

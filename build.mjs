@@ -42,7 +42,7 @@ const T = {
       links: "Estekak",
       blog: "Klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
-      colophon: "Zarauzko Kirol Elkartea · Xake saila.",
+      colophon: "Zarauzko Kirol Elkartea · Xake saila",
     },
     pause: "Gelditu",
     play: "Jarraitu",
@@ -59,7 +59,7 @@ const T = {
       links: "Enlaces",
       blog: "Blog del club",
       fed: "Federación Guipuzcoana de Ajedrez",
-      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez.",
+      colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
     },
     pause: "Pausa",
     play: "Reanudar",
@@ -361,10 +361,13 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         h1: "Eskola",
         photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
         p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
+        placesH: "Bi lekutan",
+        placesP: "Klubeko egoitzan eta Orokieta ikastetxean ematen ditugu klaseak.",
+        places: [
+          ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartea · 18:00–20:00"]]],
+          ["Orokieta ikastetxea", "", [[todo("Taldea"), todo("Eguna · ordua")]]],
+        ],
         rows: [
-          ["Lekua", `Klubean (<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>) eta Orokieta ikastetxean`],
-          ["Adinak", "7 urtetik 99ra"],
-          ["Ordutegia", "Asteartea, 18:00–20:00"],
           ["Prezioa", "5 € hilean"],
           ["Izen-ematea", `Urte osoan zehar eman dezakezu izena. Idatzi <a href="${PHONE.href}">${PHONE.text}</a> zenbakira, <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> helbidera edo Instagrameko <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a> kontura.`],
         ],
@@ -375,10 +378,13 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         h1: "Escuela",
         photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
         p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
+        placesH: "En dos sitios",
+        placesP: "Damos clase en la sede del club y en el colegio Orokieta.",
+        places: [
+          ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Martes · 18:00–20:00"]]],
+          ["Colegio Orokieta", "", [[todo("Grupo"), todo("Día · hora")]]],
+        ],
         rows: [
-          ["Lugar", `En el club (<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>) y en el colegio Orokieta`],
-          ["Edades", "De 7 a 99 años"],
-          ["Horario", "Martes, 18:00–20:00"],
           ["Precio", "5 € al mes"],
           ["Inscripción", `Puedes apuntarte durante todo el año. Escríbenos al <a href="${PHONE.href}">${PHONE.text}</a>, a <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> o por Instagram a <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a>.`],
         ],
@@ -402,6 +408,17 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
 ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
         </dl>
       </div>
+    </div>
+  </section>
+
+  <section id="lekuak" class="page-body places">
+    <div class="wrap">
+      <h2>${c.placesH}</h2>
+      <p class="places-lead">${c.placesP}</p>
+${c.places.map(([name, addr, groups]) => `      <h3 class="place">${name}${addr ? ` <span>${addr}</span>` : ""}</h3>
+      <ul class="groups">
+${groups.map(([g, when]) => `        <li><b>${g}</b><span>${when}</span></li>`).join("\n")}
+      </ul>`).join("\n")}
     </div>
   </section>`,
     };
