@@ -362,10 +362,10 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
         p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
         placesH: "Bi lekutan",
-        placesP: "Klubeko egoitzan eta Orokieta ikastetxean ematen ditugu klaseak.",
+        placesP: "Orokieta ikastetxean eta klubeko egoitzan ematen ditugu klaseak.",
         places: [
-          ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartea · 18:00–20:00"]]],
-          ["Orokieta ikastetxea", "", [[todo("Taldea"), todo("Eguna · ordua")]]],
+          ["Orokieta ikastetxea", "", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
+          ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartero · 18:00–20:00"]]],
         ],
         rows: [
           ["Prezioa", "5 € hilean"],
@@ -379,10 +379,10 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
         photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
         p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
         placesH: "En dos sitios",
-        placesP: "Damos clase en la sede del club y en el colegio Orokieta.",
+        placesP: "Damos clase en el colegio Orokieta y en la sede del club.",
         places: [
-          ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Martes · 18:00–20:00"]]],
-          ["Colegio Orokieta", "", [[todo("Grupo"), todo("Día · hora")]]],
+          ["Colegio Orokieta", "", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
+          ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Todos los martes · 18:00–20:00"]]],
         ],
         rows: [
           ["Precio", "5 € al mes"],
@@ -415,10 +415,14 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
     <div class="wrap">
       <h2>${c.placesH}</h2>
       <p class="places-lead">${c.placesP}</p>
-${c.places.map(([name, addr, groups]) => `      <h3 class="place">${name}${addr ? ` <span>${addr}</span>` : ""}</h3>
-      <ul class="groups">
-${groups.map(([g, when]) => `        <li><b>${g}</b><span>${when}</span></li>`).join("\n")}
-      </ul>`).join("\n")}
+      <div class="place-cols">
+${c.places.map(([name, addr, groups]) => `        <div>
+          <h3 class="place">${name}${addr ? ` <span>${addr}</span>` : ""}</h3>
+          <ul class="groups">
+${groups.map(([g, when]) => `            <li><b>${g}</b><span>${when}</span></li>`).join("\n")}
+          </ul>
+        </div>`).join("\n")}
+      </div>
     </div>
   </section>`,
     };

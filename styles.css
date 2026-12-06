@@ -299,3 +299,6 @@ figure.crest img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
 .groups span { display: block; color: var(--laku-soft); margin-top: 4px; }
 @media (min-width: 720px) { .groups { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { #eskola .wrap > div { grid-template-rows: auto 1fr; } #eskola .facts { align-self: start; } }
+.place-cols { display: grid; gap: 8px 32px; }
+@media (min-width: 720px) { .place-cols { grid-template-columns: 1fr 1fr; } }
+.place-cols .groups { grid-template-columns: 1fr; }
