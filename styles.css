@@ -550,3 +550,13 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
   .main-nav nav, nav.main-nav { flex-wrap: nowrap; }
   .main-nav a { white-space: nowrap; }
 }
+.brand-line { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--sq-light); }
+.sponsor-card .brand-line img { width: auto; height: 26px; }
+.foot-sponsors .brand-mini { height: 18px; display: inline-block; vertical-align: middle; margin-left: 8px; }
+.foot-sponsors span { display: inline-flex; align-items: center; }
+.sponsor-card > div span { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--zuri); }
+.logo-cap { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+.logo-cap small { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--zuri); line-height: 1; }
+.sponsor-card > div { gap: 16px; }
+.sponsor-card > div img { width: 70%; max-width: 280px; height: auto; }
+.foot-sponsors .logo-cap img { height: 28px; }

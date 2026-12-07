@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261207c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261207d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -26,7 +26,7 @@ const LANGS = {
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
 // Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
-const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", logo: "babesleak/bm-supermercados.png", w: 600, h: 158, caption: true }];
+const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", brand: { name: "BM Supermercados", logo: "babesleak/bm-supermercados.png", w: 600, h: 158 } }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -563,6 +563,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ["Plazan ikusgai", "Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen."],
         ],
         listH: "Gure babesleak",
+        franchise: "Frankizia:",
         thanks: "Eskerrik asko gurekin zaudetenoi: zuei esker jokatzen dugu.",
         slot: "Babeslea",
         headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
@@ -616,6 +617,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ["Visibles en la plaza", "La Xake Festa reunió a más de 200 niños y niñas en 2019, y en 2026 jugamos en la propia plaza."],
         ],
         listH: "Nuestros patrocinadores",
+        franchise: "Franquicia:",
         thanks: "Gracias a quienes estáis con nosotros: gracias a vosotros jugamos.",
         slot: "Patrocinador",
         headLead: "La ayuda de tu empresa hace posibles los torneos, el material y las clases para niños y niñas en Zarautz.",
@@ -658,7 +660,10 @@ ${c.stats.map(([n, t]) => `        <div><dt>${n}</dt><dd>${t}</dd></div>`).join(
         <!-- One <li> per sponsor. Logo: put the file in /babesleak and use
              <li><a href="https://..." rel="noopener"><img src="babesleak/logo.svg" alt="Sponsor name"></a></li> -->
 ${SPONSORS.map((sp) => {
-  const inner = sp.logo ? (sp.caption ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="" loading="lazy" decoding="async"><span>${sp.name}</span>` : `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">`) : `<b>${sp.name}</b>`;
+  // A sponsor that runs a franchise: the brand's logo on top, the sponsor's own name underneath.
+  const inner = sp.brand
+    ? `<img src="${a}${sp.brand.logo}" width="${sp.brand.w}" height="${sp.brand.h}" alt="${sp.brand.name}" loading="lazy" decoding="async"><span>${sp.name}</span>`
+    : sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`;
   return `        <li class="sponsor-card">${sp.url ? `<a href="${sp.url}" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }).join("\n")}
       </ul>
@@ -958,7 +963,9 @@ function footer(lang, a = "") {
   <div class="wrap foot-sponsors">
     <p>${f.sponsors}</p>
 ${SPONSORS.map((sp) => {
-  const inner = sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`;
+  const inner = sp.brand
+    ? `<span class="logo-cap"><img src="${a}${sp.brand.logo}" width="${sp.brand.w}" height="${sp.brand.h}" alt="${sp.brand.name}" loading="lazy" decoding="async"><small>${sp.name}</small></span>`
+    : sp.logo ? `<img src="${a}${sp.logo}" width="${sp.w}" height="${sp.h}" alt="${sp.name}" loading="lazy" decoding="async">` : `<b>${sp.name}</b>`;
   return `    ${sp.url ? `<a href="${sp.url}" rel="noopener">${inner}</a>` : `<span>${inner}</span>`}`;
 }).join("\n")}
   </div>
