@@ -5,18 +5,19 @@ const links = [...document.querySelectorAll("a.lb")];
 if (links.length) {
   const lang = document.documentElement.lang;
   const L = lang === "eu"
-    ? { prev: "Aurrekoa", next: "Hurrengoa", close: "Itxi", zin: "Handitu", zout: "Txikitu", hint: "Bi aldiz sakatu edo atzamarrekin zabaldu handitzeko" }
-    : { prev: "Anterior", next: "Siguiente", close: "Cerrar", zin: "Ampliar", zout: "Reducir", hint: "Toca dos veces o separa los dedos para ampliar" };
+    ? { prev: "Aurrekoa", next: "Hurrengoa", close: "Itxi", zin: "Handitu", zout: "Txikitu", title: "Argazki ikustailea", hint: "Bi aldiz sakatu edo atzamarrekin zabaldu handitzeko" }
+    : { prev: "Anterior", next: "Siguiente", close: "Cerrar", zin: "Ampliar", zout: "Reducir", title: "Visor de fotos", hint: "Toca dos veces o separa los dedos para ampliar" };
 
   const dlg = document.createElement("dialog");
   dlg.className = "lightbox";
+  dlg.setAttribute("aria-label", L.title);
   dlg.innerHTML = `<button type="button" class="sr-only" data-lb="close">${L.close}</button><div class="lb-stage"><img alt="" draggable="false"></div>
     <p class="lb-hint">${L.hint}</p>
     <div class="lb-bar">
       <button type="button" data-lb="prev" aria-label="${L.prev}">←</button>
       <span class="lb-zoom">
         <button type="button" data-lb="out" aria-label="${L.zout}">−</button>
-        <span class="lb-count"></span>
+        <span class="lb-count" aria-live="polite"></span>
         <button type="button" data-lb="in" aria-label="${L.zin}">+</button>
       </span>
       <button type="button" data-lb="next" aria-label="${L.next}">→</button>

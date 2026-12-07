@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261207d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261207e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -236,6 +236,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
 
   <section id="giroa" class="band" aria-label="${c.ambience}">
     <video class="bg-video" muted loop playsinline preload="none" poster="${a}media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/mesas-fondo.mp4"></video>
+    <button type="button" class="bg-toggle band-toggle" hidden aria-pressed="false" data-pause="${T[l].pause}" data-play="${T[l].play}">${T[l].pause}</button>
   </section>`,
     };
   },
@@ -316,7 +317,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
       <div>
         <figure class="poster">
           <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-          <figcaption><a href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
+          <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
         </figure>
         <article class="series" id="tautalak-series">
           <span class="tag open">${c.tag}</span>
@@ -806,7 +807,7 @@ function gallerySection(g, l, num, a = "") {
         <h2 class="year${c.title.length > 6 ? " long" : ""}">${esc(c.title)}</h2>
       </div>
       <details class="chapter">
-        <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} <small>${g.photos.length}</small></b>
+        <summary><span>${esc(c.intro)}</span><b>${esc(c.more)} <small><span class="sr-only">(</span>${g.photos.length}<span class="sr-only"> ${l === "eu" ? "argazki" : "fotos"})</span></small></b>
           <span class="peek" aria-hidden="true">${g.photos.slice(0, 5).map((p) => `<img src="${esc(p.file ? `${a}${p.file}-xs.jpg` : sized(p.src, 320))}" alt="" width="160" height="160" loading="lazy" decoding="async">`).join("")}</span></summary>
         <div class="photos">
 ${all}
@@ -917,7 +918,7 @@ function header(lang, page, a, { other, otherHref }) {
     <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-sm.png" width="77" height="96" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
     <nav class="lang" aria-label="${t.langLabel}">
       <span aria-current="true">${LANGS[lang].label}</span>
-      <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}</a>
+      <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}<span class="sr-only"> (${o.htmlLang === "es" ? "castellano" : "euskara"})</span></a>
     </nav>
     <nav class="main-nav" aria-label="${t.navLabel}">
 ${nav}

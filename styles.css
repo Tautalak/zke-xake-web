@@ -560,3 +560,14 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .sponsor-card > div { gap: 16px; }
 .sponsor-card > div img { width: 70%; max-width: 280px; height: auto; }
 .foot-sponsors .logo-cap img { height: 28px; }
+
+/* Accessibility pass (WCAG 2.1 AA) */
+/* 1.4.10 Reflow: long single-word page titles must fit at 320 px */
+.page-title { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 400px) { .photo-head .page-title { font-size: clamp(48px, 17vw, 72px); } }
+/* 2.2.2 Pause: the ambience band's pause button only shows on keyboard focus */
+.band-toggle { position: absolute; left: 16px; bottom: 16px; z-index: 2; opacity: 0; pointer-events: none; }
+.band-toggle:focus-visible { opacity: 1; pointer-events: auto; }
+#giroa { cursor: pointer; }
+/* 2.5.8 Target size: the poster download link gets a full-height target */
+figcaption .dl { display: inline-block; padding: 10px 0; }

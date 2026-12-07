@@ -23,10 +23,10 @@
 <meta name="theme-color" content="#0f2e33">
 <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261207d">
-<script src="js/site.js?v=20261207d" defer></script>
-<script src="js/bg-video.js?v=20261207d" defer></script>
-<script src="js/countdown.js?v=20261207d" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261207e">
+<script src="js/site.js?v=20261207e" defer></script>
+<script src="js/bg-video.js?v=20261207e" defer></script>
+<script src="js/countdown.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,7 +64,7 @@
     <a class="brand" href="index.html"><img class="mark" src="media/zke-armarria-sm.png" width="77" height="96" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
     <nav class="lang" aria-label="Hizkuntza">
       <span aria-current="true">EU</span>
-      <a href="es/index.html" hreflang="es" lang="es" title="Gaztelaniaz">ES</a>
+      <a href="es/index.html" hreflang="es" lang="es" title="Gaztelaniaz">ES<span class="sr-only"> (castellano)</span></a>
     </nav>
     <nav class="main-nav" aria-label="Nagusia">
       <a href="index.html" aria-current="page">Hasiera</a>
@@ -167,6 +167,7 @@
 
   <section id="giroa" class="band" aria-label="Txapelketaren giroa">
     <video class="bg-video" muted loop playsinline preload="none" poster="media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="media/mesas-fondo.mp4"></video>
+    <button type="button" class="bg-toggle band-toggle" hidden aria-pressed="false" data-pause="Gelditu" data-play="Jarraitu">Gelditu</button>
   </section>
 <section class="cta-end">
   <div class="wrap">

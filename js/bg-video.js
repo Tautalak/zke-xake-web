@@ -27,6 +27,11 @@ document.querySelectorAll(".bg-video").forEach((video) => {
     start();
   }
 
+  // The ambience band has no visible control (design choice): a click or tap on the
+  // video pauses/resumes it, and its button appears only for keyboard users.
+  if (toggle?.classList.contains("band-toggle")) {
+    video.parentElement.addEventListener("click", (e) => { if (e.target !== toggle) toggle.click(); });
+  }
   toggle?.addEventListener("click", () => {
     const pausing = !video.paused;
     if (pausing) video.pause();
