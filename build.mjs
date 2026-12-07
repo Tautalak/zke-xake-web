@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261207e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261207f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -36,6 +36,7 @@ const T = {
   eu: {
     skip: "Edukira joan",
     navLabel: "Nagusia",
+    menu: "Menua",
     langLabel: "Hizkuntza",
     switchTitle: "Gaztelaniaz",
     nav: { index: "Hasiera", txapelketak: "Txapelketak", kluba: "Kluba", eskola: "Eskola", babesleak: "Babesleak", harremana: "Harremana" },
@@ -54,6 +55,7 @@ const T = {
   es: {
     skip: "Saltar al contenido",
     navLabel: "Principal",
+    menu: "Menú",
     langLabel: "Idioma",
     switchTitle: "Euskaraz",
     nav: { index: "Inicio", txapelketak: "Torneos", kluba: "Club", eskola: "Escuela", babesleak: "Patrocinadores", harremana: "Contacto" },
@@ -93,6 +95,7 @@ const PAGES = {
         nextTag: "Hilabeteko lehen igandea",
         nextText: "Lehen edizioa: igandea, otsailak 7, 17:00, Txikipolit. Hileroko txapelketa, ezusteko sariekin eta formatu aldakorrarekin.",
         nextMore: "Informazio gehiago",
+        nextAll: "Txapelketak",
         countdown: "Hurrengo edizioa: {d}. {n} egun falta dira.|Hurrengo edizioa: {d}. Gaur da!|Hurrengo edizioa: {d}. Bihar da!",
         whenH: "Noiz eta non",
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
@@ -110,7 +113,8 @@ const PAGES = {
         mosaicMore: "Argazki guztiak",
         mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "Ez da beharrezkoa piezak mugitzen jakitea.",
-        manifestoSub: "Etorri asteartean. Aurkaria guk jarriko dugu.",
+        manifestoSub: "Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Aurkaria guk jarriko dugu.",
+        wa: "Idatzi WhatsAppez",
       },
       es: {
         title: "ZKE Xake Taldea · Ajedrez en Zarautz",
@@ -127,6 +131,7 @@ const PAGES = {
         nextTag: "Primer domingo de cada mes",
         nextText: "Primera edición: domingo 7 de febrero, 17:00, Txikipolit. Torneo mensual con premios sorpresa y formato cambiante.",
         nextMore: "Más información",
+        nextAll: "Torneos",
         countdown: "Próxima edición: {d}. Faltan {n} días.|Próxima edición: {d}. ¡Es hoy!|Próxima edición: {d}. ¡Es mañana!",
         whenH: "Cuándo y dónde",
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
@@ -144,7 +149,8 @@ const PAGES = {
         mosaicMore: "Todas las fotos",
         mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "No hace falta saber mover las piezas.",
-        manifestoSub: "Ven un martes. El rival lo ponemos nosotros.",
+        manifestoSub: "Ven un martes, de 18:00 a 20:00, a Kale Nagusia 7. El rival lo ponemos nosotros.",
+        wa: "Escríbenos por WhatsApp",
       },
     }[l];
     return {
@@ -175,10 +181,8 @@ const PAGES = {
   </div>
 
   <section id="hurrengoa">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h2>${c.nextH}</h2>
-      </div>
+    <div class="wrap">
+      <div class="row-head"><h2>${c.nextH}</h2><a class="more" href="txapelketak.html">${c.nextAll}</a></div>
       <a class="teaser" href="txapelketak.html#tautalak-series">
         <div>
           <span class="tag open">${c.nextTag}</span><br>
@@ -201,19 +205,17 @@ ${c.school.map(([n, who, when]) => `        <li><b>${n}</b><span class="who">${w
   </section>
 
   <section id="noiz">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h2>${c.whenH}</h2>
-        <img class="side-photo" src="${a}fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <dl class="facts">
-          <div><dt>${c.dt[0]}</dt><dd>${c.place}, Zarautz</dd></div>
-          <div><dt>${c.dt[1]}</dt><dd>${c.klass}</dd></div>
-          <div><dt>${c.dt[2]}</dt><dd>${c.league}</dd></div>
-          <div><dt>${c.dt[3]}</dt><dd>${c.fee}</dd></div>
-        </dl>
-        <p class="note" style="margin-top:16px">${c.note}</p>
+    <div class="wrap">
+      <div class="row-head"><h2>${c.whenH}</h2></div>
+      <div class="when-grid">
+        <div>
+          <dl class="facts">
+            <div><dt>${c.dt[0]}</dt><dd>${c.place}, Zarautz</dd></div>
+            <div><dt>${c.dt[2]}</dt><dd>${c.league}</dd></div>
+          </dl>
+          <p class="note" style="margin-top:16px">${c.note}</p>
+        </div>
+        <img class="when-photo" src="${a}fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -231,6 +233,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
     <div class="wrap">
       <p class="big">${c.manifesto}</p>
       <p>${c.manifestoSub}</p>
+      <p class="manifesto-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">${c.wa}</a> <a class="btn" href="${INSTAGRAM.href}" rel="noopener">Instagram</a></p>
     </div>
   </section>
 
@@ -671,6 +674,15 @@ ${SPONSORS.map((sp) => {
     </div>
   </section>
 
+  <section id="zergatik" class="page-body why-sec">
+    <div class="wrap">
+      <h2>${c.whyH}</h2>
+      <div class="why">
+${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.whyImgs[i][0].startsWith("media/") ? "" : "-sm"}.jpg" alt="${c.whyImgs[i][1]}" loading="lazy" decoding="async"><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
+      </div>
+    </div>
+  </section>
+
   <section id="babesleak" class="page-body">
     <div class="wrap">
       <div>
@@ -692,15 +704,6 @@ ${c.tiers.map(tier).join("\n")}
     <div class="wrap">
       <a class="btn primary" href="${WA}" rel="noopener">${c.cta}</a>
       <p>${c.ctaNote}</p>
-    </div>
-  </section>
-
-  <section id="zergatik" class="page-body why-sec">
-    <div class="wrap">
-      <h2>${c.whyH}</h2>
-      <div class="why">
-${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.whyImgs[i][0].startsWith("media/") ? "" : "-sm"}.jpg" alt="${c.whyImgs[i][1]}" loading="lazy" decoding="async"><h3>${h}</h3><p>${p}</p></div>`).join("\n")}
-      </div>
     </div>
   </section>`,
     };
@@ -920,7 +923,8 @@ function header(lang, page, a, { other, otherHref }) {
       <span aria-current="true">${LANGS[lang].label}</span>
       <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}<span class="sr-only"> (${o.htmlLang === "es" ? "castellano" : "euskara"})</span></a>
     </nav>
-    <nav class="main-nav" aria-label="${t.navLabel}">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="${t.menu}"><span aria-hidden="true"></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="${t.navLabel}">
 ${nav}
     </nav>
   </div>
@@ -1033,7 +1037,7 @@ ${header(lang, page, a, { other, otherHref })}
 
 <main id="main">
 ${p.body}
-${page === "babesleak" ? "" : ctaBand(lang)}</main>
+${page === "babesleak" || page === "index" ? "" : ctaBand(lang)}</main>
 
 ${footer(lang, a)}
 </body>

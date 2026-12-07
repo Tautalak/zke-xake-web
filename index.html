@@ -23,10 +23,10 @@
 <meta name="theme-color" content="#0f2e33">
 <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261207e">
-<script src="js/site.js?v=20261207e" defer></script>
-<script src="js/bg-video.js?v=20261207e" defer></script>
-<script src="js/countdown.js?v=20261207e" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261207f">
+<script src="js/site.js?v=20261207f" defer></script>
+<script src="js/bg-video.js?v=20261207f" defer></script>
+<script src="js/countdown.js?v=20261207f" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,7 +66,8 @@
       <span aria-current="true">EU</span>
       <a href="es/index.html" hreflang="es" lang="es" title="Gaztelaniaz">ES<span class="sr-only"> (castellano)</span></a>
     </nav>
-    <nav class="main-nav" aria-label="Nagusia">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menua"><span aria-hidden="true"></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Nagusia">
       <a href="index.html" aria-current="page">Hasiera</a>
       <a href="txapelketak.html">Txapelketak</a>
       <a href="kluba.html">Kluba</a>
@@ -101,10 +102,8 @@
   </div>
 
   <section id="hurrengoa">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h2>Hurrengoa</h2>
-      </div>
+    <div class="wrap">
+      <div class="row-head"><h2>Hurrengoa</h2><a class="more" href="txapelketak.html">Txapelketak</a></div>
       <a class="teaser" href="txapelketak.html#tautalak-series">
         <div>
           <span class="tag open">Hilabeteko lehen igandea</span><br>
@@ -129,19 +128,17 @@
   </section>
 
   <section id="noiz">
-    <div class="wrap sec-grid">
-      <div class="sec-head">
-        <h2>Noiz eta non</h2>
-        <img class="side-photo" src="fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <dl class="facts">
-          <div><dt>Lekua</dt><dd><a href="https://www.openstreetmap.org/search?query=Kale%20Nagusia%207%2C%20Zarautz" rel="noopener">Kale Nagusia 7, 1.</a>, Zarautz</dd></div>
-          <div><dt>Klasea</dt><dd>Asteartea, 18:00–20:00, 7 urtetik 99ra. Orokieta eta Lizardi ikastetxeetan ere bai. <a href="eskola.html">Ordutegiak</a></dd></div>
-          <div><dt>Liga</dt><dd>Hiru talde 2026ko Gipuzkoako Ligan: ZKE Zarautz A Preferente mailan, eta B eta C Hirugarren mailan. Etxeko partidak lokal berean jokatzen dira. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Mailak (FGA)</a></dd></div>
-          <div><dt>Kuota</dt><dd>5 € hilean</dd></div>
-        </dl>
-        <p class="note" style="margin-top:16px">Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.</p>
+    <div class="wrap">
+      <div class="row-head"><h2>Noiz eta non</h2></div>
+      <div class="when-grid">
+        <div>
+          <dl class="facts">
+            <div><dt>Lekua</dt><dd><a href="https://www.openstreetmap.org/search?query=Kale%20Nagusia%207%2C%20Zarautz" rel="noopener">Kale Nagusia 7, 1.</a>, Zarautz</dd></div>
+            <div><dt>Liga</dt><dd>Hiru talde 2026ko Gipuzkoako Ligan: ZKE Zarautz A Preferente mailan, eta B eta C Hirugarren mailan. Etxeko partidak lokal berean jokatzen dira. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Mailak (FGA)</a></dd></div>
+          </dl>
+          <p class="note" style="margin-top:16px">Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.</p>
+        </div>
+        <img class="when-photo" src="fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -161,7 +158,8 @@
   <section class="manifesto">
     <div class="wrap">
       <p class="big">Ez da beharrezkoa piezak mugitzen jakitea.</p>
-      <p>Etorri asteartean. Aurkaria guk jarriko dugu.</p>
+      <p>Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Aurkaria guk jarriko dugu.</p>
+      <p class="manifesto-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">Idatzi WhatsAppez</a> <a class="btn" href="https://www.instagram.com/xakezarautz/" rel="noopener">Instagram</a></p>
     </div>
   </section>
 
@@ -169,13 +167,6 @@
     <video class="bg-video" muted loop playsinline preload="none" poster="media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="media/mesas-fondo.mp4"></video>
     <button type="button" class="bg-toggle band-toggle" hidden aria-pressed="false" data-pause="Gelditu" data-play="Jarraitu">Gelditu</button>
   </section>
-<section class="cta-end">
-  <div class="wrap">
-    <h2>Etorri jokatzera</h2>
-    <p>Asteartero, 18:00etatik 20:00etara, Kale Nagusia 7an. Ez duzu abisatu beharrik.</p>
-    <p class="cta-end-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">Idatzi WhatsAppez</a> <a class="btn" href="https://www.instagram.com/xakezarautz/" rel="noopener">Instagram</a></p>
-  </div>
-</section>
 </main>
 
 <footer>

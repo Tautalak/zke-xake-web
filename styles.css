@@ -571,3 +571,67 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 #giroa { cursor: pointer; }
 /* 2.5.8 Target size: the poster download link gets a full-height target */
 figcaption .dl { display: inline-block; padding: 10px 0; }
+
+/* ===== Critique pass ===== */
+/* 1. Hero: headline in three lines so the buttons sit in the first screen */
+.hero > .wrap { min-height: 0; padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(64px, 7vw, 96px); }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 260px; gap: 32px; } }
+.hero h1 { font-size: clamp(56px, 8.2vw, 124px); line-height: .86; margin-bottom: 18px; }
+.hero h1 span { margin-top: 12px; }
+.hero .lead { margin-bottom: 22px; }
+
+/* 2. Noiz eta non: facts beside a photo, same head as the rest of the page */
+.when-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .when-grid { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+.when-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+#hurrengoa .teaser { margin-top: 0; }
+#hurrengoa + #eskola-teaser { margin-top: 0; }
+
+/* 3. Yellow band is now the closing call on the home page */
+.manifesto-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px !important; }
+.manifesto .btn { border-color: var(--itsaso); color: var(--itsaso); }
+.manifesto .btn:hover { background: var(--itsaso); color: var(--zuri); }
+.manifesto .btn.primary { background: var(--itsaso); color: var(--zuri); }
+.manifesto .btn.primary:hover { background: var(--zuri); color: var(--itsaso); border-color: var(--zuri); }
+#giroa + footer::before { display: block; }
+
+/* 4. Mobile menu button */
+.menu-toggle { display: none; }
+@media (max-width: 899px) {
+  .has-menu .menu-toggle { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; font: 700 16px var(--body); color: var(--itsaso); background: none; border: 2px solid var(--itsaso); border-radius: 3px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; background: currentColor; position: relative; transition: transform .2s; }
+  .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+  .menu-toggle span::before { top: -6px; }
+  .menu-toggle span::after { top: 6px; }
+  .menu-toggle[aria-expanded="true"] span { background: transparent; }
+  .menu-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+  .has-menu .lang { order: 2; }
+  .has-menu .menu-toggle { order: 3; margin-left: 0; }
+  .has-menu .main-nav { order: 4; display: none; overflow: visible; -webkit-mask-image: none; mask-image: none; margin: 4px 0 0; }
+  .has-menu .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .has-menu .main-nav a { padding: 12px 14px; font-size: 18px; background: var(--zuri); }
+  .has-menu .main-nav a[aria-current="page"] { background: var(--itsaso); }
+  .has-menu .masthead .brand { margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-toggle span::before, .menu-toggle span::after { transition: none; } }
+
+/* 5. Sponsors fill the row while there are only a few */
+.sponsors { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+#zergatik + #babesleak { border-top: 0; }
+.stats-band + #gure-babesleak, #gure-babesleak + #zergatik { border-top: 0; }
+@media (max-width: 899px) {
+  .masthead .wrap { flex-wrap: wrap; gap: 10px 12px; }
+  .has-menu .masthead .brand small { display: none; }
+  .has-menu .lang { order: 2; margin-left: auto; }
+  .has-menu .menu-toggle { order: 3; width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .has-menu .main-nav { width: 100%; }
+}
+@media (max-width: 350px) { .brand { font-size: 22px; gap: 8px; } img.mark { height: 28px; } }
+@media (max-width: 380px) {
+  .masthead .wrap { gap: 8px; }
+  .brand { font-size: 20px; gap: 6px; }
+  img.mark { height: 26px; }
+  .lang > * { padding: 3px 7px; }
+  .has-menu .menu-toggle { width: 40px; height: 40px; }
+}

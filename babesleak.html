@@ -23,8 +23,8 @@
 <meta name="theme-color" content="#0f2e33">
 <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261207e">
-<script src="js/site.js?v=20261207e" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261207f">
+<script src="js/site.js?v=20261207f" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Edukira joan</a>
@@ -36,7 +36,8 @@
       <span aria-current="true">EU</span>
       <a href="es/babesleak.html" hreflang="es" lang="es" title="Gaztelaniaz">ES<span class="sr-only"> (castellano)</span></a>
     </nav>
-    <nav class="main-nav" aria-label="Nagusia">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menua"><span aria-hidden="true"></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Nagusia">
       <a href="index.html">Hasiera</a>
       <a href="txapelketak.html">Txapelketak</a>
       <a href="kluba.html">Kluba</a>
@@ -76,6 +77,18 @@
         <li class="sponsor-card"><a href="https://osanai.cloud/" rel="noopener"><img src="babesleak/osanai-cloud-zuria.png" width="900" height="138" alt="Osanai Cloud" loading="lazy" decoding="async"></a></li>
         <li class="sponsor-card"><div><img src="babesleak/bm-supermercados.png" width="600" height="158" alt="BM Supermercados" loading="lazy" decoding="async"><span>Kooperatiba Laguntasuna</span></div></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="zergatik" class="page-body why-sec">
+    <div class="wrap">
+      <h2>Zergatik babestu</h2>
+      <div class="why">
+        <div><img src="fotos/1975/gipuzkoa-1975-sm.jpg" alt="Gipuzkoako txapelketako irabazleak, 1975" loading="lazy" decoding="async"><h3>1945etik Zarautzen</h3><p>Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. Zure marka herriko kirol elkarte zaharrenetako batekin lotzen da.</p></div>
+        <div><img src="fotos/2026/zke-2026-3170-sm.jpg" alt="Haur bat partida batean" loading="lazy" decoding="async"><h3>Haurrekin lanean</h3><p>Orokieta eta Lizardi ikastetxeetan eta klubean ematen ditugu klaseak, LH2tik helduetara.</p></div>
+        <div><img src="fotos/2026/zke-2026-3216-sm.jpg" alt="Partidak 2026ko txapelketan" loading="lazy" decoding="async"><h3>Hilero txapelketa</h3><p>Tautalak Series hilabete bakoitzeko lehen igandean jokatzen da: babesleak hilero agertzen dira kartel eta sarietan.</p></div>
+        <div><img src="media/plaza-dron.jpg" alt="Zarautzko plaza airetik, txapelketa egunean" loading="lazy" decoding="async"><h3>Plazan ikusgai</h3><p>Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen.</p></div>
+      </div>
     </div>
   </section>
 
@@ -142,18 +155,6 @@
     <div class="wrap">
       <a class="btn primary" href="https://wa.me/34634414278" rel="noopener">Idatzi WhatsAppez</a>
       <p>Edo idatzi <a href="mailto:zke-cdz@zarautz.com">zke-cdz@zarautz.com</a> helbidera. Babes bakoitza hitzarmen batekin ixten da, eta zuregana egokitu dezakegu.</p>
-    </div>
-  </section>
-
-  <section id="zergatik" class="page-body why-sec">
-    <div class="wrap">
-      <h2>Zergatik babestu</h2>
-      <div class="why">
-        <div><img src="fotos/1975/gipuzkoa-1975-sm.jpg" alt="Gipuzkoako txapelketako irabazleak, 1975" loading="lazy" decoding="async"><h3>1945etik Zarautzen</h3><p>Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. Zure marka herriko kirol elkarte zaharrenetako batekin lotzen da.</p></div>
-        <div><img src="fotos/2026/zke-2026-3170-sm.jpg" alt="Haur bat partida batean" loading="lazy" decoding="async"><h3>Haurrekin lanean</h3><p>Orokieta eta Lizardi ikastetxeetan eta klubean ematen ditugu klaseak, LH2tik helduetara.</p></div>
-        <div><img src="fotos/2026/zke-2026-3216-sm.jpg" alt="Partidak 2026ko txapelketan" loading="lazy" decoding="async"><h3>Hilero txapelketa</h3><p>Tautalak Series hilabete bakoitzeko lehen igandean jokatzen da: babesleak hilero agertzen dira kartel eta sarietan.</p></div>
-        <div><img src="media/plaza-dron.jpg" alt="Zarautzko plaza airetik, txapelketa egunean" loading="lazy" decoding="async"><h3>Plazan ikusgai</h3><p>Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen.</p></div>
-      </div>
     </div>
   </section>
 </main>
