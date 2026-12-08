@@ -580,3 +580,6 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
   .photos img, .mosaic img, .sponsor-card img, .lb-stage img, .menu-toggle span::before, .menu-toggle span::after { transition: none; }
   .photos a:hover img, .mosaic a:hover img, .sponsor-card > a:hover img { transform: none; }
 }
+/* Laguntasuna's logo is an oval: keep it smaller than the wide wordmarks */
+.sponsor-card img[src$="laguntasuna.png"] { width: 52%; max-width: 240px; }
+.foot-sponsors img[src$="laguntasuna.png"] { height: 40px; }

@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261207g"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261208a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -26,7 +26,7 @@ const LANGS = {
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
 // Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
-const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", brand: { name: "BM Supermercados", logo: "babesleak/bm-supermercados.png", w: 600, h: 158 } }];
+const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", logo: "babesleak/laguntasuna.png", w: 600, h: 291 }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
