@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261208a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261210a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -111,7 +111,7 @@ const PAGES = {
         schoolMore: "Eskola",
         mosaicH: "Klubaren bizitza",
         mosaicMore: "Argazki guztiak",
-        mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
+        mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "Ez da beharrezkoa piezak mugitzen jakitea.",
         manifestoSub: "Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Aurkaria guk jarriko dugu.",
         wa: "Idatzi WhatsAppez",
@@ -147,7 +147,7 @@ const PAGES = {
         schoolMore: "Escuela",
         mosaicH: "La vida del club",
         mosaicMore: "Todas las fotos",
-        mosaic: [["fotos/2026/zke-2026-3241", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
+        mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "No hace falta saber mover las piezas.",
         manifestoSub: "Ven un martes, de 18:00 a 20:00, a Kale Nagusia 7. El rival lo ponemos nosotros.",
         wa: "Escríbenos por WhatsApp",
@@ -817,7 +817,7 @@ ${all}
         </div>${g.videos?.length ? `
         <h3 class="sub-h">${esc(c.videosTitle)}</h3>
         <ul class="video-links">
-${videoItems(g.videos, l)}
+${videoItems(g.videos, l, a)}
         </ul>` : ""}${g.source ? `
         <p class="note" style="margin-top:12px"><a href="${esc(g.source)}" rel="noopener">${esc(c.sourceLabel)}</a></p>` : ""}
       </details>
@@ -840,10 +840,16 @@ const ym = (d, l) => {
   return m ? `${y} ${MONTHS[l][Number(m) - 1]}` : y;
 };
 
-function videoItems(videos, l) {
+// YouTube link ({id}) or a local clip ({file}: <file>.mp4 + <file>.jpg poster) played in place.
+function videoItems(videos, l, a = "") {
   return videos
-    .map(
-      (v) => `          <li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">
+    .map((v) =>
+      v.file
+        ? `          <li class="clip"><figure>
+            <video controls playsinline preload="none" poster="${esc(a + v.file)}.jpg" src="${esc(a + v.file)}.mp4" aria-label="${esc(v[l])}"></video>
+            <figcaption><b>${esc(v[l])}</b><i>${ym(v.date, l)}</i></figcaption>
+          </figure></li>`
+        : `          <li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" rel="noopener">
             <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
             <span><b>${esc(v[l])}</b><i>${ym(v.date, l)} · YouTube</i></span>
           </a></li>`,

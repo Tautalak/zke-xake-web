@@ -399,6 +399,9 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .video-links i { display: block; font-style: normal; font-size: 13px; color: var(--laku-soft); margin-top: var(--space-1); }
 .video-links a:hover { background: var(--itsaso); color: var(--zuri); }
 .video-links a:hover i { color: var(--sq-light); }
+.video-links .clip figure { margin: 0; height: 100%; background: var(--zuri); border-radius: var(--radius); overflow: hidden; }
+.video-links video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--itsaso); }
+.video-links figcaption { padding: 10px var(--space-3) var(--space-3); }
 
 @media (min-width: 720px) {
   .chapter > summary { grid-template-columns: 1fr auto; }

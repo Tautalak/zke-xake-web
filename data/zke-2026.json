@@ -1,22 +1,381 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos of the open-air tournament on 20 June 2026 (project files, converted from CR2) in fotos/2026/.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos: the school's children's tournament in the plaza (haurrak-2026-*, from WhatsApp, no date in the files) and the open-air tournament on 20 June 2026 (zke-2026-*, converted from CR2), all in fotos/2026/. Local videos: {file, date, eu, es} -> <file>.mp4 + <file>.jpg poster.",
   "published": true,
   "slug": "zke-2026",
   "date": "2026",
   "source": "",
   "eu": {
     "title": "2026",
-    "intro": "Aire zabaleko txapelketa Zarautzko plazan, 2026ko ekainaren 20an: partidak eta sari banaketa.",
+    "intro": "Eskolako haurren txapelketa plazan, eta aire zabaleko txapelketa ekainaren 20an: partidak eta sari banaketak.",
     "more": "Argazkiak ikusi",
-    "sourceLabel": ""
+    "sourceLabel": "",
+    "videosTitle": "Bideoa"
   },
   "es": {
     "title": "2026",
-    "intro": "Torneo al aire libre en la plaza de Zarautz, 20 de junio de 2026: partidas y entrega de premios.",
+    "intro": "El torneo de los niños de la escuela en la plaza y el torneo al aire libre del 20 de junio: partidas y entregas de premios.",
     "more": "Ver las fotos",
-    "sourceLabel": ""
+    "sourceLabel": "",
+    "videosTitle": "Vídeo"
   },
   "photos": [
+    {
+      "file": "fotos/2026/haurrak-2026-01",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-02",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-03",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-04",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-05",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-06",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-07",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-08",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-09",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-10",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-11",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-12",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-13",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-14",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-15",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-16",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-17",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-18",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-19",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-20",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-21",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-22",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-23",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-24",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-25",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-26",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-27",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-28",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-29",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-30",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-31",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-32",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-33",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-34",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-35",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-36",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-37",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-38",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-39",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-40",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-41",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-42",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-43",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-44",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-45",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-46",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-47",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-48",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-49",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-50",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/haurrak-2026-51",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
     {
       "file": "fotos/2026/zke-2026-3153",
       "date": "2026-06-20",
@@ -457,6 +816,14 @@
       "original": "",
       "caption_eu": "",
       "caption_es": ""
+    }
+  ],
+  "videos": [
+    {
+      "file": "media/kluba/haurrak-2026-plaza",
+      "date": "2026",
+      "eu": "Haurren txapelketa plazan, goitik",
+      "es": "El torneo de los niños en la plaza, desde arriba"
     }
   ]
 }
