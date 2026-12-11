@@ -522,12 +522,12 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
     const c = {
       eu: {
         title: "Babesleak · ZKE Xake Taldea",
-        description: "Babestu Zarautzen xakea: lau babesle maila, txapelketak, eskola eta Xake Festa.",
+        description: "Babestu Zarautzen xakea: babesle mailak, txapelketak, eskola eta Xake Festa.",
         h1: "Babesleak",
         h2: "Enpresa bakoitzarentzat bere neurria",
         intro: [
           "Zarauzko Kirol Elkartearen xake saila kirol elkarte bat da, eta babesle bakoitzaren ekarpena zuzenean doa txapelketetara, materialera eta eskolara.",
-          "Lau maila daude. Maila bakoitzak beheko mailen abantaila guztiak ere baditu.",
+          "Diruzko hiru maila daude, eta bakoitzak beheko mailen abantailak ere baditu. Produktu edo opariekin ere lagun dezakezu.",
         ],
         season: "denboraldiko",
         tiers: [
@@ -548,11 +548,11 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Denboraldi amaierako txostena: txapelketak, partaideak eta argazkiak",
             "Zure logoa Tautalak Series kartelean",
           ], note: "Plaza kopuru mugagabea" },
-          { name: "Merkataritza laguntzailea", price: "100 €", items: [
-            "Zure izena webguneko babesleen zerrendan",
-            "Gonbidapena sari banaketetara",
+          { name: "Sarien babeslea", price: "Opariak", per: "diruaren ordez", items: [
+            "Zure produktuak edo opariak, gure zozketa eta txapelketetako sari gisa",
+            "Saria ematean, zure enpresak ematen duela esango dugu",
             "Zure logoa Tautalak Series kartelean",
-          ], note: "Dendak, tabernak eta ostalaritza" },
+          ], note: "Denda, taberna eta edozein enpresarentzat" },
         ],
         cta: "Idatzi WhatsAppez",
         ctaNote: `Edo idatzi <a href="mailto:${EMAIL}">${EMAIL}</a> helbidera. Babes bakoitza hitzarmen batekin ixten da, eta zuregana egokitu dezakegu.`,
@@ -573,12 +573,12 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
       },
       es: {
         title: "Patrocinadores · ZKE Xake Taldea",
-        description: "Patrocina el ajedrez en Zarautz: cuatro niveles de patrocinio, torneos, escuela y Xake Festa.",
+        description: "Patrocina el ajedrez en Zarautz: niveles de patrocinio, torneos, escuela y Xake Festa.",
         h1: "Patrocinadores",
         h2: "Un nivel para cada tamaño de empresa",
         intro: [
           "La sección de ajedrez del Zarautz Kirol Elkartea es una asociación deportiva, y lo que aporta cada patrocinador va directo a los torneos, el material y la escuela.",
-          "Hay cuatro niveles. Cada nivel incluye también las ventajas de los niveles inferiores.",
+          "Hay tres niveles económicos, y cada uno incluye también las ventajas de los inferiores. También puedes colaborar con productos o regalos.",
         ],
         season: "por temporada",
         tiers: [
@@ -599,11 +599,11 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Memoria de fin de temporada: torneos, participantes y fotos",
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Sin límite de plazas" },
-          { name: "Comercio colaborador", price: "100 €", items: [
-            "Tu nombre en la lista de patrocinadores de la web",
-            "Invitación a las entregas de premios",
+          { name: "Patrocinador de premios", price: "Regalos", per: "en lugar de dinero", items: [
+            "Tus productos o regalos, como premio en nuestros sorteos y torneos",
+            "Al entregar el premio, diremos que lo regala tu empresa",
             "Tu logo en el cartel de Tautalak Series",
-          ], note: "Tiendas, bares y hostelería" },
+          ], note: "Para tiendas, bares y cualquier empresa" },
         ],
         cta: "Escríbenos por WhatsApp",
         ctaNote: `O escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>. Cada patrocinio se cierra con un convenio y podemos adaptarlo a tu empresa.`,
@@ -626,7 +626,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
     const tier = (t) => `        <article class="tier${t.main ? " main" : ""}">${t.main ? `
           <img class="tier-crest" src="${a}media/zke-armarria.png" alt="" width="281" height="349">` : ""}
           <h3>${t.name}</h3>
-          <p class="tier-price"><b>${t.price}</b><span>${c.season}</span></p>
+          <p class="tier-price"><b>${t.price}</b><span>${t.per ?? c.season}</span></p>
           <ul>
 ${t.items.map((i) => `            <li>${i}</li>`).join("\n")}
           </ul>
