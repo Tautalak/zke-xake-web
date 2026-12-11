@@ -540,6 +540,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           { name: "Txapelketa babeslea", price: "600 €", items: [
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
+            "Zure logoa webgune honetan",
             "Zure logoa Tautalak Series kartelean",
           ], note: "Gehienez hiru plaza" },
           { name: "Enpresa laguntzailea", price: "250 €", items: [
@@ -589,6 +590,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           { name: "Patrocinador de torneo", price: "600 €", items: [
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
+            "Tu logo en esta web",
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Máximo tres plazas" },
           { name: "Empresa colaboradora", price: "250 €", items: [
