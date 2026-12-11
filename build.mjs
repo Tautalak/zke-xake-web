@@ -543,9 +543,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Zure logoa Tautalak Series kartelean",
           ], note: "Gehienez hiru plaza" },
           { name: "Enpresa laguntzailea", price: "250 €", items: [
-            "Zure logoa txapelketetako pankartan",
-            "Zure logoa webgune honetan, zure webgunerako estekarekin",
-            "Denboraldi amaierako txostena: txapelketak, partaideak eta argazkiak",
+            "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zure logoa Tautalak Series kartelean",
           ], note: "Plaza kopuru mugagabea" },
           { name: "Sarien babeslea", price: "Opariak", per: "diruaren ordez", items: [
@@ -594,9 +592,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Máximo tres plazas" },
           { name: "Empresa colaboradora", price: "250 €", items: [
-            "Tu logo en la pancarta de los torneos",
-            "Tu logo en esta web, con enlace a la tuya",
-            "Memoria de fin de temporada: torneos, participantes y fotos",
+            "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Sin límite de plazas" },
           { name: "Patrocinador de premios", price: "Regalos", per: "en lugar de dinero", items: [
