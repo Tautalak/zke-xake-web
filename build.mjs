@@ -461,8 +461,8 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         tiers: [
           { name: "Babesle nagusia", price: "1.000 €", main: true, items: [
             "Zure logoa Tautalak Series kartelean",
-            "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
+            "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
           ], note: "Plaza bakarra" },
           { name: "Txapelketa babeslea", price: "600 €", items: [
@@ -511,8 +511,8 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         tiers: [
           { name: "Patrocinador principal", price: "1.000 €", main: true, items: [
             "Tu logo en el cartel de Tautalak Series",
-            "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
+            "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Publicidad en redes sociales, en vídeos y fotos",
           ], note: "Plaza única" },
           { name: "Patrocinador de torneo", price: "600 €", items: [
