@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261211a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261211b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -248,49 +248,17 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
     const c = {
       eu: {
         title: "Txapelketak · ZKE Xake Taldea",
-        headLead: "Hilabete bakoitzeko lehen igandean, txapelketa bat. Formatua, ezustekoa.",
-        description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean, ezusteko sariekin eta formatu aldakorrarekin.",
+        description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        tag: "Hilabeteko lehen igandea",
-        text: "Txapelketa berri bat hilabete bakoitzeko lehen igandean, ezusteko sariekin. Formatua aldatu egiten da edizio batetik bestera, eta ez dakizu inoiz zer aurkituko duzun: hilabete batean 960 xakea jokatzen da, beste batean blitza, beste batean dorre bat gabe, beste batean aukera librean…",
-        formatsLabel: "Formatu posibleak",
-        formats: [
-          ["Xake 960", "Atzeko piezak ausazko ordenan", "♝♜♚♛♞♜♞♝"],
-          ["Blitz", "Partida azkarrak", "3+2"],
-          ["Dorre bat gabe", "Dorre bat gutxiagorekin", "♜♞♝♛♚♝♞<s>♜</s>"],
-          ["Aukera librea", "Formatua aukeran", "?"],
-          ["Eta gehiago", "Bururatzen zaiguna", "…"],
-        ],
-        dt: ["Lehen edizioa", "Ordua", "Lekua", "Izen-ematea", "Sariak"],
-        dd: ["Igandea, 2027ko otsailak 7", "17:00", "Txikipolit, Zarautz", "16:45ean, 5 €", "Ezustekoak"],
         posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Txikipolit, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
-        calendar: "Gehitu egutegira",
-        signup: "Izena eman WhatsAppez",
-        calendarNote: "Egutegiak hileko lehen igande guztiak gehitzen ditu. Lekua edizioz edizio alda daiteke: begiratu hemen.",
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
-        headLead: "Un torneo el primer domingo de cada mes. El formato, una sorpresa.",
-        description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes, con premios sorpresa y formato cambiante.",
+        description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        tag: "Primer domingo de cada mes",
-        text: "Un torneo nuevo cada primer domingo de mes, con premios sorpresa. El formato cambia de una edición a otra, así que nunca sabes del todo qué te vas a encontrar: un mes se juega ajedrez 960, otro blitz, otro sin una torre, otro a libre elección…",
-        formatsLabel: "Formatos posibles",
-        formats: [
-          ["Ajedrez 960", "Piezas de atrás en orden aleatorio", "♝♜♚♛♞♜♞♝"],
-          ["Blitz", "Partidas rápidas", "3+2"],
-          ["Sin una torre", "Con una torre menos", "♜♞♝♛♚♝♞<s>♜</s>"],
-          ["Libre elección", "Formato a elegir", "?"],
-          ["Y más", "Lo que se nos ocurra", "…"],
-        ],
-        dt: ["Primera edición", "Hora", "Lugar", "Inscripción", "Premios"],
-        dd: ["Domingo, 7 de febrero de 2027", "17:00", "Txikipolit, Zarautz", "A las 16:45, 5 €", "Sorpresa"],
         posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Txikipolit, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
-        calendar: "Añadir al calendario",
-        signup: "Apúntate por WhatsApp",
-        calendarNote: "El calendario añade todos los primeros domingos de mes. El lugar puede cambiar en cada edición: consúltalo aquí.",
       },
     }[l];
     return {
@@ -299,7 +267,6 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
       body: `  <section class="page-head photo-head" style="--bg:url('fotos/2026/zke-2026-3221.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
-      <p class="head-lead">${c.headLead}</p>
     </div>
   </section>
 
@@ -317,26 +284,10 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
           image: SITE + "kartelak/tautalak-series-1.jpg",
         })}</script>
-      <div>
-        <figure class="poster">
-          <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 860px) 640px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-          <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
-        </figure>
-        <article class="series" id="tautalak-series">
-          <span class="tag open">${c.tag}</span>
-          <h2 class="series-title">Tautalak Series</h2>
-          <p class="series-ed">First edition</p>
-          <p>${c.text}</p>
-          <ul class="formats" aria-label="${c.formatsLabel}">
-${c.formats.map(([n, d, g]) => `            <li><i class="glyph${g.length < 5 ? " big" : ""}" aria-hidden="true">${g}</i><b>${n}</b><span>${d}</span></li>`).join("\n")}
-          </ul>
-          <dl class="facts">
-${c.dt.map((t, i) => `            <div><dt>${t}</dt><dd>${c.dd[i]}</dd></div>`).join("\n")}
-          </dl>
-          <p class="series-actions"><a class="btn primary" href="${a}tautalak-series.ics" download>${c.calendar}</a> <a class="btn" href="https://wa.me/34634414278" rel="noopener">${c.signup}</a></p>
-          <p class="note">${c.calendarNote}</p>
-        </article>
-      </div>
+      <figure class="poster" id="tautalak-series">
+        <a href="${a}kartelak/tautalak-series-1.pdf"><img src="${a}kartelak/tautalak-series-1.jpg" srcset="${a}kartelak/tautalak-series-1-sm.jpg 800w, ${a}kartelak/tautalak-series-1.jpg 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf" download>${c.posterLink}</a></figcaption>
+      </figure>
     </div>
   </section>`,
     };

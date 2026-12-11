@@ -327,28 +327,9 @@ footer a:hover { color: var(--txanda); }
 }
 
 /* ---------- Txapelketak ---------- */
-.poster { margin: 0 0 32px; max-width: 640px; }
+.poster { margin: 0 auto; max-width: 860px; text-align: center; }
 .poster img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--lerro); }
 figcaption .dl { display: inline-block; padding: 10px 0; }
-.series { background: var(--zuri); padding: var(--space-6); margin: 0 0 32px; border-radius: var(--radius); border-top: 8px solid var(--itsaso); }
-.series-title { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 7vw, 80px); line-height: 0.9; margin: 14px 0 var(--space-1); }
-.series-ed { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--laku); margin: 0 0 18px; }
-.series-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-5) 0 var(--space-2); }
-.series .note { margin: 0; }
-.formats { list-style: none; margin: var(--space-2) 0 var(--space-6); padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); border-top: var(--rule); border-left: var(--hairline); }
-.formats li { position: relative; padding: 70px var(--space-4) 14px; border-right: var(--hairline); border-bottom: var(--hairline); }
-.formats li:nth-child(odd) { background: var(--harri); }
-.formats b { display: block; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.05; }
-.formats span { display: block; font-size: 15px; color: var(--laku-soft); }
-.glyph { position: absolute; left: var(--space-4); top: 14px; font-style: normal; font-size: 22px; letter-spacing: 1px; line-height: 1; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", "Noto Sans Symbols 2", sans-serif; color: var(--itsaso); white-space: nowrap; }
-.glyph.big { font-family: var(--display); font-weight: 900; font-size: 46px; color: var(--laku); top: 10px; }
-.glyph s { opacity: .25; }
-@media (min-width: 720px) { .series { padding: var(--space-7) 40px; } }
-@media (min-width: 900px) {
-  #txapelketak .wrap > div { max-width: none; display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
-  #txapelketak .poster, #txapelketak .series { margin: 0; }
-  .formats { grid-template-columns: repeat(3, 1fr); }
-}
 
 /* ---------- Kluba: one chapter per year ---------- */
 .years { position: sticky; top: 0; z-index: 3; background: var(--harri); border-bottom: var(--hairline); }
