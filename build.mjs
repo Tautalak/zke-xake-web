@@ -550,8 +550,8 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ], note: "Plaza kopuru mugagabea" },
           { name: "Merkataritza laguntzailea", price: "100 €", items: [
             "Zure izena webguneko babesleen zerrendan",
-            "Zure logoa Tautalak Series kartelean",
             "Gonbidapena sari banaketetara",
+            "Zure logoa Tautalak Series kartelean",
           ], note: "Dendak, tabernak eta ostalaritza" },
         ],
         cta: "Idatzi WhatsAppez",
@@ -601,8 +601,8 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
           ], note: "Sin límite de plazas" },
           { name: "Comercio colaborador", price: "100 €", items: [
             "Tu nombre en la lista de patrocinadores de la web",
-            "Tu logo en el cartel de Tautalak Series",
             "Invitación a las entregas de premios",
+            "Tu logo en el cartel de Tautalak Series",
           ], note: "Tiendas, bares y hostelería" },
         ],
         cta: "Escríbenos por WhatsApp",
