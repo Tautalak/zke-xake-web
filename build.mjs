@@ -10,11 +10,11 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261211c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261211d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
-const EMAIL = "zke-cdz@zarautz.com";
+const EMAIL = "xakezarautz@gmail.com";
 const INSTAGRAM = { href: "https://www.instagram.com/xakezarautz/", text: "@xakezarautz" };
 const MAP = "https://www.openstreetmap.org/search?query=Kale%20Nagusia%207%2C%20Zarautz";
 
@@ -101,14 +101,14 @@ const PAGES = {
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Asteartea, 18:00–20:00, 7 urtetik 99ra. Orokieta eta Lizardi ikastetxeetan ere bai. <a href="eskola.html">Ordutegiak</a>`,
+        klass: `Asteartea, 18:00–20:00, 7 urtetik 99ra. <a href="eskola.html">Eskola</a>`,
         league: `Hiru talde 2026ko Gipuzkoako Ligan: ZKE Zarautz A Preferente mailan, eta B eta C Hirugarren mailan. Etxeko partidak lokal berean jokatzen dira. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Mailak (FGA)</a>`,
         fee: "5 € hilean",
         note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
         ambience: "Txapelketaren giroa",
-        schoolH: "Eskola, hiru lekutan",
-        school: [["Orokieta", "LH2–LH6", "12:30–13:30 · 13:30–14:30"], ["Lizardi", "DBH1–DBH4", "12:30–13:30 · 13:30–14:30"], ["Kluba", "7 urtetik 99ra", "Asteartero · 18:00–20:00"]],
-        schoolMore: "Eskola",
+        schoolH: "Eskola",
+        school: [["Xake klaseak", "7 urtetik 99ra", "Asteartero · 18:00–20:00"]],
+        schoolMore: "Kartela ikusi",
         mosaicH: "Klubaren bizitza",
         mosaicMore: "Argazki guztiak",
         mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
@@ -137,14 +137,14 @@ const PAGES = {
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Martes, 18:00–20:00, de 7 a 99 años. También en los colegios Orokieta y Lizardi. <a href="eskola.html">Horarios</a>`,
+        klass: `Martes, 18:00–20:00, de 7 a 99 años. <a href="eskola.html">Escuela</a>`,
         league: `Tres equipos en la Liga Guipuzcoana 2026: ZKE Zarautz A en Preferente, y B y C en Tercera. Las partidas en casa se juegan en el mismo local. <a href="https://www.fgajedrez.org/wp-content/uploads/2025/12/Divisiones-y-grupos-de-la-Liga-2026.pdf" rel="noopener">Divisiones (FGA)</a>`,
         fee: "5 € al mes",
         note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
         ambience: "El ambiente del torneo",
-        schoolH: "Escuela, en tres sitios",
-        school: [["Orokieta", "2.º–6.º de Primaria", "12:30–13:30 · 13:30–14:30"], ["Lizardi", "1.º–4.º de ESO", "12:30–13:30 · 13:30–14:30"], ["Club", "De 7 a 99 años", "Todos los martes · 18:00–20:00"]],
-        schoolMore: "Escuela",
+        schoolH: "Escuela",
+        school: [["Clases de ajedrez", "De 7 a 99 años", "Todos los martes · 18:00–20:00"]],
+        schoolMore: "Ver el cartel",
         mosaicH: "La vida del club",
         mosaicMore: "Todas las fotos",
         mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
@@ -486,7 +486,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         whyH: "Zergatik babestu",
         why: [
           ["1945etik Zarautzen", "Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. Zure marka herriko kirol elkarte zaharrenetako batekin lotzen da."],
-          ["Haurrekin lanean", "Orokieta eta Lizardi ikastetxeetan eta klubean ematen ditugu klaseak, LH2tik helduetara."],
+          ["Haurrekin lanean", "Klubean ematen ditugu klaseak, 7 urtetik 99ra."],
           ["Hilero txapelketa", "Tautalak Series hilabete bakoitzeko lehen igandean jokatzen da: babesleak hilero agertzen dira kartel eta sarietan."],
           ["Plazan ikusgai", "Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen."],
         ],
@@ -536,7 +536,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         whyH: "Por qué patrocinar",
         why: [
           ["En Zarautz desde 1945", "La sección de ajedrez del Zarautz Kirol Elkartea nació en 1945. Tu marca se asocia a una de las asociaciones deportivas más antiguas del pueblo."],
-          ["Trabajo con niños y niñas", "Damos clase en los colegios Orokieta y Lizardi y en el club, desde 2.º de Primaria hasta adultos."],
+          ["Trabajo con niños y niñas", "Damos clase en el club, de 7 a 99 años."],
           ["Un torneo cada mes", "Tautalak Series se juega el primer domingo de cada mes: los patrocinadores aparecen cada mes en carteles y premios."],
           ["Visibles en la plaza", "La Xake Festa reunió a más de 200 niños y niñas en 2019, y en 2026 jugamos en la propia plaza."],
         ],
