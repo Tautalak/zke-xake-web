@@ -1,0 +1,56 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Club photos sent over WhatsApp, no date in the files, year chosen by guess (open-air tournament; the club held one on 22 June 2025). In fotos/2025/.",
+  "published": true,
+  "slug": "zke-2025",
+  "date": "2025",
+  "source": "",
+  "eu": {
+    "title": "2025",
+    "intro": "Txapelketa aire zabalean: plazan eta arkupeetan jokatutako partidak.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2025",
+    "intro": "Torneo al aire libre: partidas en la plaza y bajo los soportales.",
+    "more": "Ver las fotos",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2025/zke-2025-01",
+      "date": "2025",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2025/zke-2025-02",
+      "date": "2025",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2025/zke-2025-03",
+      "date": "2025",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2025/zke-2025-04",
+      "date": "2025",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2025/zke-2025-05",
+      "date": "2025",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}

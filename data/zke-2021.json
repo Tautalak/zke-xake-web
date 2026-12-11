@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Club photo sent over WhatsApp, no date in the file; year guessed from the face masks. In fotos/2021/.",
+  "published": true,
+  "slug": "zke-2021",
+  "date": "2021",
+  "source": "",
+  "eu": {
+    "title": "2021",
+    "intro": "Pandemia garaiko partida bat, maskarekin.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2021",
+    "intro": "Una partida en tiempos de pandemia, con mascarilla.",
+    "more": "Ver las fotos",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2021/zke-2021-01",
+      "date": "2021",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}

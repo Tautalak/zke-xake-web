@@ -1,19 +1,19 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos: the school's children's tournament in the plaza (haurrak-2026-*, from WhatsApp, no date in the files) and the open-air tournament on 20 June 2026 (zke-2026-*, converted from CR2), all in fotos/2026/. Local videos: {file, date, eu, es} -> <file>.mp4 + <file>.jpg poster.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos: the school's children's tournament in the plaza (haurrak-2026-*, from WhatsApp, no date in the files) and the open-air tournament on 20 June 2026 (zke-2026-*, converted from CR2), all in fotos/2026/. Local videos: {file, date, eu, es} -> <file>.mp4 + <file>.jpg poster. Liga and away-match photos (liga-2026-*, from WhatsApp, year approximate) come last.",
   "published": true,
   "slug": "zke-2026",
   "date": "2026",
   "source": "",
   "eu": {
     "title": "2026",
-    "intro": "Eskolako haurren txapelketa plazan, eta aire zabaleko txapelketa ekainaren 20an: partidak eta sari banaketak.",
+    "intro": "Gipuzkoako ligako partidak, eskolako haurren txapelketa plazan, eta aire zabaleko txapelketa ekainaren 20an: partidak eta sari banaketak.",
     "more": "Argazkiak ikusi",
     "sourceLabel": "",
     "videosTitle": "Bideoa"
   },
   "es": {
     "title": "2026",
-    "intro": "El torneo de los niños de la escuela en la plaza y el torneo al aire libre del 20 de junio: partidas y entregas de premios.",
+    "intro": "Partidas de la liga guipuzcoana, el torneo de los niños de la escuela en la plaza y el torneo al aire libre del 20 de junio: partidas y entregas de premios.",
     "more": "Ver las fotos",
     "sourceLabel": "",
     "videosTitle": "Vídeo"
@@ -813,6 +813,62 @@
     {
       "file": "fotos/2026/zke-2026-3351",
       "date": "2026-06-20",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-01",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-02",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-03",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-04",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-05",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-06",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-07",
+      "date": "2026",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2026/liga-2026-08",
+      "date": "2026",
       "original": "",
       "caption_eu": "",
       "caption_es": ""
