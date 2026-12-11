@@ -531,7 +531,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         ],
         season: "denboraldiko",
         tiers: [
-          { name: "Babesle nagusia", price: "1.500 €", main: true, items: [
+          { name: "Babesle nagusia", price: "1.000 €", main: true, items: [
             "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
@@ -580,7 +580,7 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         ],
         season: "por temporada",
         tiers: [
-          { name: "Patrocinador principal", price: "1.500 €", main: true, items: [
+          { name: "Patrocinador principal", price: "1.000 €", main: true, items: [
             "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
