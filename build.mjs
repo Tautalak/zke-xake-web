@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261211b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261211c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -412,39 +412,17 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
     const c = {
       eu: {
         title: "Eskola · ZKE Xake Taldea",
-        headLead: "Zaldia nola mugitzen den ikastetik lehen txapelketara. Hiru lekutan, 7 urtetik aurrera.",
-        description: "Zarauzko Kirol Elkartearen xake eskola: asteartero 18:00etatik 20:00etara, 7 urtetik 99ra.",
+        description: "Zarauzko Kirol Elkartearen xake klaseak: asteartero 18:00etatik 20:00etara, Kale Nagusia 7an.",
         h1: "Eskola",
-        photoAlt: "Haur bat taularen aurrean pentsatzen, 2026ko ekaineko txapelketan",
-        p: "Adin eta maila guztietarako klaseak: zaldia nola mugitzen den ikastetik lehen txapelketa federatua prestatzera arte. Lehiatu nahi duenak klubeko taldeetan jokatu dezake Gipuzkoako ligan.",
-        placesH: "Hiru lekutan",
-        placesP: "Orokieta eta Lizardi ikastetxeetan eta klubeko egoitzan ematen ditugu klaseak.",
-        places: [
-          ["Orokieta ikastetxea", "LH2–LH6", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
-          ["Lizardi ikastetxea", "DBH1–DBH4", [["1. taldea", "12:30–13:30"], ["2. taldea", "13:30–14:30"]]],
-          ["Klubeko egoitza", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["7 urtetik 99ra", "Asteartero · 18:00–20:00"]]],
-        ],
-        rows: [
-          ["Izen-ematea", `Urte osoan zehar eman dezakezu izena. Idatzi <a href="${PHONE.href}">${PHONE.text}</a> zenbakira, <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> helbidera edo Instagrameko <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a> kontura.`],
-        ],
+        posterAlt: "Xake klaseen kartela: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com.",
+        posterLink: "Kartela deskargatu (PDF, A4)",
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
-        headLead: "De aprender a mover el caballo al primer torneo. En tres sitios, a partir de los 7 años.",
-        description: "Escuela de ajedrez del Zarautz Kirol Elkartea: martes de 18:00 a 20:00, de 7 a 99 años.",
+        description: "Clases de ajedrez del Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
         h1: "Escuela",
-        photoAlt: "Un niño piensa su jugada en el torneo de junio de 2026",
-        p: "Clases para todas las edades y niveles, desde aprender cómo se mueve el caballo hasta preparar el primer torneo federado. Quien quiera competir puede jugar con los equipos del club en la liga guipuzcoana.",
-        placesH: "En tres sitios",
-        placesP: "Damos clase en los colegios Orokieta y Lizardi y en la sede del club.",
-        places: [
-          ["Colegio Orokieta", "2.º a 6.º de Primaria", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
-          ["Colegio Lizardi", "1.º a 4.º de ESO", [["Grupo 1", "12:30–13:30"], ["Grupo 2", "13:30–14:30"]]],
-          ["Sede del club", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`, [["De 7 a 99 años", "Todos los martes · 18:00–20:00"]]],
-        ],
-        rows: [
-          ["Inscripción", `Puedes apuntarte durante todo el año. Escríbenos al <a href="${PHONE.href}">${PHONE.text}</a>, a <a href="mailto:xakezarautz@gmail.com">xakezarautz@gmail.com</a> o por Instagram a <a href="${INSTAGRAM.href}" rel="noopener">${INSTAGRAM.text}</a>.`],
-        ],
+        posterAlt: "Cartel de las clases de ajedrez: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com.",
+        posterLink: "Descargar el cartel (PDF, A4)",
       },
     }[l];
     return {
@@ -453,34 +431,15 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
       body: `  <section class="page-head photo-head" style="--bg:url('fotos/2026/zke-2026-3246.jpg')">
     <div class="wrap">
       <h1 class="page-title">${c.h1}</h1>
-      <p class="head-lead">${c.headLead}</p>
-    </div>
-  </section>
-
-  <section id="lekuak" class="page-body places">
-    <div class="wrap">
-      <h2>${c.placesH}</h2>
-      <p class="places-lead">${c.placesP}</p>
-      <div class="place-cols">
-${c.places.map(([name, addr, groups]) => `        <div>
-          <h3 class="place">${name}${addr ? ` <span>${addr}</span>` : ""}</h3>
-          <ul class="groups">
-${groups.map(([g, when]) => `            <li><b>${g}</b><span>${when}</span></li>`).join("\n")}
-          </ul>
-        </div>`).join("\n")}
-      </div>
     </div>
   </section>
 
   <section id="eskola" class="page-body">
     <div class="wrap">
-      <div>
-        <p>${c.p}</p>
-        <img class="wide-photo" src="${a}fotos/2026/zke-2026-3153.jpg" srcset="${a}fotos/2026/zke-2026-3153-sm.jpg 533w, ${a}fotos/2026/zke-2026-3153.jpg 1067w" sizes="(min-width: 900px) 360px, 100vw" width="1067" height="1600" alt="${c.photoAlt}" loading="lazy" decoding="async">
-        <dl class="facts">
-${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join("\n")}
-        </dl>
-      </div>
+      <figure class="poster">
+        <a href="${a}kartelak/eskola-klaseak.pdf"><img src="${a}kartelak/eskola-klaseak.jpg" srcset="${a}kartelak/eskola-klaseak-sm.jpg 800w, ${a}kartelak/eskola-klaseak.jpg 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf" download>${c.posterLink}</a></figcaption>
+      </figure>
     </div>
   </section>`,
     };

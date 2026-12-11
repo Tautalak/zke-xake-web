@@ -326,7 +326,7 @@ footer a:hover { color: var(--txanda); }
   .mosaic .m3 { grid-row: span 2; }
 }
 
-/* ---------- Txapelketak ---------- */
+/* ---------- Txapelketak, Eskola: a poster page ---------- */
 .poster { margin: 0 auto; max-width: 860px; text-align: center; }
 .poster img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--lerro); }
 figcaption .dl { display: inline-block; padding: 10px 0; }
@@ -400,28 +400,6 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .timeline { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
 .timeline li { display: grid; grid-template-columns: 80px 1fr; gap: var(--space-4); padding: 14px 0; border-bottom: var(--hairline); }
 .timeline .yr { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.2; }
-
-/* ---------- Eskola ---------- */
-.places { padding-top: 0; }
-.places h2 { font-size: clamp(40px, 5vw, 60px); }
-#lekuak + #eskola { padding-top: 0; }
-.place-cols { display: grid; gap: var(--space-2) 32px; }
-.page-body > .wrap > .place-cols { max-width: none; }
-.place { font-family: var(--body); font-weight: 700; font-size: 19px; margin: var(--space-7) 0 14px; }
-.place span { font-weight: 400; color: var(--laku-soft); margin-left: 6px; }
-.groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.groups li { background: var(--zuri); border-left: 4px solid var(--txanda); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px var(--space-5); }
-.groups b { display: block; font-size: 19px; }
-.groups span { display: block; color: var(--laku-soft); margin-top: var(--space-1); }
-.wide-photo { display: block; width: 100%; max-width: 420px; height: auto; border-radius: var(--radius); margin: var(--space-2) 0 32px; }
-@media (min-width: 720px) { .place-cols { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) {
-  .place-cols { grid-template-columns: repeat(3, 1fr); }
-  #eskola .wrap > div { max-width: none; display: grid; grid-template-columns: 1fr 360px; grid-template-rows: auto 1fr; gap: var(--space-3) var(--space-8); align-items: start; align-content: start; }
-  #eskola .wrap > div > p { grid-column: 1; }
-  #eskola .wide-photo { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-  #eskola .facts { grid-column: 1; margin-top: var(--space-4); align-self: start; }
-}
 
 /* ---------- Babesleak ---------- */
 .page-body > .wrap > .tiers, .page-body > .wrap > .why, .page-body > .wrap > .sponsors { max-width: none; }
