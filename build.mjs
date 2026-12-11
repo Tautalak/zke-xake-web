@@ -460,25 +460,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         season: "denboraldiko",
         tiers: [
           { name: "Babesle nagusia", price: "1.000 €", main: true, items: [
+            "Zure logoa Tautalak Series kartelean",
             "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
-            "Zure logoa Tautalak Series kartelean",
           ], note: "Plaza bakarra" },
           { name: "Txapelketa babeslea", price: "600 €", items: [
+            "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure logoa webgune honetan",
-            "Zure logoa Tautalak Series kartelean",
           ], note: "Gehienez hiru plaza" },
           { name: "Enpresa laguntzailea", price: "250 €", items: [
-            "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zure logoa Tautalak Series kartelean",
+            "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
           ], note: "Plaza kopuru mugagabea" },
           { name: "Sarien babeslea", price: "Opariak", per: "diruaren ordez", items: [
+            "Zure logoa Tautalak Series kartelean",
             "Zure produktuak edo opariak, gure zozketa eta txapelketetako sari gisa",
             "Saria ematean, zure enpresak ematen duela esango dugu",
-            "Zure logoa Tautalak Series kartelean",
           ], note: "Denda, taberna eta edozein enpresarentzat" },
         ],
         cta: "Idatzi WhatsAppez",
@@ -510,25 +510,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         season: "por temporada",
         tiers: [
           { name: "Patrocinador principal", price: "1.000 €", main: true, items: [
+            "Tu logo en el cartel de Tautalak Series",
             "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
-            "Tu logo en el cartel de Tautalak Series",
           ], note: "Plaza única" },
           { name: "Patrocinador de torneo", price: "600 €", items: [
+            "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
             "Tu logo en esta web",
-            "Tu logo en el cartel de Tautalak Series",
           ], note: "Máximo tres plazas" },
           { name: "Empresa colaboradora", price: "250 €", items: [
-            "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Tu logo en el cartel de Tautalak Series",
+            "Mencionaremos tu empresa en todos los torneos que organicemos",
           ], note: "Sin límite de plazas" },
           { name: "Patrocinador de premios", price: "Regalos", per: "en lugar de dinero", items: [
+            "Tu logo en el cartel de Tautalak Series",
             "Tus productos o regalos, como premio en nuestros sorteos y torneos",
             "Al entregar el premio, diremos que lo regala tu empresa",
-            "Tu logo en el cartel de Tautalak Series",
           ], note: "Para tiendas, bares y cualquier empresa" },
         ],
         cta: "Escríbenos por WhatsApp",
