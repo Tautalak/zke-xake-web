@@ -537,9 +537,8 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Publizitatea sare sozialetan, bideo eta argazkietan",
           ], note: "Plaza bakarra" },
           { name: "Txapelketa babeslea", price: "600 €", items: [
-            "Zure logoa kamisetaren mahukan",
-            "Tautalak Series edizio batek zure izena darama, eta zuk banatzen dituzu sariak",
-            "Aipamena klubaren Instagramean edizio horretan",
+            "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
+            "Publizitatea sare sozialetan, bideo eta argazkietan",
           ], note: "Gehienez hiru plaza" },
           { name: "Enpresa laguntzailea", price: "250 €", items: [
             "Zure logoa txapelketetako pankartan",
@@ -590,9 +589,8 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Publicidad en redes sociales, en vídeos y fotos",
           ], note: "Plaza única" },
           { name: "Patrocinador de torneo", price: "600 €", items: [
-            "Tu logo en la manga de la camiseta",
-            "Una edición de Tautalak Series lleva tu nombre y tú entregas los premios",
-            "Mención en el Instagram del club en esa edición",
+            "Mencionaremos tu empresa en todos los torneos que organicemos",
+            "Publicidad en redes sociales, en vídeos y fotos",
           ], note: "Máximo tres plazas" },
           { name: "Empresa colaboradora", price: "250 €", items: [
             "Tu logo en la pancarta de los torneos",
