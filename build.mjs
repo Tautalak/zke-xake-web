@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261210a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261211a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -551,10 +551,6 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Gonbidapena sari banaketetara",
           ], note: "Dendak, tabernak eta ostalaritza" },
         ],
-        schoolTag: "Ekarpen berezia",
-        schoolName: "Eskola babeslea",
-        schoolPrice: "200 €",
-        schoolText: "Orokieta eta Lizardi ikastetxeetako klaseetarako materiala ordaintzen du: taulak, piezak eta erlojuak. Zure logoa eskolako materialean agertuko da.",
         cta: "Idatzi WhatsAppez",
         ctaNote: `Edo idatzi <a href="mailto:${EMAIL}">${EMAIL}</a> helbidera. Babes bakoitza hitzarmen batekin ixten da, eta zuregana egokitu dezakegu.`,
         whyH: "Zergatik babestu",
@@ -603,10 +599,6 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
             "Invitación a las entregas de premios",
           ], note: "Tiendas, bares y hostelería" },
         ],
-        schoolTag: "Aportación especial",
-        schoolName: "Patrocinador de la escuela",
-        schoolPrice: "200 €",
-        schoolText: "Paga el material de las clases en los colegios Orokieta y Lizardi: tableros, piezas y relojes. Tu logo aparecerá en el material de la escuela.",
         cta: "Escríbenos por WhatsApp",
         ctaNote: `O escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>. Cada patrocinio se cierra con un convenio y podemos adaptarlo a tu empresa.`,
         whyH: "Por qué patrocinar",
@@ -687,11 +679,6 @@ ${c.intro.map((p) => `        <p class="places-lead">${p}</p>`).join("\n")}
       </div>
       <div class="tiers">
 ${c.tiers.map(tier).join("\n")}
-      </div>
-      <div class="tier school">
-        <span class="tag">${c.schoolTag}</span>
-        <h3>${c.schoolName} <span>${c.schoolPrice}</span></h3>
-        <p>${c.schoolText}</p>
       </div>
     </div>
   </section>

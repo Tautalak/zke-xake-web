@@ -497,10 +497,6 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .tier.main li::before { background: repeating-conic-gradient(var(--zuri) 0 25%, transparent 0 50%) 0 0 / 4.5px 4.5px; }
 .tier-note { margin: auto 0 0; font-size: 15px; font-weight: 700; color: var(--laku); }
 .tier.main .tier-note { color: var(--txanda); }
-.tier.school { display: block; margin-top: var(--space-4); border-top: 0; border-left: 6px solid var(--txanda); border-radius: 0 var(--radius) var(--radius) 0; }
-.tier.school h3 { margin-top: var(--space-3); }
-.tier.school h3 span { color: var(--laku); margin-left: var(--space-2); }
-.tier.school p { margin: 0; }
 
 /* Yellow call band */
 .cta-band { padding: clamp(32px, 5vw, var(--space-8)) 0; background: var(--txanda); }
