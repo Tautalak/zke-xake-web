@@ -485,7 +485,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ctaNote: `Edo idatzi <a href="mailto:${EMAIL}">${EMAIL}</a> helbidera. Babes bakoitza hitzarmen batekin ixten da, eta zuregana egokitu dezakegu.`,
         whyH: "Zergatik babestu",
         why: [
-          ["1945etik Zarautzen", "Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. Zure marka herriko kirol elkarte zaharrenetako batekin lotzen da."],
+          ["1945etik Zarautzen", "Zarauzko Kirol Elkartearen xake saila 1945ean sortu zen. 500 jokalari federatu baino gehiago pasa dira klub honetatik."],
           ["Haurrekin lanean", "Klubean ematen ditugu klaseak, 7 urtetik 99ra."],
           ["Hilero txapelketa", "Tautalak Series hilabete bakoitzeko lehen igandean jokatzen da: babesleak hilero agertzen dira kartel eta sarietan."],
           ["Plazan ikusgai", "Xake Festak 200 haur baino gehiago bildu zituen 2019an, eta 2026an plazan bertan jokatu genuen."],
@@ -535,7 +535,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ctaNote: `O escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>. Cada patrocinio se cierra con un convenio y podemos adaptarlo a tu empresa.`,
         whyH: "Por qué patrocinar",
         why: [
-          ["En Zarautz desde 1945", "La sección de ajedrez del Zarautz Kirol Elkartea nació en 1945. Tu marca se asocia a una de las asociaciones deportivas más antiguas del pueblo."],
+          ["En Zarautz desde 1945", "La sección de ajedrez del Zarautz Kirol Elkartea nació en 1945. Más de 500 jugadores federados han pasado por este club."],
           ["Trabajo con niños y niñas", "Damos clase en el club, de 7 a 99 años."],
           ["Un torneo cada mes", "Tautalak Series se juega el primer domingo de cada mes: los patrocinadores aparecen cada mes en carteles y premios."],
           ["Visibles en la plaza", "La Xake Festa reunió a más de 200 niños y niñas en 2019, y en 2026 jugamos en la propia plaza."],
