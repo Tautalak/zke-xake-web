@@ -1,0 +1,49 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Club photos sent over WhatsApp, year approximate, in fotos/2024/.",
+  "published": true,
+  "slug": "zke-2024",
+  "date": "2024",
+  "source": "",
+  "eu": {
+    "title": "2024",
+    "intro": "Txapelketak eta sari banaketak.",
+    "more": "Argazkiak ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2024",
+    "intro": "Torneos y entregas de premios.",
+    "more": "Ver las fotos",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2024/zke-2024-01",
+      "date": "2024",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2024/zke-2024-02",
+      "date": "2024",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2024/zke-2024-03",
+      "date": "2024",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    },
+    {
+      "file": "fotos/2024/zke-2024-04",
+      "date": "2024",
+      "original": "",
+      "caption_eu": "",
+      "caption_es": ""
+    }
+  ]
+}
