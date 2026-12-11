@@ -314,7 +314,7 @@ footer a:hover { color: var(--txanda); }
 .mosaic .m1 span { font-size: 48px; padding: var(--space-2) var(--space-4) 6px; }
 
 .manifesto { background: var(--txanda); padding: clamp(56px, 9vw, 120px) 0; }
-.manifesto .big { font-family: var(--display); font-weight: 900; font-size: clamp(56px, 10vw, 150px); line-height: .86; max-width: 12ch; margin: 0 0 22px; }
+.manifesto .big { font-family: var(--display); font-weight: 900; font-size: clamp(56px, 10vw, 150px); line-height: 1.06; max-width: 12ch; margin: 0 0 var(--space-6); }
 .manifesto p { max-width: none; font-size: 20px; margin: 0; }
 .manifesto-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6) !important; }
 
