@@ -532,10 +532,9 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         season: "denboraldiko",
         tiers: [
           { name: "Babesle nagusia", price: "1.500 €", main: true, items: [
-            "Zure logoa klubeko kamisetaren aurrealdean, lehiaketa guztietan",
-            "Tautalak Series txapelketen kartel eta sarietan zure izena",
-            "Xake Festan eta plazako txapelketan pankarta nagusia",
-            "Sektore esklusibotasuna: zure sektoreko beste enpresarik ez",
+            "Zarautzko taldeak zure enpresaren izena hartuko du",
+            "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
+            "Publizitatea sare sozialetan, bideo eta argazkietan",
           ], note: "Plaza bakarra" },
           { name: "Txapelketa babeslea", price: "600 €", items: [
             "Zure logoa kamisetaren mahukan",
@@ -586,10 +585,9 @@ ${c.rows.map(([t, d]) => `          <div><dt>${t}</dt><dd>${d}</dd></div>`).join
         season: "por temporada",
         tiers: [
           { name: "Patrocinador principal", price: "1.500 €", main: true, items: [
-            "Tu logo en la parte delantera de la camiseta del club, en todas las competiciones",
-            "Tu nombre en los carteles y premios de los torneos Tautalak Series",
-            "Pancarta principal en la Xake Festa y en el torneo de la plaza",
-            "Exclusividad de sector: ninguna otra empresa de tu sector",
+            "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
+            "Mencionaremos tu empresa en todos los torneos que organicemos",
+            "Publicidad en redes sociales, en vídeos y fotos",
           ], note: "Plaza única" },
           { name: "Patrocinador de torneo", price: "600 €", items: [
             "Tu logo en la manga de la camiseta",
