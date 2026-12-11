@@ -318,6 +318,10 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         ],
         todoYear: "urtea",
         yearsLabel: "Urteak",
+        sendH: "Argazkirik baduzu?",
+        sendP: "Klubaren argazkiak badituzu, zaharrak edo berriak, eta hemen ez badaude, bidali iezazkiguzu. Gehitu egingo ditugu.",
+        sendWa: "Bidali WhatsAppez",
+        sendMail: "Bidali posta elektronikoz",
         todoMore: "Beste mugarri batzuk gehitu",
       },
       es: {
@@ -343,6 +347,10 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         ],
         todoYear: "año",
         yearsLabel: "Años",
+        sendH: "¿Tienes fotos?",
+        sendP: "Si tienes fotos del club, antiguas o recientes, que no estén aquí, mándanoslas y las añadiremos.",
+        sendWa: "Mándalas por WhatsApp",
+        sendMail: "Mándalas por correo",
         todoMore: "Añadir otros hitos",
       },
     }[l];
@@ -386,7 +394,17 @@ ${c.hist.map(([y, t]) => `        <li><span class="yr">${y}</span><span>${t}</sp
     <div class="wrap">
 ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join("\n")}
     </div>
-  </nav>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1), a)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}`,
+  </nav>`}${GALLERIES.map((g, i) => "\n\n" + gallerySection(g, l, i + (SHOW_CLUB_TEXT ? 3 : 1), a)).join("")}${ARCHIVES.map((g, i) => "\n\n" + archiveSection(g, l, GALLERIES.length + i + (SHOW_CLUB_TEXT ? 3 : 1))).join("")}
+
+  <section id="bidali" class="chapter-sec send-photos">
+    <div class="wrap sec-grid">
+      <div class="sec-head"><h2>${c.sendH}</h2></div>
+      <div>
+        <p>${c.sendP}</p>
+        <p class="cta-end-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">${c.sendWa}</a> <a class="btn" href="mailto:${EMAIL}">${c.sendMail}</a></p>
+      </div>
+    </div>
+  </section>`,
     };
   },
 
