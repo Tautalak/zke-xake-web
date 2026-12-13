@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261214f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261214g"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -469,13 +469,13 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
           { name: "Errege maila", piece: "king", price: "1.000 €", main: true, items: [
             { hi: 1, t: "Zarautzko taldeak zure enpresaren izena hartuko du" },
             { hi: 2, t: "Publizitatea sare sozialetan, bideo eta argazkietan" },
-            "Zure enpresaren logoa klubaren merchandisingean",
+            { hi: 3, t: "Zure enpresaren logoa klubaren merchandisingean" },
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zure logoa Tautalak Series kartelean",
           ], note: "Plaza bakarra" },
           { name: "Erregina maila", piece: "queen", price: "600 €", items: [
             { hi: 2, t: "Publizitatea sare sozialetan, bideo eta argazkietan" },
-            "Zure enpresaren logoa klubaren merchandisingean",
+            { hi: 3, t: "Zure enpresaren logoa klubaren merchandisingean" },
             "Zure logoa webgune honetan",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zure logoa Tautalak Series kartelean",
@@ -521,13 +521,13 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
           { name: "Nivel Rey", piece: "king", price: "1.000 €", main: true, items: [
             { hi: 1, t: "El equipo de Zarautz pasará a llevar el nombre de tu empresa" },
             { hi: 2, t: "Publicidad en redes sociales, en vídeos y fotos" },
-            "El logo de tu empresa en el merchandising del club",
+            { hi: 3, t: "El logo de tu empresa en el merchandising del club" },
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Plaza única" },
           { name: "Nivel Dama", piece: "queen", price: "600 €", items: [
             { hi: 2, t: "Publicidad en redes sociales, en vídeos y fotos" },
-            "El logo de tu empresa en el merchandising del club",
+            { hi: 3, t: "El logo de tu empresa en el merchandising del club" },
             "Tu logo en esta web",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Tu logo en el cartel de Tautalak Series",
