@@ -456,6 +456,9 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .tier.main ul { border-top-color: var(--itsaso-2); }
 .tier.main li { border-bottom-color: var(--itsaso-2); }
 .tier.main li::before { background: repeating-conic-gradient(var(--zuri) 0 25%, transparent 0 50%) 0 0 / 4.5px 4.5px; }
+.tier li.hi1, .tier li.hi2 { font-weight: 700; }
+.tier li.hi1 { font-size: 1.08em; }
+.tier.main li.hi1 { color: var(--txanda); }
 .tier-note { margin: auto 0 0; font-size: 15px; font-weight: 700; color: var(--laku); }
 .tier.main .tier-note { color: var(--txanda); }
 
