@@ -467,7 +467,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         season: "denboraldiko",
         tiers: [
           { name: "Errege maila", piece: "king", price: "1.000 €", main: true, items: [
-            { hi: 1, t: "Zarautzko taldeak zure enpresaren izena hartuko du" },
+            { hi: 1, t: "Zarauzko taldeak zure enpresaren izena hartuko du" },
             { hi: 2, t: "Publizitatea sare sozialetan, bideo eta argazkietan" },
             { hi: 3, t: "Zure enpresaren logoa klubaren merchandisingean" },
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
@@ -506,7 +506,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         slot: "Babeslea",
         headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
         stats: [["1945", "xake saila sortu zen urtea"], ["12", "txapelketa herrian urtero"], ["1000+", "bistaratze hilabetero sare sozialetan"], ["50+", "ikasle klaseetan urtero"]],
-        whyImgs: [["fotos/1975/gipuzkoa-1975", "Gipuzkoako txapelketako irabazleak, 1975"], ["fotos/2026/zke-2026-3170", "Haur bat partida batean"], ["fotos/2026/zke-2026-3216", "Partidak 2026ko txapelketan"], ["media/plaza-dron", "Zarautzko plaza airetik, txapelketa egunean"]],
+        whyImgs: [["fotos/1975/gipuzkoa-1975", "Gipuzkoako txapelketako irabazleak, 1975"], ["fotos/2026/zke-2026-3170", "Haur bat partida batean"], ["fotos/2026/zke-2026-3216", "Partidak 2026ko txapelketan"], ["media/plaza-dron", "Zarauzko plaza airetik, txapelketa egunean"]],
       },
       es: {
         title: "Patrocinadores · ZKE Xake Taldea",
