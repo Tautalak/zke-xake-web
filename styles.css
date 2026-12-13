@@ -456,9 +456,15 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .tier.main ul { border-top-color: var(--itsaso-2); }
 .tier.main li { border-bottom-color: var(--itsaso-2); }
 .tier.main li::before { background: repeating-conic-gradient(var(--zuri) 0 25%, transparent 0 50%) 0 0 / 4.5px 4.5px; }
-.tier li.hi1, .tier li.hi2 { font-weight: 700; }
-.tier li.hi1 { font-size: 1.08em; }
-.tier.main li.hi1 { color: var(--txanda); }
+/* Premium perks: gold (hi1) and silver (hi2) medal instead of the checker bullet, plus a metallic wash on the row */
+.tier li.hi1, .tier li.hi2 { font-weight: 700; padding-left: 30px; margin: 0 -10px; padding-right: 10px; border-radius: 4px; }
+.tier li.hi1 { font-size: 1.08em; background: linear-gradient(90deg, rgba(212, 160, 23, .22), rgba(212, 160, 23, .04) 70%, transparent); }
+.tier li.hi2 { background: linear-gradient(90deg, rgba(150, 160, 170, .24), rgba(150, 160, 170, .05) 70%, transparent); }
+.tier li.hi1::before, .tier.main li.hi1::before, .tier li.hi2::before, .tier.main li.hi2::before { left: 8px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; border-radius: 50%; outline: 0; }
+.tier li.hi1::before, .tier.main li.hi1::before { background: radial-gradient(circle at 35% 30%, #fff6c8 0 12%, #f3c64b 30%, #c8901a 75%, #8a5a08); box-shadow: inset 0 0 0 2px rgba(255, 236, 160, .55), 0 0 0 1px #8a5a08; }
+.tier li.hi2::before, .tier.main li.hi2::before { background: radial-gradient(circle at 35% 30%, #ffffff 0 12%, #dfe4e8 30%, #a3adb5 75%, #6b757d); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), 0 0 0 1px #6b757d; }
+.tier.main li.hi1 { color: var(--txanda); background: linear-gradient(90deg, rgba(243, 198, 75, .22), rgba(243, 198, 75, .04) 70%, transparent); }
+.tier.main li.hi2 { color: #e6ebef; background: linear-gradient(90deg, rgba(220, 228, 235, .18), rgba(220, 228, 235, .03) 70%, transparent); }
 .tier-note { margin: auto 0 0; font-size: 15px; font-weight: 700; color: var(--laku); }
 .tier.main .tier-note { color: var(--txanda); }
 
