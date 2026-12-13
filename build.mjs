@@ -462,8 +462,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         h1: "Babesleak",
         h2: "Enpresa bakoitzarentzat bere neurria",
         intro: [
-          "Zarauzko Kirol Elkartearen xake saila kirol elkarte bat da, eta babesle bakoitzaren ekarpena zuzenean doa txapelketetara, materialera eta eskolara.",
-          "Diruzko hiru maila daude, eta bakoitzak beheko mailen abantailak ere baditu. Produktu edo opariekin ere lagun dezakezu.",
+          "Zarauzko xake kluba 4 modutara babestu daiteke. Peoiak guztiz beharrezkoak diren gerlari nekaezinak dira, zaldiak gertuko laukietara salto egiten dute, erregina gertuko nahiz urrutiko jokaldietan aditua da eta erregea da hilezkorra den pieza giltzarria.",
         ],
         season: "denboraldiko",
         tiers: [
@@ -514,8 +513,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         h1: "Patrocinadores",
         h2: "Un nivel para cada tamaño de empresa",
         intro: [
-          "La sección de ajedrez del Zarautz Kirol Elkartea es una asociación deportiva, y lo que aporta cada patrocinador va directo a los torneos, el material y la escuela.",
-          "Hay tres niveles económicos, y cada uno incluye también las ventajas de los inferiores. También puedes colaborar con productos o regalos.",
+          "Al club de ajedrez de Zarautz se le puede patrocinar de 4 maneras. Los peones son guerreros incansables e imprescindibles, los caballos saltan a las casillas cercanas, la dama domina tanto las jugadas cortas como las largas y el rey es la pieza clave, la que nunca cae.",
         ],
         season: "por temporada",
         tiers: [
