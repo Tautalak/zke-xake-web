@@ -121,7 +121,7 @@ const PAGES = {
         mosaicMore: "Argazki guztiak",
         mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "Ez da beharrezkoa piezak mugitzen jakitea.",
-        manifestoSub: "Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Aurkaria guk jarriko dugu.",
+        manifestoSub: "Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Ondo pasatzea da helburua.",
         wa: "Idatzi WhatsAppez",
       },
       es: {
@@ -157,7 +157,7 @@ const PAGES = {
         mosaicMore: "Todas las fotos",
         mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
         manifesto: "No hace falta saber mover las piezas.",
-        manifestoSub: "Ven un martes, de 18:00 a 20:00, a Kale Nagusia 7. El rival lo ponemos nosotros.",
+        manifestoSub: "Ven un martes, de 18:00 a 20:00, a Kale Nagusia 7. El objetivo es pasarlo bien.",
         wa: "Escríbenos por WhatsApp",
       },
     }[l];
