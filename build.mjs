@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261214g"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261214i"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -646,7 +646,7 @@ ${c.tiers.map(tier).join("\n")}
         dt: ["Emaila", "WhatsAppa", "Kluba", "Klaseak", "Sareak"],
         map: "Mapan ikusi",
         klass: "Asteartea, 18:00–20:00 · Kale Nagusia 7, 1.",
-        note: "WhatsApp zenbakia xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
+        note: "WhatsApp zenbakia eta emaila xake sailarenak dira.",
       },
       es: {
         title: "Contacto · ZKE Xake Taldea",
@@ -656,7 +656,7 @@ ${c.tiers.map(tier).join("\n")}
         dt: ["Email", "WhatsApp", "Club", "Clases", "Redes"],
         map: "Ver en el mapa",
         klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
-        note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina de Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
+        note: "El WhatsApp y el correo son los de la sección de ajedrez.",
       },
     }[l];
     return {

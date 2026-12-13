@@ -27,7 +27,9 @@ if (links.length) {
   const img = stage.querySelector("img");
   const count = dlg.querySelector(".lb-count");
   const MAX = 4;
-  let index = 0, s = 1, tx = 0, ty = 0, dragged = false;
+  // Prev/next stay inside the gallery (Kluba chapter) the photo was opened from.
+  const group = (a) => a.closest("details, section") || document.body;
+  let set = links, index = 0, s = 1, tx = 0, ty = 0, dragged = false;
 
   const clamp = () => {
     const mx = Math.max(0, (img.offsetWidth * s - stage.clientWidth) / 2);
@@ -60,18 +62,20 @@ if (links.length) {
   };
 
   const show = (i) => {
-    index = (i + links.length) % links.length;
-    const a = links[index];
+    index = (i + set.length) % set.length;
+    const a = set[index];
     s = 1; tx = ty = 0; apply();
     img.src = a.href;
     img.alt = a.querySelector("img")?.alt || "";
-    count.textContent = `${index + 1} / ${links.length}`;
+    count.textContent = `${index + 1} / ${set.length}`;
   };
 
-  links.forEach((a, i) =>
+  links.forEach((a) =>
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      show(i);
+      set = links.filter((l) => group(l) === group(a));
+      dlg.classList.toggle("single", set.length < 2);
+      show(set.indexOf(a));
       dlg.showModal();
     }),
   );
