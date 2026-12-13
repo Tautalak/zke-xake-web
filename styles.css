@@ -298,8 +298,7 @@ footer a:hover { color: var(--txanda); }
 .school-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; background: var(--itsaso-2); border: 2px solid var(--itsaso-2); }
 .school-cards li { background: var(--itsaso); padding: var(--space-6) 26px 30px; display: grid; gap: var(--space-1); }
 .school-cards b { font-family: var(--display); font-weight: 900; font-size: clamp(52px, 6vw, 80px); line-height: .9; }
-.school-cards .who { color: var(--txanda); font-weight: 700; font-size: 19px; margin-top: var(--space-2); }
-.school-cards span { color: var(--sq-light); }
+.school-cards span { color: var(--txanda); font-weight: 700; font-size: 19px; margin-top: var(--space-2); }
 
 .when-grid { display: grid; gap: var(--space-6); }
 .when-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
@@ -320,8 +319,7 @@ footer a:hover { color: var(--txanda); }
 
 @media (min-width: 900px) {
   .school-cards li { grid-template-columns: 1fr auto; align-items: end; column-gap: var(--space-6); }
-  .school-cards b { grid-row: span 2; }
-  .school-cards .who, .school-cards span { text-align: right; }
+  .school-cards span { text-align: right; }
   .when-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
   .mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; }
   .mosaic .m1 { grid-column: 1 / span 2; grid-row: 1 / span 2; }

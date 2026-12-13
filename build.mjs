@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261213b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261214a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -90,7 +90,7 @@ const PAGES = {
     const c = {
       eu: {
         title: "ZKE Xake Taldea · Zarautz",
-        description: "Zarauzko Kirol Elkartearen xake saila, 1945etik. Klasea asteartero, 7 urtetik 99ra.",
+        description: "Zarauzko Kirol Elkartearen xake saila, 1945etik. Klasea asteartero.",
         credit: "2026ko ekainaren 20ko txapelketa, airetik",
         kicker: "Zarauzko Kirol Elkartearen xake saila",
         h1: "Xakean jokatzen dugu Zarautzen.",
@@ -109,13 +109,13 @@ const PAGES = {
         photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
         dt: ["Lekua", "Klasea", "Liga", "Kuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Asteartea, 18:00–20:00, 7 urtetik 99ra. <a href="eskola.html">Eskola</a>`,
+        klass: `Asteartea, 18:00–20:00. <a href="eskola.html">Eskola</a>`,
         league: `Bi talde 2027ko Gipuzkoako Ligan: ZKE Zarautz A Lehen mailan eta B Bigarren mailan. Etxeko partidak lokal berean jokatzen dira.`,
         fee: "5 € hilean",
         note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
         ambience: "Txapelketaren giroa",
         schoolH: "Eskola",
-        school: [["Xake klaseak", "7 urtetik 99ra", "Asteartero · 18:00–20:00"]],
+        school: [["Xake klaseak", "Asteartero · 18:00–20:00"]],
         schoolMore: "Kartela ikusi",
         mosaicH: "Klubaren bizitza",
         mosaicMore: "Argazki guztiak",
@@ -126,7 +126,7 @@ const PAGES = {
       },
       es: {
         title: "ZKE Xake Taldea · Ajedrez en Zarautz",
-        description: "Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes, de 7 a 99 años.",
+        description: "Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes.",
         credit: "Torneo del 20 de junio de 2026, desde el aire",
         kicker: "Sección de ajedrez del Zarautz Kirol Elkartea",
         h1: "Jugamos al ajedrez en Zarautz.",
@@ -145,13 +145,13 @@ const PAGES = {
         photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
         dt: ["Lugar", "Clase", "Liga", "Cuota"],
         place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Martes, 18:00–20:00, de 7 a 99 años. <a href="eskola.html">Escuela</a>`,
+        klass: `Martes, 18:00–20:00. <a href="eskola.html">Escuela</a>`,
         league: `Dos equipos en la Liga Guipuzcoana 2027: ZKE Zarautz A en Primera y B en Segunda. Las partidas en casa se juegan en el mismo local.`,
         fee: "5 € al mes",
         note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
         ambience: "El ambiente del torneo",
         schoolH: "Escuela",
-        school: [["Clases de ajedrez", "De 7 a 99 años", "Todos los martes · 18:00–20:00"]],
+        school: [["Clases de ajedrez", "Todos los martes · 18:00–20:00"]],
         schoolMore: "Ver el cartel",
         mosaicH: "La vida del club",
         mosaicMore: "Todas las fotos",
@@ -207,7 +207,7 @@ const PAGES = {
     <div class="wrap">
       <div class="row-head"><h2>${c.schoolH}</h2><a class="more" href="eskola.html">${c.schoolMore}</a></div>
       <ul class="school-cards">
-${c.school.map(([n, who, when]) => `        <li><b>${n}</b><span class="who">${who}</span><span>${when}</span></li>`).join("\n")}
+${c.school.map(([n, when]) => `        <li><b>${n}</b><span>${when}</span></li>`).join("\n")}
       </ul>
     </div>
   </section>
