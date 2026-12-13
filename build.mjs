@@ -464,12 +464,14 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
+            "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Plaza bakarra" },
           { name: "Txapelketa babeslea", price: "600 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure logoa webgune honetan",
+            "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Gehienez hiru plaza" },
           { name: "Enpresa laguntzailea", price: "250 €", items: [
             "Zure logoa Tautalak Series kartelean",
@@ -514,12 +516,14 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Publicidad en redes sociales, en vídeos y fotos",
+            "El logo de tu empresa en el merchandising del club",
           ], note: "Plaza única" },
           { name: "Patrocinador de torneo", price: "600 €", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
             "Tu logo en esta web",
+            "El logo de tu empresa en el merchandising del club",
           ], note: "Máximo tres plazas" },
           { name: "Empresa colaboradora", price: "250 €", items: [
             "Tu logo en el cartel de Tautalak Series",
