@@ -422,14 +422,14 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         title: "Eskola · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake klaseak: asteartero 18:00etatik 20:00etara, Kale Nagusia 7an.",
         h1: "Eskola",
-        posterAlt: "Xake klaseen kartela: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com.",
+        posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com.",
         posterLink: "Kartela deskargatu (PDF, A4)",
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
         description: "Clases de ajedrez del Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
         h1: "Escuela",
-        posterAlt: "Cartel de las clases de ajedrez: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com.",
+        posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com.",
         posterLink: "Descargar el cartel (PDF, A4)",
       },
     }[l];
