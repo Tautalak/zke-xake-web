@@ -95,7 +95,7 @@ const PAGES = {
         kicker: "Zarauzko Kirol Elkartearen xake saila",
         h1: "Xakean jokatzen dugu Zarautzen.",
         h1sub: "1945etik hona.",
-        lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen gara, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Ez da beharrezkoa piezak mugitzen jakitea etortzeko.",
+        lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen dugu, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Ez da beharrezkoa piezak mugitzen jakitea etortzeko.",
         cta1: "Etorri jokatzera",
         cta2: "Eskola",
         crestAlt: "Zarauzko Kirol Elkartearen armarria",
