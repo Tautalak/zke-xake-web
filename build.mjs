@@ -126,15 +126,15 @@ const PAGES = {
       },
       es: {
         title: "ZKE Xake Taldea · Ajedrez en Zarautz",
-        description: "Sección de ajedrez del Zarautz Kirol Elkartea desde 1945. Clase los martes.",
+        description: "Sección de ajedrez de Zarautz Kirol Elkartea desde 1945. Clase los martes.",
         credit: "Torneo del 20 de junio de 2026, desde el aire",
-        kicker: "Sección de ajedrez del Zarautz Kirol Elkartea",
+        kicker: "Sección de ajedrez de Zarautz Kirol Elkartea",
         h1: "Jugamos al ajedrez en Zarautz.",
         h1sub: "Desde 1945.",
-        lead: "Somos la sección de ajedrez del Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.",
+        lead: "Somos la sección de ajedrez de Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. No hace falta saber mover las piezas para venir.",
         cta1: "Ven a jugar",
         cta2: "Escuela",
-        crestAlt: "Escudo del Zarautz Kirol Elkartea",
+        crestAlt: "Escudo de Zarautz Kirol Elkartea",
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
         nextText: "Primera edición: domingo 7 de febrero, 17:00, Ongi Etorri Soziedadea. Torneo mensual con premios sorpresa y formato cambiante.",
@@ -335,7 +335,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
       es: {
         title: "Club · ZKE Xake Taldea",
         headLead: "De 1973 a hoy: fotos y vídeos del club, año a año.",
-        description: "La sección de ajedrez del Zarautz Kirol Elkartea: el club y su historia.",
+        description: "La sección de ajedrez de Zarautz Kirol Elkartea: el club y su historia.",
         h1: "El club",
         p: [
           "El Club Deportivo Zarauz, hoy Zarautz Kirol Elkartea, se fundó en 1944 con fútbol, pelota y atletismo. Un año después nació la sección de ajedrez, y desde entonces no han faltado tableros en el club.",
@@ -427,7 +427,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
-        description: "Clases de ajedrez del Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
+        description: "Clases de ajedrez de Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
         h1: "Escuela",
         posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com.",
         posterLink: "Descargar el cartel (PDF, A4)",
@@ -547,7 +547,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ctaNote: `O escribe a <a href="mailto:${EMAIL}">${EMAIL}</a>. Cada patrocinio se cierra con un convenio y podemos adaptarlo a tu empresa.`,
         whyH: "Por qué patrocinar",
         why: [
-          ["En Zarautz desde 1945", "La sección de ajedrez del Zarautz Kirol Elkartea nació en 1945. Más de 500 jugadores federados han pasado por este club."],
+          ["En Zarautz desde 1945", "La sección de ajedrez de Zarautz Kirol Elkartea nació en 1945. Más de 500 jugadores federados han pasado por este club."],
           ["Trabajo con niños y niñas", "En los torneos y en las clases, la mayoría son chavales."],
           ["Un torneo cada mes", "El torneo Tautalak Series se juega el primer domingo de cada mes: los patrocinadores aparecen cada mes en carteles y premios."],
           ["Visibles en la plaza", "Cada año organizamos un torneo multitudinario en la plaza del pueblo."],
@@ -651,12 +651,12 @@ ${c.tiers.map(tier).join("\n")}
       es: {
         title: "Contacto · ZKE Xake Taldea",
         headLead: "Escríbenos por WhatsApp, email o Instagram. O pásate un martes, sin más.",
-        description: "Contacto de la sección de ajedrez del Zarautz Kirol Elkartea.",
+        description: "Contacto de la sección de ajedrez de Zarautz Kirol Elkartea.",
         h1: "Contacto",
         dt: ["Email", "WhatsApp", "Club", "Clases", "Redes"],
         map: "Ver en el mapa",
         klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
-        note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
+        note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina de Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
       },
     }[l];
     return {
