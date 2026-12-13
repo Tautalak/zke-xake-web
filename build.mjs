@@ -445,8 +445,8 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
   <section id="eskola" class="page-body">
     <div class="wrap">
       <figure class="poster">
-        <a href="${a}kartelak/eskola-klaseak.pdf"><img src="${a}kartelak/eskola-klaseak.jpg" srcset="${a}kartelak/eskola-klaseak-sm.jpg 800w, ${a}kartelak/eskola-klaseak.jpg 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/eskola-klaseak.pdf?v=2"><img src="${a}kartelak/eskola-klaseak.jpg?v=2" srcset="${a}kartelak/eskola-klaseak-sm.jpg?v=2 800w, ${a}kartelak/eskola-klaseak.jpg?v=2 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf?v=2" download>${c.posterLink}</a></figcaption>
       </figure>
     </div>
   </section>`,
