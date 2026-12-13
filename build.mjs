@@ -473,7 +473,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Plaza bakarra" },
-          { name: "Dama maila", piece: "queen", price: "600 €", items: [
+          { name: "Erregina maila", piece: "queen", price: "600 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
