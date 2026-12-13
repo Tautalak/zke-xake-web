@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261214a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261214b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -505,7 +505,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         thanks: "Eskerrik asko gurekin zaudetenoi: zuei esker jokatzen dugu.",
         slot: "Babeslea",
         headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
-        stats: [["1945", "xake saila sortu zen urtea"], ["12", "Tautalak Series txapelketa urtean"], ["3", "leku klaseak emateko"], ["200+", "haur 2019ko Xake Festan"]],
+        stats: [["1945", "xake saila sortu zen urtea"], ["12", "txapelketa herrian urtero"], ["200+", "haur 2019ko Xake Festan"]],
         whyImgs: [["fotos/1975/gipuzkoa-1975", "Gipuzkoako txapelketako irabazleak, 1975"], ["fotos/2026/zke-2026-3170", "Haur bat partida batean"], ["fotos/2026/zke-2026-3216", "Partidak 2026ko txapelketan"], ["media/plaza-dron", "Zarautzko plaza airetik, txapelketa egunean"]],
       },
       es: {
@@ -557,7 +557,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         thanks: "Gracias a quienes estáis con nosotros: gracias a vosotros jugamos.",
         slot: "Patrocinador",
         headLead: "La ayuda de tu empresa hace posibles los torneos, el material y las clases para niños y niñas en Zarautz.",
-        stats: [["1945", "año en que nació la sección"], ["12", "torneos Tautalak Series al año"], ["3", "sitios donde damos clase"], ["200+", "niños y niñas en la Xake Festa 2019"]],
+        stats: [["1945", "año en que nació la sección"], ["12", "torneos en el pueblo cada año"], ["200+", "niños y niñas en la Xake Festa 2019"]],
         whyImgs: [["fotos/1975/gipuzkoa-1975", "Ganadores del campeonato de Gipuzkoa, 1975"], ["fotos/2026/zke-2026-3170", "Un niño durante una partida"], ["fotos/2026/zke-2026-3216", "Partidas en el torneo de 2026"], ["media/plaza-dron", "La plaza de Zarautz desde el aire, el día del torneo"]],
       },
     }[l];
