@@ -459,25 +459,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ],
         season: "denboraldiko",
         tiers: [
-          { name: "Babesle nagusia", price: "1.000 €", main: true, items: [
+          { name: "Errege maila", price: "1.000 €", main: true, items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Plaza bakarra" },
-          { name: "Txapelketa babeslea", price: "600 €", items: [
+          { name: "Dama maila", price: "600 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure logoa webgune honetan",
             "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Gehienez hiru plaza" },
-          { name: "Enpresa laguntzailea", price: "250 €", items: [
+          { name: "Zaldi maila", price: "250 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
           ], note: "Plaza kopuru mugagabea" },
-          { name: "Sarien babeslea", price: "Opariak", per: "diruaren ordez", items: [
+          { name: "Peoi maila", price: "Opariak", per: "diruaren ordez", items: [
             "Zure logoa Tautalak Series kartelean",
             "Zure produktuak edo opariak, gure zozketa eta txapelketetako sari gisa",
             "Saria ematean, zure enpresak ematen duela esango dugu",
@@ -511,25 +511,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ],
         season: "por temporada",
         tiers: [
-          { name: "Patrocinador principal", price: "1.000 €", main: true, items: [
+          { name: "Nivel Rey", price: "1.000 €", main: true, items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Publicidad en redes sociales, en vídeos y fotos",
             "El logo de tu empresa en el merchandising del club",
           ], note: "Plaza única" },
-          { name: "Patrocinador de torneo", price: "600 €", items: [
+          { name: "Nivel Dama", price: "600 €", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
             "Tu logo en esta web",
             "El logo de tu empresa en el merchandising del club",
           ], note: "Máximo tres plazas" },
-          { name: "Empresa colaboradora", price: "250 €", items: [
+          { name: "Nivel Caballo", price: "250 €", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
           ], note: "Sin límite de plazas" },
-          { name: "Patrocinador de premios", price: "Regalos", per: "en lugar de dinero", items: [
+          { name: "Nivel Peón", price: "Regalos", per: "en lugar de dinero", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Tus productos o regalos, como premio en nuestros sorteos y torneos",
             "Al entregar el premio, diremos que lo regala tu empresa",
