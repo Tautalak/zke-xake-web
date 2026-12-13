@@ -505,7 +505,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         thanks: "Eskerrik asko gurekin zaudetenoi: zuei esker jokatzen dugu.",
         slot: "Babeslea",
         headLead: "Zure enpresaren laguntzak txapelketak, materiala eta haurren klaseak egiten ditu posible Zarautzen.",
-        stats: [["1945", "xake saila sortu zen urtea"], ["12", "txapelketa herrian urtero"], ["1000+", "bistaratze hilabetero sare sozialetan"], ["200+", "haur 2019ko Xake Festan"]],
+        stats: [["1945", "xake saila sortu zen urtea"], ["12", "txapelketa herrian urtero"], ["1000+", "bistaratze hilabetero sare sozialetan"], ["50+", "ikasle klaseetan urtero"]],
         whyImgs: [["fotos/1975/gipuzkoa-1975", "Gipuzkoako txapelketako irabazleak, 1975"], ["fotos/2026/zke-2026-3170", "Haur bat partida batean"], ["fotos/2026/zke-2026-3216", "Partidak 2026ko txapelketan"], ["media/plaza-dron", "Zarautzko plaza airetik, txapelketa egunean"]],
       },
       es: {
@@ -557,7 +557,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         thanks: "Gracias a quienes estáis con nosotros: gracias a vosotros jugamos.",
         slot: "Patrocinador",
         headLead: "La ayuda de tu empresa hace posibles los torneos, el material y las clases para niños y niñas en Zarautz.",
-        stats: [["1945", "año en que nació la sección"], ["12", "torneos en el pueblo cada año"], ["1000+", "visualizaciones al mes en redes sociales"], ["200+", "niños y niñas en la Xake Festa 2019"]],
+        stats: [["1945", "año en que nació la sección"], ["12", "torneos en el pueblo cada año"], ["1000+", "visualizaciones al mes en redes sociales"], ["50+", "alumnos y alumnas en clase cada año"]],
         whyImgs: [["fotos/1975/gipuzkoa-1975", "Ganadores del campeonato de Gipuzkoa, 1975"], ["fotos/2026/zke-2026-3170", "Un niño durante una partida"], ["fotos/2026/zke-2026-3216", "Partidas en el torneo de 2026"], ["media/plaza-dron", "La plaza de Zarautz desde el aire, el día del torneo"]],
       },
     }[l];
