@@ -481,6 +481,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
             "Zure logoa Tautalak Series kartelean",
           ], note: "Gehienez hiru plaza" },
           { name: "Zaldi maila", piece: "knight", price: "250 €", items: [
+            "Zure logoa webgune honetan",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zure logoa Tautalak Series kartelean",
           ], note: "Plaza kopuru mugagabea" },
@@ -532,6 +533,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Máximo tres plazas" },
           { name: "Nivel Caballo", piece: "knight", price: "250 €", items: [
+            "Tu logo en esta web",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Tu logo en el cartel de Tautalak Series",
           ], note: "Sin límite de plazas" },
