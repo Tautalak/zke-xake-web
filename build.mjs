@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261213a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261213b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -644,9 +644,6 @@ ${c.tiers.map(tier).join("\n")}
         description: "Zarauzko Kirol Elkartearen xake sailarekin harremanetan jartzeko.",
         h1: "Harremana",
         dt: ["Emaila", "WhatsAppa", "Kluba", "Klaseak", "Sareak"],
-        waNote: "Azkarrena. Xake sailak erantzuten du.",
-        mailNote: "Zarauzko Kirol Elkartearen bulegoa.",
-        igNote: "Argazkiak eta hurrengo txapelketak.",
         map: "Mapan ikusi",
         klass: "Asteartea, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "WhatsApp zenbakia xake sailarena da. Emaila Zarauzko Kirol Elkartearen bulegokoa da, eta handik bideratzen dira kontsultak sailera.",
@@ -657,9 +654,6 @@ ${c.tiers.map(tier).join("\n")}
         description: "Contacto de la sección de ajedrez del Zarautz Kirol Elkartea.",
         h1: "Contacto",
         dt: ["Email", "WhatsApp", "Club", "Clases", "Redes"],
-        waNote: "Lo más rápido. Contesta la sección de ajedrez.",
-        mailNote: "Oficina del Zarautz Kirol Elkartea.",
-        igNote: "Fotos y próximos torneos.",
         map: "Ver en el mapa",
         klass: "Martes, 18:00–20:00 · Kale Nagusia 7, 1.",
         note: "El número de WhatsApp es el de la sección de ajedrez. El correo es el de la oficina del Zarautz Kirol Elkartea, que deriva las consultas a la sección.",
@@ -679,9 +673,9 @@ ${c.tiers.map(tier).join("\n")}
     <div class="wrap">
       <div>
         <ul class="contact-tiles">
-          <li><a href="https://wa.me/34634414278" rel="noopener"><small>${c.dt[1]}</small><b>${PHONE.text}</b><span>${c.waNote}</span></a></li>
-          <li><a href="mailto:${EMAIL}"><small>${c.dt[0]}</small><b>${EMAIL}</b><span>${c.mailNote}</span></a></li>
-          <li><a href="${INSTAGRAM.href}" rel="noopener"><small>Instagram</small><b>${INSTAGRAM.text}</b><span>${c.igNote}</span></a></li>
+          <li><a href="https://wa.me/34634414278" rel="noopener"><small>${c.dt[1]}</small><b>${PHONE.text}</b></a></li>
+          <li><a href="mailto:${EMAIL}"><small>${c.dt[0]}</small><b>${EMAIL}</b></a></li>
+          <li><a href="${INSTAGRAM.href}" rel="noopener"><small>Instagram</small><b>${INSTAGRAM.text}</b></a></li>
         </ul>
         <div class="office">
           <div>

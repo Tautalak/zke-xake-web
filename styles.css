@@ -483,11 +483,9 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .contact-tiles small { font-weight: 700; color: var(--laku); font-size: 16px; }
 .contact-tiles b { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3.4vw, 44px); line-height: 1; overflow-wrap: anywhere; }
 .contact-tiles li:nth-child(2) b { font-size: clamp(22px, 2.3vw, 30px); }
-.contact-tiles span { color: var(--laku-soft); }
 /* WhatsApp, the fastest channel, is the dark tile */
 .contact-tiles li:first-child a { background: var(--itsaso); color: var(--zuri); border-top-color: var(--txanda); }
 .contact-tiles li:first-child small { color: var(--txanda); }
-.contact-tiles li:first-child span { color: var(--sq-light); }
 .office { display: grid; gap: 14px; margin-top: 14px; }
 .office > div { background: var(--zuri); border-radius: var(--radius); padding: var(--space-6) 26px; }
 .office h2 { font-size: 34px; margin-bottom: 10px; }
