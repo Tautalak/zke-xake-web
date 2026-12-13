@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261211f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261213a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -26,6 +26,14 @@ const LANGS = {
 // Placeholder for data still missing (highlighted in yellow by .todo).
 // Current sponsors (Babesleak page). Add a logo later by replacing the name with an <img>.
 // Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
+// Chess piece glyphs (Noto Sans Symbols 2, SIL Open Font License), outlines as inline SVG so they never render as emoji.
+const PIECES = {
+  "king": "<svg class=\"piece\" viewBox=\"0 0 594 787\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M297 787Q251 787 214 782Q177 778 150 771Q96 756 96 729L110 526Q0 410 0 317Q0 254 32 217Q65 180 122 180Q188 180 236 228L232 162Q229 125 280 117V61H239V37H280V0H314V37H355V61H314V117Q365 125 362 162L358 228Q406 180 472 180Q529 180 562 217Q594 254 594 317Q594 410 484 526L498 729Q498 756 444 771Q417 778 380 782Q344 787 297 787ZM297 331Q312 291 325 270V175Q325 142 297 142Q269 142 269 175V270Q282 291 297 331ZM297 305Q295 296 292 284Q288 272 284 262V191Q284 183 286 176Q288 168 297 168Q306 168 308 176Q310 183 310 191V262Q306 272 302 284Q299 296 297 305ZM144 506Q219 491 276 491V459Q276 415 264 373Q253 331 232 297Q211 263 184 242Q156 222 124 222Q87 222 66 248Q45 275 45 322Q45 360 73 411Q101 462 144 506ZM450 506Q493 462 521 411Q549 360 549 322Q549 275 528 248Q508 222 470 222Q438 222 410 242Q383 263 362 297Q341 331 330 373Q318 415 318 459V491Q375 491 450 506ZM148 474Q76 390 76 331Q76 296 90 275Q105 254 134 254Q167 254 194 284Q220 315 236 362Q251 408 251 458V463Q233 463 208 466Q182 469 148 474ZM446 474Q412 469 386 466Q361 463 343 463V458Q343 408 358 362Q374 315 401 284Q428 254 460 254Q489 254 504 275Q518 296 518 331Q518 390 446 474ZM150 604Q160 600 184 596Q207 592 238 590Q268 587 297 587Q327 587 357 590Q387 592 410 596Q434 600 444 604L442 576Q410 568 374 564Q338 559 297 559Q257 559 220 564Q184 568 152 576ZM143 681Q196 663 297 663Q399 663 451 681L449 655Q421 647 379 641Q337 635 297 635Q257 635 215 641Q173 647 145 655Z\"/></svg>",
+  "queen": "<svg class=\"piece\" viewBox=\"0 0 750 801\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M375 801Q329 801 292 796Q255 792 228 785Q174 770 174 743L177 528L85 249Q82 250 78 250Q73 251 67 251Q39 251 20 232Q0 212 0 181Q0 153 20 134Q40 115 68 115Q97 115 116 134Q136 154 136 183Q136 199 128 216Q120 232 106 240L237 461L208 169H206Q180 169 160 149Q139 129 139 101Q139 73 158 52Q178 32 206 32Q234 32 254 52Q275 71 275 100Q275 122 264 139Q252 156 231 164L325 449L363 135Q340 131 324 112Q307 94 307 68Q307 39 327 20Q347 0 375 0Q403 0 423 20Q443 39 443 68Q443 94 426 112Q410 131 387 135L425 449L519 164Q498 156 486 139Q475 122 475 100Q475 71 496 52Q516 32 544 32Q573 32 592 52Q611 73 611 101Q611 129 590 149Q570 169 544 169H542L513 461L644 240Q631 232 622 216Q614 199 614 183Q614 154 634 134Q653 115 682 115Q711 115 730 134Q750 153 750 181Q750 212 730 232Q711 251 683 251Q677 251 672 250Q668 250 665 249L573 528L576 743Q576 771 522 786Q468 801 375 801ZM357 86Q368 86 375 78Q382 71 382 61Q382 50 375 43Q368 36 357 36Q347 36 340 43Q332 50 332 61Q332 71 340 78Q347 86 357 86ZM525 118Q536 118 543 110Q550 103 550 93Q550 82 543 75Q536 68 525 68Q515 68 508 75Q500 82 500 93Q500 103 508 110Q515 118 525 118ZM190 118Q201 118 208 110Q215 103 215 93Q215 82 208 75Q201 68 190 68Q180 68 172 75Q165 82 165 93Q165 103 172 110Q180 118 190 118ZM664 199Q675 199 682 192Q689 184 689 174Q689 163 682 156Q675 149 664 149Q654 149 646 156Q639 163 639 174Q639 184 646 192Q654 199 664 199ZM50 199Q61 199 68 192Q75 184 75 174Q75 163 68 156Q61 149 50 149Q40 149 32 156Q25 163 25 174Q25 184 32 192Q40 199 50 199ZM209 593Q272 573 375 573Q419 573 465 578Q511 582 542 593V575Q530 570 500 566Q471 561 436 558Q402 555 375 555Q347 555 312 558Q278 561 250 566Q221 570 209 575ZM208 653Q271 633 375 633Q417 633 464 638Q511 643 543 653V635Q532 630 502 626Q473 621 438 618Q403 615 375 615Q348 615 314 618Q279 621 250 626Q220 630 208 635ZM207 711Q234 702 280 698Q326 693 375 693Q423 693 470 698Q518 702 544 711V695Q532 690 503 686Q474 681 439 678Q404 675 375 675Q347 675 312 678Q278 681 248 686Q219 690 207 695Z\"/></svg>",
+  "knight": "<svg class=\"piece\" viewBox=\"0 0 680 767\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M176 767Q176 718 188 677Q200 636 215 615Q223 604 240 586Q256 567 283 540Q315 508 328 488Q342 467 342 446Q342 436 340 428H336Q335 436 322 451Q308 466 288 472Q278 475 262 478Q245 480 222 482Q210 490 196 504Q183 518 168 538Q138 577 114 577Q88 577 72 571Q55 565 45 549L0 478Q7 465 14 445Q22 425 31 400Q40 374 50 356Q59 337 67 327Q84 305 96 262Q104 233 112 214Q119 196 133 182Q147 168 175 153Q184 124 184 92Q184 76 182 60Q180 45 176 29H200Q253 49 264 99H270Q274 90 276 69Q278 48 278 34Q278 25 278 16Q277 7 276 0H311Q341 16 359 49Q377 82 377 120Q439 137 494 183Q550 229 592 300Q633 371 652 463Q666 532 673 606Q680 679 680 758V767ZM546 700H612Q612 622 604 548Q595 474 577 412Q559 350 529 308Q507 276 484 252Q461 228 437 213L428 219Q470 254 498 296Q525 339 539 403Q553 467 553 569Q553 606 552 639Q550 672 546 700ZM198 273Q211 273 223 263Q235 253 248 253L256 254V245L228 237Q222 235 216 234Q209 233 203 233Q187 233 176 239Q166 245 166 256V263L167 267Q175 273 198 273ZM98 488Q101 474 112 456Q123 437 143 423L139 418Q111 419 94 432Q76 446 71 466Q75 474 84 480Q92 487 98 488Z\"/></svg>",
+  "pawn": "<svg class=\"piece\" viewBox=\"0 0 628 755\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M0 755V718Q0 640 24 574Q49 509 94 462Q139 415 200 395Q132 351 132 282Q132 229 165 190Q198 151 259 132Q238 124 226 107Q213 90 213 67Q213 36 240 18Q268 0 314 0Q360 0 388 18Q415 36 415 67Q415 90 402 108Q389 125 369 132Q429 151 462 190Q496 229 496 282Q496 351 428 395Q490 415 535 462Q580 509 604 574Q628 640 628 718V755ZM259 111Q246 101 246 71Q246 40 275 22Q264 22 249 36Q234 51 234 72Q234 86 242 98Q250 109 259 111ZM220 359Q207 340 200 322Q194 304 194 276Q194 207 253 170Q236 171 216 186Q196 200 182 224Q169 248 169 277Q169 305 185 328Q201 352 220 359ZM52 693H86V679Q89 594 114 542Q140 489 184 457Q123 477 88 535Q52 593 52 669Z\"/></svg>"
+};
+
 const SPONSORS = [{ name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", logo: "babesleak/laguntasuna.png", w: 600, h: 291 }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
@@ -459,25 +467,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ],
         season: "denboraldiko",
         tiers: [
-          { name: "Errege maila", price: "1.000 €", main: true, items: [
+          { name: "Errege maila", piece: "king", price: "1.000 €", main: true, items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Zarautzko taldeak zure enpresaren izena hartuko du",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Plaza bakarra" },
-          { name: "Dama maila", price: "600 €", items: [
+          { name: "Dama maila", piece: "queen", price: "600 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
             "Publizitatea sare sozialetan, bideo eta argazkietan",
             "Zure logoa webgune honetan",
             "Zure enpresaren logoa klubaren merchandisingean",
           ], note: "Gehienez hiru plaza" },
-          { name: "Zaldi maila", price: "250 €", items: [
+          { name: "Zaldi maila", piece: "knight", price: "250 €", items: [
             "Zure logoa Tautalak Series kartelean",
             "Antolatzen ditugun txapelketa guztietan zure enpresa aipatuko dugu",
           ], note: "Plaza kopuru mugagabea" },
-          { name: "Peoi maila", price: "Opariak", per: "diruaren ordez", items: [
+          { name: "Peoi maila", piece: "pawn", price: "Opariak", per: "diruaren ordez", items: [
             "Zure logoa Tautalak Series kartelean",
             "Zure produktuak edo opariak, gure zozketa eta txapelketetako sari gisa",
             "Saria ematean, zure enpresak ematen duela esango dugu",
@@ -511,25 +519,25 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         ],
         season: "por temporada",
         tiers: [
-          { name: "Nivel Rey", price: "1.000 €", main: true, items: [
+          { name: "Nivel Rey", piece: "king", price: "1.000 €", main: true, items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "El equipo de Zarautz pasará a llevar el nombre de tu empresa",
             "Publicidad en redes sociales, en vídeos y fotos",
             "El logo de tu empresa en el merchandising del club",
           ], note: "Plaza única" },
-          { name: "Nivel Dama", price: "600 €", items: [
+          { name: "Nivel Dama", piece: "queen", price: "600 €", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
             "Publicidad en redes sociales, en vídeos y fotos",
             "Tu logo en esta web",
             "El logo de tu empresa en el merchandising del club",
           ], note: "Máximo tres plazas" },
-          { name: "Nivel Caballo", price: "250 €", items: [
+          { name: "Nivel Caballo", piece: "knight", price: "250 €", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Mencionaremos tu empresa en todos los torneos que organicemos",
           ], note: "Sin límite de plazas" },
-          { name: "Nivel Peón", price: "Regalos", per: "en lugar de dinero", items: [
+          { name: "Nivel Peón", piece: "pawn", price: "Regalos", per: "en lugar de dinero", items: [
             "Tu logo en el cartel de Tautalak Series",
             "Tus productos o regalos, como premio en nuestros sorteos y torneos",
             "Al entregar el premio, diremos que lo regala tu empresa",
@@ -555,7 +563,7 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
     }[l];
     const tier = (t) => `        <article class="tier${t.main ? " main" : ""}">${t.main ? `
           <img class="tier-crest" src="${a}media/zke-armarria.png" alt="" width="281" height="349">` : ""}
-          <h3>${t.name}</h3>
+          <h3>${PIECES[t.piece] ?? ""}${t.name}</h3>
           <p class="tier-price"><b>${t.price}</b><span>${t.per ?? c.season}</span></p>
           <ul>
 ${t.items.map((i) => `            <li>${i}</li>`).join("\n")}

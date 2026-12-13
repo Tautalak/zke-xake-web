@@ -445,7 +445,9 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .tier.main { background: var(--itsaso); color: var(--zuri); border-color: var(--itsaso); }
 .tier.main > *:not(.tier-crest) { position: relative; }
 .tier-crest { position: absolute; right: -24px; top: -12px; width: 150px; height: auto; opacity: .16; pointer-events: none; }
-.tier h3 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; margin: 0 0 10px; }
+.tier h3 { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; margin: 0 0 10px; }
+.tier h3 .piece { flex: none; height: 52px; width: auto; fill: var(--itsaso); }
+.tier.main h3 .piece { fill: var(--txanda); }
 .tier-price { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 18px; color: var(--laku-soft); }
 .tier-price b { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 5vw, 64px); line-height: 1; margin: 0; color: var(--itsaso); }
 .tier.main .tier-price { color: var(--sq-light); }
