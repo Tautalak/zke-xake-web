@@ -258,14 +258,14 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Ongi Etorri Soziedadea, Zarautz. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
+        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Ongi Etorri Soziedadea. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Ongi Etorri Soziedadea, Zarautz. Inscripción a las 16:45, 5 €. Premios sorpresa.",
+        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Ongi Etorri Soziedadea. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
       },
     }[l];
