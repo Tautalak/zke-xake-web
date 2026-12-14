@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261214i"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261214j"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -34,7 +34,7 @@ const PIECES = {
   "pawn": "<svg class=\"piece\" viewBox=\"0 0 112 160\" aria-hidden=\"true\" focusable=\"false\"><path fill-rule=\"evenodd\" d=\"M63.0 36.0C65.8 36.5 77.2 38.5 80.0 39.0C80.0 40.3 80.0 45.7 80.0 47.0C78.2 47.7 70.8 50.3 69.0 51.0C69.2 53.2 69.0 58.2 70.0 64.0C71.0 69.8 72.8 79.3 75.0 86.0C77.2 92.7 81.7 101.0 83.0 104.0C83.3 104.7 82.7 105.0 84.8 108.0C86.9 111.0 92.9 119.0 95.6 122.0C98.3 125.0 100.1 125.3 101.0 126.0C101.0 127.8 101.0 135.2 101.0 137.0C100.4 137.5 98.0 139.5 97.4 140.0C98.6 140.7 103.4 143.3 104.6 144.0C104.6 146.0 104.6 154.0 104.6 156.0C104.3 156.7 103.1 159.3 102.8 160.0C87.2 160.0 24.8 160.0 9.2 160.0C8.9 159.3 7.7 156.7 7.4 156.0C7.4 154.0 7.4 146.0 7.4 144.0C8.6 143.3 13.4 140.7 14.6 140.0C14.0 139.5 11.6 137.5 11.0 137.0C11.0 135.2 11.0 127.8 11.0 126.0C11.9 125.3 13.7 125.0 16.4 122.0C19.1 119.0 25.1 111.0 27.2 108.0C29.3 105.0 28.7 104.7 29.0 104.0C30.3 101.0 34.8 92.7 37.0 86.0C39.2 79.3 41.0 69.8 42.0 64.0C43.0 58.2 42.8 53.2 43.0 51.0C41.2 50.3 33.8 47.7 32.0 47.0C32.0 45.7 32.0 40.3 32.0 39.0C34.8 38.5 46.2 36.5 49.0 36.0C51.3 36.0 60.7 36.0 63.0 36.0Z\"/><path fill-rule=\"evenodd\" d=\"M56 2a19 19 0 1 1 0 38a19 19 0 1 1 0-38Z\"/></svg>"
 };
 
-const SPONSORS = [{ name: "Zarauzko Udala", url: "https://www.zarautz.eus/" }, { name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", logo: "babesleak/laguntasuna.png", w: 600, h: 291 }];
+const SPONSORS = [{ name: "Zarauzko Udala", url: "https://www.zarautz.eus/", logo: "babesleak/zarauzko-udala.png", w: 450, h: 292 }, { name: "Osanai Cloud", url: "https://osanai.cloud/", logo: "babesleak/osanai-cloud-zuria.png", w: 900, h: 138 }, { name: "Kooperatiba Laguntasuna", logo: "babesleak/laguntasuna.png", w: 600, h: 291 }];
 const todo = (text) => `<span class="todo">[${text}]</span>`;
 
 // ---------------------------------------------------------------------------
@@ -50,7 +50,7 @@ const T = {
     nav: { index: "Hasiera", txapelketak: "Txapelketak", kluba: "Kluba", eskola: "Eskola", babesleak: "Babesleak", harremana: "Harremana" },
     footer: {
       contact: "Harremana",
-      office: "ZKE bulegoa",
+      office: "Klubaren egoitza",
       links: "Estekak",
       blog: "2014ko klubaren bloga",
       fed: "Gipuzkoako Xake Federakuntza",
@@ -69,7 +69,7 @@ const T = {
     nav: { index: "Inicio", txapelketak: "Torneos", kluba: "Club", eskola: "Escuela", babesleak: "Patrocinadores", harremana: "Contacto" },
     footer: {
       contact: "Contacto",
-      office: "Oficina del ZKE",
+      office: "Sede del club",
       links: "Enlaces",
       blog: "Blog del club de 2014",
       fed: "Federación Guipuzcoana de Ajedrez",

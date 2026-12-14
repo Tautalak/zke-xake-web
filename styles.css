@@ -556,3 +556,6 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 /* Laguntasuna's logo is an oval: keep it smaller than the wide wordmarks */
 .sponsor-card img[src$="laguntasuna.png"] { width: 52%; max-width: 240px; }
 .foot-sponsors img[src$="laguntasuna.png"] { height: 40px; }
+/* Zarauzko Udala's logo has black lettering: it sits on its own white plate */
+.sponsor-card img[src$="zarauzko-udala.png"] { width: 62%; max-width: 260px; border-radius: var(--radius); }
+.foot-sponsors img[src$="zarauzko-udala.png"] { height: 60px; border-radius: var(--radius); }
