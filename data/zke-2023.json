@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photo from the user (file name 20230218), in fotos/2023/.",
+  "published": true,
+  "slug": "zke-2023",
+  "date": "2023-02",
+  "source": "",
+  "eu": {
+    "title": "2023",
+    "intro": "Gipuzkoako ligako partida bat klubeko egoitzan, 2023ko otsailean.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2023",
+    "intro": "Una partida de la Liga Guipuzcoana en la sede del club, en febrero de 2023.",
+    "more": "Ver la foto",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2023/zke-2023-01",
+      "date": "2023-02-18",
+      "original": "",
+      "caption_eu": "Gipuzkoako ligako partida, 2023ko otsailaren 18a.",
+      "caption_es": "Partida de la Liga Guipuzcoana, 18 de febrero de 2023."
+    }
+  ]
+}
