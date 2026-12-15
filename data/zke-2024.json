@@ -1,20 +1,20 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Club photos sent over WhatsApp, year approximate, in fotos/2024/.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Club photos sent over WhatsApp, year approximate, in fotos/2024/. Last three photos from a Zarautz Guka gallery (CC BY-SA 3.0); the user dates them 2024.",
   "published": true,
   "slug": "zke-2024",
   "date": "2024",
-  "source": "",
+  "source": "https://guka.eus/zarautz/1750683506226-fran-ladron-de-guevarak-irabazi-du-zarauzko-xake-txapelketa",
   "eu": {
     "title": "2024",
     "intro": "Txapelketa aire zabalean, plazan eta arkupeetan, eta sari banaketak.",
     "more": "Argazkiak ikusi",
-    "sourceLabel": ""
+    "sourceLabel": "Argazki batzuk: Zarautz Guka (CC BY-SA 3.0)"
   },
   "es": {
     "title": "2024",
     "intro": "Torneo al aire libre, en la plaza y bajo los soportales, y entregas de premios.",
     "more": "Ver las fotos",
-    "sourceLabel": ""
+    "sourceLabel": "Algunas fotos: Zarautz Guka (CC BY-SA 3.0)"
   },
   "photos": [
     {
@@ -86,6 +86,27 @@
       "original": "",
       "caption_eu": "",
       "caption_es": ""
+    },
+    {
+      "file": "fotos/2024/zke-2024-11",
+      "date": "2024",
+      "original": "https://guka.eus/zarautz/1750683506226-fran-ladron-de-guevarak-irabazi-du-zarauzko-xake-txapelketa",
+      "caption_eu": "Txapelketa plazan. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "Torneo en la plaza. Foto: Zarautz Guka (CC BY-SA 3.0)."
+    },
+    {
+      "file": "fotos/2024/zke-2024-12",
+      "date": "2024",
+      "original": "https://guka.eus/zarautz/1750683506226-fran-ladron-de-guevarak-irabazi-du-zarauzko-xake-txapelketa",
+      "caption_eu": "Txapelketa plazan. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "Torneo en la plaza. Foto: Zarautz Guka (CC BY-SA 3.0)."
+    },
+    {
+      "file": "fotos/2024/zke-2024-13",
+      "date": "2024",
+      "original": "https://guka.eus/zarautz/1750683506226-fran-ladron-de-guevarak-irabazi-du-zarauzko-xake-txapelketa",
+      "caption_eu": "Txapelketa plazan. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "Torneo en la plaza. Foto: Zarautz Guka (CC BY-SA 3.0)."
     }
   ]
 }
