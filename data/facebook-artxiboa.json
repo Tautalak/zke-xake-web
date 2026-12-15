@@ -2,19 +2,19 @@
   "_help": "Shown as a section at the end of the Kluba page (both languages), after the photo galleries. Collected from the old Facebook page facebook.com/zkechess (posts 2013-2020). Edit and run `node build.mjs`. 'published': false hides the section. Delete, reorder or reword items freely. Videos are linked (thumbnail from YouTube), not embedded.",
   "published": false,
   "slug": "facebook-artxiboa",
-  "source": "https://www.facebook.com/zkechess/",
+  "source": "",
   "eu": {
     "title": "Facebook-eko artxiboa",
     "intro": "Klubaren Facebook orri zaharrean (zkechess) 2013 eta 2018 artean argitaratutakoaren laburpena.",
     "videosTitle": "Bideoak",
-    "sourceLabel": "Facebook orria ikusi",
+    "sourceLabel": "",
     "open": "Artxiboa ikusi"
   },
   "es": {
     "title": "Archivo de Facebook",
     "intro": "Resumen de lo publicado entre 2013 y 2018 en la antigua página de Facebook del club (zkechess).",
     "videosTitle": "Vídeos",
-    "sourceLabel": "Ver la página de Facebook",
+    "sourceLabel": "",
     "open": "Ver el archivo"
   },
   "items": [],
