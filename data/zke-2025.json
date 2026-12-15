@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photo from Zarautz Guka (CC BY-SA 3.0), year as given by the user, in fotos/2025/.",
+  "published": true,
+  "slug": "zke-2025",
+  "date": "2025",
+  "source": "https://guka.eus/zarautz/1756820124577-xake-ikastaroetarako-izen-ematea-zabalik-dago",
+  "eu": {
+    "title": "2025",
+    "intro": "Partidak klubeko egoitzan.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": "Argazkia: Zarautz Guka (CC BY-SA 3.0)"
+  },
+  "es": {
+    "title": "2025",
+    "intro": "Partidas en la sede del club.",
+    "more": "Ver la foto",
+    "sourceLabel": "Foto: Zarautz Guka (CC BY-SA 3.0)"
+  },
+  "photos": [
+    {
+      "file": "fotos/2025/zke-2025-01",
+      "date": "2025",
+      "original": "https://guka.eus/zarautz/1756820124577-xake-ikastaroetarako-izen-ematea-zabalik-dago",
+      "caption_eu": "Partidak klubeko egoitzan, 2025. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "Partidas en la sede del club, 2025. Foto: Zarautz Guka (CC BY-SA 3.0)."
+    }
+  ]
+}
