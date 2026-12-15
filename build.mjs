@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261214j"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261215a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -260,6 +260,13 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         h1: "Txapelketak",
         posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00, Ongi Etorri Soziedadea. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
         posterLink: "Kartela deskargatu (PDF, A3)",
+        aboutH: "Zer da Tautalak Series?",
+        about: [
+          "Zarautzen jokatzen den txapelketa sorta bat da, eta edonor apunta daiteke: edozein herritakoa eta edozein mailatakoa.",
+          "Txapelketa bakoitza ezberdina izango da. Egun batean alfilik gabe jokatuko dugu, beste batean piezak ausaz jarrita… Ez da beti xake klasikoa izango, beti berak irabaz ez dezaten.",
+          "Lehen hiru sailkatuek saria izango dute, baina ausazko sari asko ere banatuko ditugu.",
+          "Ez da larunbat goizeko bost orduko txapelketa tipikoa: giro lasaia, eta jokatu bitartean zerbait edan dezakezu. Helburua ondo pasatzea da.",
+        ],
       },
       es: {
         title: "Torneos · ZKE Xake Taldea",
@@ -267,6 +274,13 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         h1: "Torneos",
         posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00, Ongi Etorri Soziedadea. Inscripción a las 16:45, 5 €. Premios sorpresa.",
         posterLink: "Descargar el cartel (PDF, A3)",
+        aboutH: "¿Qué es Tautalak Series?",
+        about: [
+          "Una serie de torneos en Zarautz abierta a todo el mundo: de cualquier pueblo y de cualquier nivel.",
+          "Cada torneo será distinto. Un día jugaremos sin alfiles, otro con las piezas colocadas al azar… No todo será ajedrez clásico, para que no ganen siempre los mismos.",
+          "Habrá premios para los tres primeros, pero también muchos premios al azar.",
+          "Nada del típico torneo de cinco horas un sábado por la mañana: ambiente relajado, y puedes tomarte algo mientras juegas. El objetivo es pasarlo bien.",
+        ],
       },
     }[l];
     return {
@@ -296,6 +310,10 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         <a href="${a}kartelak/tautalak-series-1.pdf?v=2"><img src="${a}kartelak/tautalak-series-1.jpg?v=2" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=2 800w, ${a}kartelak/tautalak-series-1.jpg?v=2 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
         <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=2" download>${c.posterLink}</a></figcaption>
       </figure>
+      <div class="series-about">
+        <h2>${c.aboutH}</h2>
+${c.about.map((t) => `        <p>${t}</p>`).join("\n")}
+      </div>
     </div>
   </section>`,
     };
