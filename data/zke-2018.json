@@ -6,14 +6,14 @@
   "source": "https://www.facebook.com/zkechess/",
   "eu": {
     "title": "2018",
-    "intro": "Taldekako ligako partidak, 2018ko urtarrilean eta otsailean, eta III. Xake Festaren bideoa.",
+    "intro": "Taldekako ligako partidak, 2018ko urtarrilean eta otsailean, eta III. Xake Festaren argazkiak eta bideoa.",
     "more": "Argazkiak ikusi",
     "sourceLabel": "Klubaren Facebook orria",
     "videosTitle": "Bideoak"
   },
   "es": {
     "title": "2018",
-    "intro": "Partidas de la liga por equipos en enero y febrero de 2018 y el vídeo de la III Xake Festa.",
+    "intro": "Partidas de la liga por equipos en enero y febrero de 2018 y fotos y vídeo de la III Xake Festa.",
     "more": "Ver las fotos",
     "sourceLabel": "Página de Facebook del club",
     "videosTitle": "Vídeos"
@@ -151,6 +151,20 @@
       "original": "https://www.facebook.com/photo/?fbid=1568988179823292",
       "caption_eu": "",
       "caption_es": ""
+    },
+    {
+      "file": "fotos/2018/zke-2018-20",
+      "date": "2018",
+      "original": "",
+      "caption_eu": "III. Xake Festa, 2018. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "III Xake Festa, 2018. Foto: Zarautz Guka (CC BY-SA 3.0)."
+    },
+    {
+      "file": "fotos/2018/zke-2018-21",
+      "date": "2018",
+      "original": "",
+      "caption_eu": "III. Xake Festa, 2018. Argazkia: Zarautz Guka (CC BY-SA 3.0).",
+      "caption_es": "III Xake Festa, 2018. Foto: Zarautz Guka (CC BY-SA 3.0)."
     }
   ],
   "videos": [
