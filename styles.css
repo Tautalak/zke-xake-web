@@ -443,6 +443,11 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 .why p { margin: 0; }
 
 /* Tiers */
+.tiers-head { display: grid; gap: var(--space-6); align-items: center; }
+.shirt { margin: 0; }
+.shirt img { display: block; width: 100%; max-width: 561px; height: auto; border-radius: var(--radius); }
+.shirt figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--laku-soft); }
+@media (min-width: 900px) { .tiers-head { grid-template-columns: 1fr 1fr; } }
 .tiers { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
 .tier { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: var(--space-6); background: var(--zuri); border: var(--hairline); border-radius: var(--radius); }
 .tier.main { background: var(--itsaso); color: var(--zuri); border-color: var(--itsaso); }
