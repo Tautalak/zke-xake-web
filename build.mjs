@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261216c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261217a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -875,7 +875,7 @@ function header(lang, page, a, { other, otherHref }) {
   const o = LANGS[other];
   return `<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-sm.png" width="77" height="96" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
+    <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-md.png" width="193" height="240" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
     <nav class="lang" aria-label="${t.langLabel}">
       <span aria-current="true">${LANGS[lang].label}</span>
       <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}<span class="sr-only"> (${o.htmlLang === "es" ? "castellano" : "euskara"})</span></a>

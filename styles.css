@@ -114,9 +114,10 @@ section { padding: var(--space-section) 0; }
 /* ---------- Header ---------- */
 .masthead { position: relative; z-index: 2; background: var(--harri); padding: var(--space-4) 0 14px; }
 .masthead .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px var(--space-6); }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; text-decoration: none; letter-spacing: 0.01em; }
+.brand { position: relative; display: inline-flex; align-items: center; gap: 10px; padding-left: 92px; min-height: 34px; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; text-decoration: none; letter-spacing: 0.01em; }
 .brand small { font-family: var(--body); font-weight: 400; font-size: 15px; color: var(--laku-soft); letter-spacing: 0; }
-.mark { flex: none; width: auto; height: 34px; }
+/* The crest hangs below the header bar like a badge */
+.mark { position: absolute; left: 0; top: -10px; z-index: 3; width: auto; height: 108px; filter: drop-shadow(0 8px 14px rgba(15, 46, 51, .28)); transition: height .2s, top .2s; }
 
 nav { display: flex; flex-wrap: wrap; gap: 2px var(--space-1); font-size: 16px; }
 .main-nav { width: 100%; }
@@ -154,16 +155,23 @@ nav { display: flex; flex-wrap: wrap; gap: 2px var(--space-1); font-size: 16px; 
   .has-menu .main-nav a { padding: var(--space-3) 14px; font-size: 18px; background: var(--zuri); }
   .has-menu .main-nav a[aria-current="page"] { background: var(--itsaso); }
 }
+@media (max-width: 899px) {
+  .mark { height: 72px; top: -6px; }
+  .brand { padding-left: 62px; font-size: 22px; }
+  .masthead:has(.main-nav.open) .mark { height: 46px; top: -6px; }
+}
 @media (max-width: 380px) {
   .masthead .wrap { gap: var(--space-2); }
   .brand { font-size: 20px; gap: 6px; }
-  .mark { height: 26px; }
+  .mark { height: 54px; top: -4px; }
+  .brand { padding-left: 46px; font-size: 18px; }
   .lang > * { padding: 3px 7px; }
   .has-menu .menu-toggle { width: 40px; height: 40px; }
 }
 @media (min-width: 900px) {
   .masthead { position: sticky; top: 0; z-index: 20; background: rgba(238, 241, 238, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s, padding .2s; }
   .masthead.scrolled { border-bottom-color: var(--lerro); padding: 10px 0; }
+  .masthead.scrolled .mark { height: 72px; top: -6px; }
   .main-nav { width: auto; margin-left: auto; }
   .lang { order: 3; }
 }
@@ -567,3 +575,11 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 /* Zarauzko Udala's logo has black lettering: it sits on its own white plate */
 .sponsor-card img[src$="zarauzko-udala.png"] { width: 62%; max-width: 260px; border-radius: var(--radius); }
 .foot-sponsors img[src$="zarauzko-udala.png"] { height: 60px; border-radius: var(--radius); }
+/* Narrow desktops: make room so the language switch stays on the header row */
+@media (min-width: 900px) and (max-width: 1119px) {
+  .brand small { display: none; }
+  .brand { padding-left: 80px; font-size: 24px; }
+  .mark { height: 96px; }
+  .main-nav a { padding: 6px 8px; }
+  .masthead .wrap { column-gap: var(--space-4); }
+}
