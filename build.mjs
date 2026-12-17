@@ -366,7 +366,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak.",
+        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
         posterLink: "Kartela deskargatu (PDF, A3)",
         aboutH: "Zer da Tautalak Series?",
         about: [
@@ -380,7 +380,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa.",
+        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
         posterLink: "Descargar el cartel (PDF, A3)",
         aboutH: "¿Qué es Tautalak Series?",
         about: [
@@ -412,11 +412,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           location: { "@type": "Place", name: "Zarautz", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=3",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=4",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=3"><img src="${a}kartelak/tautalak-series-1.jpg?v=3" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=3 800w, ${a}kartelak/tautalak-series-1.jpg?v=3 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=3" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=4"><img src="${a}kartelak/tautalak-series-1.jpg?v=4" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=4 800w, ${a}kartelak/tautalak-series-1.jpg?v=4 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=4" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
@@ -548,14 +548,14 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         title: "Eskola · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake klaseak: asteartero 18:00etatik 20:00etara, Kale Nagusia 7an.",
         h1: "Eskola",
-        posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com.",
+        posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Kartela deskargatu (PDF, A4)",
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
         description: "Clases de ajedrez de Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
         h1: "Escuela",
-        posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com.",
+        posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Descargar el cartel (PDF, A4)",
       },
     }[l];
@@ -571,8 +571,8 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
   <section id="eskola" class="page-body">
     <div class="wrap">
       <figure class="poster">
-        <a href="${a}kartelak/eskola-klaseak.pdf?v=2"><img src="${a}kartelak/eskola-klaseak.jpg?v=2" srcset="${a}kartelak/eskola-klaseak-sm.jpg?v=2 800w, ${a}kartelak/eskola-klaseak.jpg?v=2 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf?v=2" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/eskola-klaseak.pdf?v=3"><img src="${a}kartelak/eskola-klaseak.jpg?v=3" srcset="${a}kartelak/eskola-klaseak-sm.jpg?v=3 800w, ${a}kartelak/eskola-klaseak.jpg?v=3 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf?v=3" download>${c.posterLink}</a></figcaption>
       </figure>
     </div>
   </section>`,
