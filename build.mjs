@@ -988,6 +988,7 @@ ${JSON.stringify(
     sport: "Chess",
     foundingDate: "1945",
     url: urlOf(lang, "index"),
+    logo: SITE + "favicon.png",
     email: EMAIL,
     telephone: "+34 634 41 42 78",
     sameAs: [INSTAGRAM.href],
