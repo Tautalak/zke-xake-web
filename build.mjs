@@ -583,14 +583,14 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         title: "Eskola · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake klaseak: asteartero 18:00etatik 20:00etara, Kale Nagusia 7an.",
         h1: "Eskola",
-        posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
+        posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00, 2027ko urtarrilaren 12tik aurrera. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Kartela deskargatu (PDF, A4)",
       },
       es: {
         title: "Escuela · ZKE Xake Taldea",
         description: "Clases de ajedrez de Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
         h1: "Escuela",
-        posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
+        posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00, a partir del 12 de enero de 2027. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Descargar el cartel (PDF, A4)",
       },
     }[l];
@@ -606,8 +606,8 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
   <section id="eskola" class="page-body">
     <div class="wrap">
       <figure class="poster">
-        <a href="${a}kartelak/eskola-klaseak.pdf?v=3"><img src="${a}kartelak/eskola-klaseak.jpg?v=3" srcset="${a}kartelak/eskola-klaseak-sm.jpg?v=3 800w, ${a}kartelak/eskola-klaseak.jpg?v=3 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf?v=3" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/eskola-klaseak.pdf?v=4"><img src="${a}kartelak/eskola-klaseak.jpg?v=4" srcset="${a}kartelak/eskola-klaseak-sm.jpg?v=4 800w, ${a}kartelak/eskola-klaseak.jpg?v=4 1588w" sizes="(min-width: 940px) 860px, 100vw" width="1588" height="2246" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/eskola-klaseak.pdf?v=4" download>${c.posterLink}</a></figcaption>
       </figure>
     </div>
   </section>`,
