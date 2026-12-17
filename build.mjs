@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 const SITE = "https://xakezarautz.eus/";
 const GA_ID = "G-HR67HDLNH2"; // Google Analytics 4 measurement ID; loaded only after cookie consent (js/consent.js)
 const BASE_PATH = "/"; // used by 404.html, which the host serves from any path
-const V = "20261217e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261217f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -1046,8 +1046,8 @@ function consentBox(lang, a = "") {
 <section id="consent" class="consent" aria-label="${c.label}" hidden>
   <p>${c.text} <a href="${a}${lang === "es" ? "es/" : ""}lege-oharra.html#cookieak">${c.policy}</a></p>
   <div class="consent-actions">
+    <button type="button" class="btn accept" data-choice="granted">${c.accept}</button>
     <button type="button" class="btn" data-choice="denied">${c.deny}</button>
-    <button type="button" class="btn" data-choice="granted">${c.accept}</button>
   </div>
 </section>`;
 }

@@ -604,6 +604,8 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .consent a { color: var(--laku); }
 .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .consent .btn { font-size: 16px; padding: var(--space-2) var(--space-4); text-align: center; cursor: pointer; }
+.consent .btn.accept { background: var(--txanda); }
+.consent .btn.accept:hover { background: var(--itsaso); color: var(--zuri); }
 .link-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .legal-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: var(--space-4) 0; }
 .legal-table th, .legal-table td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: var(--hairline); vertical-align: top; }
