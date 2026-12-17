@@ -89,10 +89,12 @@ const T = {
 // ---------------------------------------------------------------------------
 const PAGES = {
   "lege-oharra": (l) => {
-    // Aviso legal (LSSI art. 10), privacy (RGPD) and cookies. Facts still to
-    // confirm with the club are written as TODO_* and shown as "zehazteke".
-    const TODO_CIF = { eu: "zehazteke", es: "por confirmar" }[l];
-    const TODO_REG = { eu: "zehazteke", es: "por confirmar" }[l];
+    // Aviso legal (LSSI art. 10), privacy (RGPD) and cookies.
+    const NIF = "G20164901";
+    const REG = {
+      eu: "Euskadiko Kirol Erakundeen Erregistroa, CD0000517 zenbakia (1986ko ekainaren 18a)",
+      es: "Registro de Entidades Deportivas del País Vasco, número CD0000517 (18 de junio de 1986)",
+    }[l];
     const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
     const c = {
       eu: {
@@ -106,11 +108,11 @@ const PAGES = {
             "Informazio Gizartearen Zerbitzuen eta Merkataritza Elektronikoaren 34/2002 Legea (LSSI) betez, hauek dira webgune honen titularraren datuak:",
             `<ul class="legal-data">
               <li><b>Titularra:</b> Zarauzko Kirol Elkartea (ZKE), xake saila</li>
-              <li><b>IFZ:</b> ${TODO_CIF}</li>
+              <li><b>IFZ:</b> ${NIF}</li>
               <li><b>Helbidea:</b> Kale Nagusia 7, 1., 20800 Zarautz, Gipuzkoa</li>
               <li><b>Emaila:</b> ${mail}</li>
               <li><b>Telefonoa (WhatsApp):</b> 634 41 42 78</li>
-              <li><b>Erregistroa:</b> ${TODO_REG}</li>
+              <li><b>Erregistroa:</b> ${REG}</li>
             </ul>`,
             "Webgune honek klubaren jarduerak ezagutarazten ditu: txapelketak, eskola, historia eta babesleak.",
             "Testuak eta diseinua klubarenak dira. Argazki batzuk beste egile batzuenak dira, eta argazki bakoitzaren ondoan adierazten da egilea eta lizentzia (adibidez, Zarautz Guka, CC BY-SA 3.0, edo Zarauzko Udal Artxiboa). Ezin dira erabili egilearen baimenik gabe edo lizentziak uzten duena baino haratago.",
@@ -143,11 +145,11 @@ const PAGES = {
             "En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI), estos son los datos del titular de esta web:",
             `<ul class="legal-data">
               <li><b>Titular:</b> Zarautz Kirol Elkartea (ZKE), sección de ajedrez</li>
-              <li><b>NIF:</b> ${TODO_CIF}</li>
+              <li><b>NIF:</b> ${NIF}</li>
               <li><b>Domicilio:</b> Kale Nagusia 7, 1.º, 20800 Zarautz, Gipuzkoa</li>
               <li><b>Email:</b> ${mail}</li>
               <li><b>Teléfono (WhatsApp):</b> 634 41 42 78</li>
-              <li><b>Registro:</b> ${TODO_REG}</li>
+              <li><b>Registro:</b> ${REG}</li>
             </ul>`,
             "Esta web da a conocer las actividades del club: torneos, escuela, historia y patrocinadores.",
             "Los textos y el diseño son del club. Algunas fotos son de otros autores, y junto a cada una se indica el autor y la licencia (por ejemplo, Zarautz Guka, CC BY-SA 3.0, o el Archivo Municipal de Zarautz). No pueden usarse sin permiso del autor ni más allá de lo que permite su licencia.",
