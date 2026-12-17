@@ -583,3 +583,15 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
   .main-nav a { padding: 6px 8px; }
   .masthead .wrap { column-gap: var(--space-4); }
 }
+
+/* ---------- Legal page ---------- */
+.legal .wrap > * { max-width: 760px; }
+.legal-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-6); font-weight: 700; }
+.legal-sec { scroll-margin-top: calc(var(--head-h, 80px) + var(--space-4)); padding-top: var(--space-5); margin-top: var(--space-5); border-top: var(--hairline); }
+.legal-sec:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.legal-sec h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 42px); line-height: 1; margin: 0 0 var(--space-4); }
+.legal-sec p, .legal-data { line-height: 1.6; margin: 0 0 var(--space-3); }
+.legal-data { padding-left: 1.1em; }
+.legal-updated { font-size: 14px; color: var(--laku-soft); margin-top: var(--space-6); }
+.foot-legal { display: inline-flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-left: var(--space-4); }
+.foot-legal a { color: inherit; }

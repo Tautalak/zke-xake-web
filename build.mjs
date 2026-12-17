@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261217a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261217b"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -56,6 +56,7 @@ const T = {
       fed: "Gipuzkoako Xake Federakuntza",
       sponsors: "Babesleak",
       colophon: "Zarauzko Kirol Elkartea · Xake saila",
+      legal: [["lege-oharra", "Lege oharra"], ["pribatutasuna", "Pribatutasuna"], ["cookieak", "Cookieak"]],
     },
     pause: "Gelditu",
     play: "Jarraitu",
@@ -75,6 +76,7 @@ const T = {
       fed: "Federación Guipuzcoana de Ajedrez",
       sponsors: "Patrocinan",
       colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
+      legal: [["lege-oharra", "Aviso legal"], ["pribatutasuna", "Privacidad"], ["cookieak", "Cookies"]],
     },
     pause: "Pausa",
     play: "Reanudar",
@@ -86,6 +88,110 @@ const T = {
 // `a` is the asset prefix ("" for Basque, "../" for Spanish).
 // ---------------------------------------------------------------------------
 const PAGES = {
+  "lege-oharra": (l) => {
+    // Aviso legal (LSSI art. 10), privacy (RGPD) and cookies. Facts still to
+    // confirm with the club are written as TODO_* and shown as "zehazteke".
+    const TODO_CIF = { eu: "zehazteke", es: "por confirmar" }[l];
+    const TODO_REG = { eu: "zehazteke", es: "por confirmar" }[l];
+    const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+    const c = {
+      eu: {
+        title: "Lege oharra, pribatutasuna eta cookieak · ZKE Xake Taldea",
+        description: "ZKE Xake Taldearen webgunearen lege oharra, pribatutasun politika eta cookie politika.",
+        h1: "Lege oharra",
+        lead: "Lege oharra, pribatutasun politika eta cookie politika.",
+        updated: "Azken eguneraketa: 2026ko abenduaren 17a.",
+        sections: [
+          ["lege-oharra", "Lege oharra", [
+            "Informazio Gizartearen Zerbitzuen eta Merkataritza Elektronikoaren 34/2002 Legea (LSSI) betez, hauek dira webgune honen titularraren datuak:",
+            `<ul class="legal-data">
+              <li><b>Titularra:</b> Zarauzko Kirol Elkartea (ZKE), xake saila</li>
+              <li><b>IFZ:</b> ${TODO_CIF}</li>
+              <li><b>Helbidea:</b> Kale Nagusia 7, 1., 20800 Zarautz, Gipuzkoa</li>
+              <li><b>Emaila:</b> ${mail}</li>
+              <li><b>Telefonoa (WhatsApp):</b> 634 41 42 78</li>
+              <li><b>Erregistroa:</b> ${TODO_REG}</li>
+            </ul>`,
+            "Webgune honek klubaren jarduerak ezagutarazten ditu: txapelketak, eskola, historia eta babesleak.",
+            "Testuak eta diseinua klubarenak dira. Argazki batzuk beste egile batzuenak dira, eta argazki bakoitzaren ondoan adierazten da egilea eta lizentzia (adibidez, Zarautz Guka, CC BY-SA 3.0, edo Zarauzko Udal Artxiboa). Ezin dira erabili egilearen baimenik gabe edo lizentziak uzten duena baino haratago.",
+            "Webguneak beste webgune batzuetarako estekak ditu (Instagram, WhatsApp, YouTube, Gipuzkoako Xake Federakuntza…). Ez gara haien edukiaren arduradunak.",
+          ]],
+          ["pribatutasuna", "Pribatutasun politika", [
+            "<b>Arduraduna:</b> Zarauzko Kirol Elkartea, xake saila (goiko datuak). Harremanetarako: " + mail + ".",
+            "<b>Zer datu erabiltzen ditugu.</b> Klubaren jardueretako argazkiak eta bideoak, non jendea ager daitekeen, adingabeak barne; eta emailez edo WhatsAppez bidaltzen dizkiguzun datuak (izena, telefonoa, mezua). Webgune honek ez du formulariorik eta ez dizu daturik eskatzen.",
+            "<b>Zertarako.</b> Argazkiak klubaren jarduerak ezagutarazteko argitaratzen ditugu. Bidaltzen dizkiguzun datuak zure galderari erantzuteko eta, hala eskatzen baduzu, klasetan edo txapelketetan izena emateko erabiltzen ditugu.",
+            "<b>Lege oinarria.</b> Irudietarako, argazkian agertzen direnen baimena, edo adingabeen kasuan gurasoena edo legezko arduradunena. Zure mezuetarako, zuk zeuk harremana hasi izana eta zure eskaera kudeatzea.",
+            "<b>Zenbat denbora.</b> Argazkiak klubaren historiaren parte dira eta argitaratuta jarraituko dute, norbaitek kentzeko eskatzen duen arte. Mezuak behar den denboran gordetzen ditugu.",
+            "<b>Norekin partekatzen ditugu.</b> Inorekin ere ez. Webgunea hosting zerbitzu batean dago (Vercel, eta GitHub Pages), eta horiek zerbitzariaren erregistro teknikoak (IP helbidea, adibidez) jaso ditzakete, Europar Batasunetik kanpo ere, RGPDk eskatzen dituen bermeekin.",
+            "<b>Zure eskubideak.</b> Zure datuak ikusteko, zuzentzeko, ezabatzeko, aurka egiteko, mugatzeko eta eramateko eskubidea duzu. Argazki batean agertzen bazara eta kentzea nahi baduzu, idatzi " + mail + " helbidera eta kenduko dugu. Ados ez bazaude, Datuak Babesteko Espainiako Agentziari (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>) erreklamazioa egin diezaiokezu.",
+          ]],
+          ["cookieak", "Cookie politika", [
+            "Webgune honek ez du cookierik erabiltzen, ez du estatistikarik biltzen eta ez dizu jarraipenik egiten. Horregatik ez dago cookie abisurik.",
+            "Letra-tipoak eta bideoak webgunean bertan daude. Kluba ataleko bideo batzuen irudi txikiak YouTubetik kargatzen dira; bideoa ikusteko YouTubera joaten zarenean, YouTuberen politikak aplikatzen dira.",
+            "Etorkizunean estatistikak gehitzen baditugu, cookierik gabeko tresna bat erabiliko dugu eta orri hau eguneratuko dugu.",
+          ]],
+        ],
+      },
+      es: {
+        title: "Aviso legal, privacidad y cookies · ZKE Xake Taldea",
+        description: "Aviso legal, política de privacidad y política de cookies de la web de ZKE Xake Taldea.",
+        h1: "Aviso legal",
+        lead: "Aviso legal, política de privacidad y política de cookies.",
+        updated: "Última actualización: 17 de diciembre de 2026.",
+        sections: [
+          ["lege-oharra", "Aviso legal", [
+            "En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI), estos son los datos del titular de esta web:",
+            `<ul class="legal-data">
+              <li><b>Titular:</b> Zarautz Kirol Elkartea (ZKE), sección de ajedrez</li>
+              <li><b>NIF:</b> ${TODO_CIF}</li>
+              <li><b>Domicilio:</b> Kale Nagusia 7, 1.º, 20800 Zarautz, Gipuzkoa</li>
+              <li><b>Email:</b> ${mail}</li>
+              <li><b>Teléfono (WhatsApp):</b> 634 41 42 78</li>
+              <li><b>Registro:</b> ${TODO_REG}</li>
+            </ul>`,
+            "Esta web da a conocer las actividades del club: torneos, escuela, historia y patrocinadores.",
+            "Los textos y el diseño son del club. Algunas fotos son de otros autores, y junto a cada una se indica el autor y la licencia (por ejemplo, Zarautz Guka, CC BY-SA 3.0, o el Archivo Municipal de Zarautz). No pueden usarse sin permiso del autor ni más allá de lo que permite su licencia.",
+            "La web enlaza a otras webs (Instagram, WhatsApp, YouTube, Federación Guipuzcoana de Ajedrez…). No somos responsables de su contenido.",
+          ]],
+          ["pribatutasuna", "Política de privacidad", [
+            "<b>Responsable:</b> Zarautz Kirol Elkartea, sección de ajedrez (datos de arriba). Contacto: " + mail + ".",
+            "<b>Qué datos tratamos.</b> Fotos y vídeos de las actividades del club en las que pueden aparecer personas, también menores; y los datos que nos envías por email o WhatsApp (nombre, teléfono, mensaje). Esta web no tiene formularios ni te pide datos.",
+            "<b>Para qué.</b> Publicamos las fotos para dar a conocer las actividades del club. Usamos los datos que nos envías para responder a tu consulta y, si nos lo pides, para inscribirte en clases o torneos.",
+            "<b>Base legal.</b> Para las imágenes, el consentimiento de quienes aparecen o, en el caso de menores, de sus padres, madres o tutores. Para tus mensajes, que tú inicias el contacto y la gestión de tu petición.",
+            "<b>Cuánto tiempo.</b> Las fotos forman parte de la historia del club y seguirán publicadas mientras nadie pida retirarlas. Los mensajes los guardamos el tiempo necesario para atenderlos.",
+            "<b>Con quién los compartimos.</b> Con nadie. La web está alojada en un servicio de hosting (Vercel, y GitHub Pages), que puede recibir registros técnicos del servidor (como la dirección IP), también fuera de la Unión Europea, con las garantías que exige el RGPD.",
+            "<b>Tus derechos.</b> Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo y pedir su portabilidad. Si apareces en una foto y quieres que la retiremos, escribe a " + mail + " y la quitaremos. Si no estás de acuerdo con cómo lo gestionamos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>).",
+          ]],
+          ["cookieak", "Política de cookies", [
+            "Esta web no utiliza cookies, no recoge estadísticas y no hace seguimiento de quien la visita. Por eso no hay aviso de cookies.",
+            "Las fuentes y los vídeos están alojados en la propia web. Las miniaturas de algunos vídeos de la sección Club se cargan desde YouTube; cuando vas a YouTube a ver el vídeo, se aplican las políticas de YouTube.",
+            "Si en el futuro añadimos estadísticas, usaremos una herramienta sin cookies y actualizaremos esta página.",
+          ]],
+        ],
+      },
+    }[l];
+    return {
+      title: c.title,
+      description: c.description,
+      body: `  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">${c.h1}</h1>
+    </div>
+  </section>
+
+  <section class="page-body legal">
+    <div class="wrap">
+      <nav class="legal-toc" aria-label="${c.lead}">${c.sections.map(([id, h]) => `<a href="#${id}">${h}</a>`).join("")}</nav>
+${c.sections.map(([id, h, ps]) => `      <div id="${id}" class="legal-sec">
+        <h2>${h}</h2>
+${ps.map((x) => (x.trim().startsWith("<ul") ? `        ${x}` : `        <p>${x}</p>`)).join("\n")}
+      </div>`).join("\n")}
+      <p class="legal-updated">${c.updated}</p>
+    </div>
+  </section>`,
+    };
+  },
+
   index: (l, a) => {
     const c = {
       eu: {
@@ -834,6 +940,8 @@ ${vids}
 }
 
 const ORDER = ["index", "txapelketak", "kluba", "eskola", "babesleak", "harremana"];
+// Pages built and listed in the sitemap but not in the main menu.
+const EXTRA = ["lege-oharra"];
 const file = (page) => `${page}.html`;
 const urlOf = (lang, page) => SITE + LANGS[lang].dir + (page === "index" ? "" : file(page));
 
@@ -932,7 +1040,7 @@ ${SPONSORS.map((sp) => {
 }).join("\n")}
   </div>
   <div class="wrap">
-    <p class="colophon">${f.colophon}</p>
+    <p class="colophon">${f.colophon}<span class="foot-legal">${f.legal.map(([id, label]) => `<a href="${a}${lang === "es" ? "es/" : ""}lege-oharra.html#${id}">${label}</a>`).join("")}</span></p>
   </div>
 </footer>`;
 }
@@ -994,7 +1102,7 @@ ${header(lang, page, a, { other, otherHref })}
 
 <main id="main">
 ${p.body}
-${page === "babesleak" || page === "index" ? "" : ctaBand(lang)}</main>
+${page === "babesleak" || page === "index" || EXTRA.includes(page) ? "" : ctaBand(lang)}</main>
 
 ${footer(lang, a)}
 </body>
@@ -1039,7 +1147,7 @@ ${footer("eu")}
 }
 
 function sitemap() {
-  const urls = ORDER.flatMap((page) =>
+  const urls = [...ORDER, ...EXTRA].flatMap((page) =>
     ["eu", "es"].map(
       (lang) => `  <url>
     <loc>${urlOf(lang, page)}</loc>
@@ -1059,10 +1167,10 @@ ${urls.join("\n")}
 // ---------------------------------------------------------------------------
 mkdirSync("es", { recursive: true });
 for (const lang of ["eu", "es"]) {
-  for (const page of ORDER) {
+  for (const page of [...ORDER, ...EXTRA]) {
     writeFileSync(LANGS[lang].dir + file(page), render(lang, page));
   }
 }
 writeFileSync("404.html", render404());
 writeFileSync("sitemap.xml", sitemap());
-console.log(`Built ${ORDER.length * 2} pages (${GALLERIES.length} gallery section(s) on Kluba) + 404.html + sitemap.xml`);
+console.log(`Built ${(ORDER.length + EXTRA.length) * 2} pages (${GALLERIES.length} gallery section(s) on Kluba) + 404.html + sitemap.xml`);
