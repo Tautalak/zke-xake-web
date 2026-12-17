@@ -375,7 +375,7 @@ ${c.school.map(([n, when]) => `        <li><b>${n}</b><span>${when}</span></li>`
     <div class="wrap">
       <div class="row-head"><h2>${c.mosaicH}</h2><a class="more" href="kluba.html">${c.mosaicMore}</a></div>
       <div class="mosaic">
-${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i + 1}"><img src="${a}${f}${i === 0 ? "" : "-sm"}.jpg" alt="" loading="lazy" decoding="async"><span>${y}</span></a>`).join("\n")}
+${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i + 1}"><img src="${a}${f}${i === 0 ? "" : "-sm"}.jpg"${i === 0 ? ` srcset="${a}${f}-sm.jpg 800w, ${a}${f}.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw"` : ""} alt="" loading="lazy" decoding="async"><span>${y}</span></a>`).join("\n")}
       </div>
     </div>
   </section>
