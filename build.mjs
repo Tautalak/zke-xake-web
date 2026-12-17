@@ -9,8 +9,9 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://xakezarautz.eus/";
+const GA_ID = "G-HR67HDLNH2"; // Google Analytics 4 measurement ID; loaded only after cookie consent (js/consent.js)
 const BASE_PATH = "/"; // used by 404.html, which the host serves from any path
-const V = "20261217d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261217e"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -57,6 +58,14 @@ const T = {
       sponsors: "Babesleak",
       colophon: "Zarauzko Kirol Elkartea · Xake saila",
       legal: [["lege-oharra", "Lege oharra"], ["pribatutasuna", "Pribatutasuna"], ["cookieak", "Cookieak"]],
+      prefs: "Cookie hobespenak",
+    },
+    consent: {
+      label: "Cookieak",
+      text: "Google Analytics erabili nahi dugu bisitak neurtzeko eta webgunea hobetzeko. Ez dugu publizitaterik egiten. Zuk erabakitzen duzu.",
+      policy: "Cookie politika",
+      deny: "Ukatu",
+      accept: "Onartu",
     },
     pause: "Gelditu",
     play: "Jarraitu",
@@ -77,6 +86,14 @@ const T = {
       sponsors: "Patrocinan",
       colophon: "Zarautz Kirol Elkartea · Sección de ajedrez",
       legal: [["lege-oharra", "Aviso legal"], ["pribatutasuna", "Privacidad"], ["cookieak", "Cookies"]],
+      prefs: "Preferencias de cookies",
+    },
+    consent: {
+      label: "Cookies",
+      text: "Queremos usar Google Analytics para medir las visitas y mejorar la web. No hacemos publicidad. Tú decides.",
+      policy: "Política de cookies",
+      deny: "Rechazar",
+      accept: "Aceptar",
     },
     pause: "Pausa",
     play: "Reanudar",
@@ -124,13 +141,22 @@ const PAGES = {
             "<b>Zertarako.</b> Argazkiak klubaren jarduerak ezagutarazteko argitaratzen ditugu. Bidaltzen dizkiguzun datuak zure galderari erantzuteko eta, hala eskatzen baduzu, klasetan edo txapelketetan izena emateko erabiltzen ditugu.",
             "<b>Lege oinarria.</b> Irudietarako, argazkian agertzen direnen baimena, edo adingabeen kasuan gurasoena edo legezko arduradunena. Zure mezuetarako, zuk zeuk harremana hasi izana eta zure eskaera kudeatzea.",
             "<b>Zenbat denbora.</b> Argazkiak klubaren historiaren parte dira eta argitaratuta jarraituko dute, norbaitek kentzeko eskatzen duen arte. Mezuak behar den denboran gordetzen ditugu.",
-            "<b>Norekin partekatzen ditugu.</b> Inorekin ere ez. Webgunea hosting zerbitzu batean dago (Vercel, eta GitHub Pages), eta horiek zerbitzariaren erregistro teknikoak (IP helbidea, adibidez) jaso ditzakete, Europar Batasunetik kanpo ere, RGPDk eskatzen dituen bermeekin.",
+            "<b>Webgunearen estatistikak.</b> Cookieak onartzen badituzu bakarrik, Google Analytics erabiltzen dugu: zein orri ikusten diren, gutxi gorabeherako kokapena (herrialdea edo hiria), gailua, nabigatzailea eta nondik iritsi zaren. Ez dugu jakiten nor zaren. Lege oinarria zure baimena da, eta edozein unetan kendu dezakezu orri bakoitzaren beheko \"Cookie hobespenak\" estekan. Datuak 14 hilabetez gordetzen dira.",
+            "<b>Norekin partekatzen ditugu.</b> Webgunea hosting zerbitzu batean dago (Vercel, eta GitHub Pages), eta horiek zerbitzariaren erregistro teknikoak (IP helbidea, adibidez) jaso ditzakete. Estatistikak onartzen badituzu, Google Ireland Limited-ek tratatzen ditu gure izenean. Zerbitzu horiek datuak Europar Batasunetik kanpo (AEB) trata ditzakete, RGPDk eskatzen dituen bermeekin (EB-AEB Datuen Pribatutasun Esparrua eta klausula kontraktual estandarrak).",
             "<b>Zure eskubideak.</b> Zure datuak ikusteko, zuzentzeko, ezabatzeko, aurka egiteko, mugatzeko eta eramateko eskubidea duzu. Argazki batean agertzen bazara eta kentzea nahi baduzu, idatzi " + mail + " helbidera eta kenduko dugu. Ados ez bazaude, Datuak Babesteko Espainiako Agentziari (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>) erreklamazioa egin diezaiokezu.",
           ]],
           ["cookieak", "Cookie politika", [
-            "Webgune honek ez du cookierik erabiltzen, ez du estatistikarik biltzen eta ez dizu jarraipenik egiten. Horregatik ez dago cookie abisurik.",
-            "Letra-tipoak eta bideoak webgunean bertan daude. Kluba ataleko bideo batzuen irudi txikiak YouTubetik kargatzen dira; bideoa ikusteko YouTubera joaten zarenean, YouTuberen politikak aplikatzen dira.",
-            "Etorkizunean estatistikak gehitzen baditugu, cookierik gabeko tresna bat erabiliko dugu eta orri hau eguneratuko dugu.",
+            "Cookieak webguneak zure nabigatzailean gordetzen dituen fitxategi txikiak dira. Webgune honek <b>estatistika cookieak</b> bakarrik erabiltzen ditu, eta <b>zuk onartzen badituzu bakarrik</b>. Ukatzen badituzu, webgunea berdin-berdin ibiltzen da.",
+            `<table class="legal-table">
+              <thead><tr><th scope="col">Izena</th><th scope="col">Nork</th><th scope="col">Zertarako</th><th scope="col">Iraupena</th></tr></thead>
+              <tbody>
+                <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Bisitariak bereiztea, bisitak zenbatzeko</td><td>2 urte</td></tr>
+                <tr><td><code>_ga_${GA_ID.replace(/^G-/, "")}</code></td><td>Google Analytics</td><td>Saioaren egoera gordetzea</td><td>2 urte</td></tr>
+              </tbody>
+            </table>`,
+            "Zure erabakia gogoratzeko, zure nabigatzailean <code>zke-consent</code> izeneko datu bat gordetzen dugu (localStorage), 12 hilabetez. Ez da inora bidaltzen eta beharrezkoa da zure erabakia errespetatzeko.",
+            "<b>Zure erabakia aldatzeko</b>, sakatu orri bakoitzaren beheko \"Cookie hobespenak\" esteka. Nabigatzailearen ezarpenetatik ere ezaba ditzakezu cookieak.",
+            "Kluba ataleko bideo batzuen irudi txikiak YouTubetik kargatzen dira (cookierik gabe); bideoa ikusteko YouTubera joaten zarenean, YouTuberen politikak aplikatzen dira. Google Analyticsi buruzko informazio gehiago: <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com</a>.",
           ]],
         ],
       },
@@ -161,13 +187,22 @@ const PAGES = {
             "<b>Para qué.</b> Publicamos las fotos para dar a conocer las actividades del club. Usamos los datos que nos envías para responder a tu consulta y, si nos lo pides, para inscribirte en clases o torneos.",
             "<b>Base legal.</b> Para las imágenes, el consentimiento de quienes aparecen o, en el caso de menores, de sus padres, madres o tutores. Para tus mensajes, que tú inicias el contacto y la gestión de tu petición.",
             "<b>Cuánto tiempo.</b> Las fotos forman parte de la historia del club y seguirán publicadas mientras nadie pida retirarlas. Los mensajes los guardamos el tiempo necesario para atenderlos.",
-            "<b>Con quién los compartimos.</b> Con nadie. La web está alojada en un servicio de hosting (Vercel, y GitHub Pages), que puede recibir registros técnicos del servidor (como la dirección IP), también fuera de la Unión Europea, con las garantías que exige el RGPD.",
+            "<b>Estadísticas de la web.</b> Solo si aceptas las cookies, usamos Google Analytics: qué páginas se ven, ubicación aproximada (país o ciudad), dispositivo, navegador y desde dónde llegas. No sabemos quién eres. La base legal es tu consentimiento, y puedes retirarlo en cualquier momento en el enlace \"Preferencias de cookies\" al pie de cada página. Los datos se conservan 14 meses.",
+            "<b>Con quién los compartimos.</b> La web está alojada en un servicio de hosting (Vercel, y GitHub Pages), que puede recibir registros técnicos del servidor (como la dirección IP). Si aceptas las estadísticas, las trata Google Ireland Limited por cuenta nuestra. Estos servicios pueden tratar datos fuera de la Unión Europea (EE. UU.) con las garantías que exige el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).",
             "<b>Tus derechos.</b> Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo y pedir su portabilidad. Si apareces en una foto y quieres que la retiremos, escribe a " + mail + " y la quitaremos. Si no estás de acuerdo con cómo lo gestionamos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>).",
           ]],
           ["cookieak", "Política de cookies", [
-            "Esta web no utiliza cookies, no recoge estadísticas y no hace seguimiento de quien la visita. Por eso no hay aviso de cookies.",
-            "Las fuentes y los vídeos están alojados en la propia web. Las miniaturas de algunos vídeos de la sección Club se cargan desde YouTube; cuando vas a YouTube a ver el vídeo, se aplican las políticas de YouTube.",
-            "Si en el futuro añadimos estadísticas, usaremos una herramienta sin cookies y actualizaremos esta página.",
+            "Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web solo usa <b>cookies de estadística</b>, y <b>solo si las aceptas</b>. Si las rechazas, la web funciona exactamente igual.",
+            `<table class="legal-table">
+              <thead><tr><th scope="col">Nombre</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr></thead>
+              <tbody>
+                <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguir visitantes para contar las visitas</td><td>2 años</td></tr>
+                <tr><td><code>_ga_${GA_ID.replace(/^G-/, "")}</code></td><td>Google Analytics</td><td>Guardar el estado de la sesión</td><td>2 años</td></tr>
+              </tbody>
+            </table>`,
+            "Para recordar tu elección guardamos en tu navegador un dato llamado <code>zke-consent</code> (localStorage) durante 12 meses. No se envía a ningún sitio y es necesario para respetar tu decisión.",
+            "<b>Para cambiar tu decisión</b>, pulsa el enlace \"Preferencias de cookies\" al pie de cada página. También puedes borrar las cookies desde los ajustes de tu navegador.",
+            "Las miniaturas de algunos vídeos de la sección Club se cargan desde YouTube (sin cookies); cuando vas a YouTube a ver el vídeo, se aplican las políticas de YouTube. Más información sobre Google Analytics: <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">policies.google.com</a>.",
           ]],
         ],
       },
@@ -1004,6 +1039,19 @@ function ctaBand(lang) {
 `;
 }
 
+// Cookie banner (hidden until js/consent.js decides). Not modal: the page stays usable.
+function consentBox(lang, a = "") {
+  const c = T[lang].consent;
+  return `
+<section id="consent" class="consent" aria-label="${c.label}" hidden>
+  <p>${c.text} <a href="${a}${lang === "es" ? "es/" : ""}lege-oharra.html#cookieak">${c.policy}</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn" data-choice="denied">${c.deny}</button>
+    <button type="button" class="btn" data-choice="granted">${c.accept}</button>
+  </div>
+</section>`;
+}
+
 function footer(lang, a = "") {
   const f = T[lang].footer;
   return `<footer>
@@ -1035,9 +1083,9 @@ ${SPONSORS.map((sp) => {
 }).join("\n")}
   </div>
   <div class="wrap">
-    <p class="colophon">${f.colophon}<span class="foot-legal">${f.legal.map(([id, label]) => `<a href="${a}${lang === "es" ? "es/" : ""}lege-oharra.html#${id}">${label}</a>`).join("")}</span></p>
+    <p class="colophon">${f.colophon}<span class="foot-legal">${f.legal.map(([id, label]) => `<a href="${a}${lang === "es" ? "es/" : ""}lege-oharra.html#${id}">${label}</a>`).join("")}${GA_ID ? `<button type="button" class="link-btn" data-consent-open>${f.prefs}</button>` : ""}</span></p>
   </div>
-</footer>`;
+</footer>${GA_ID ? consentBox(lang, a) : ""}`;
 }
 
 function head({ lang, title, description, canonical, alternates, a, scripts = [], ld = false, noindex = false, ogImage = "media/plaza-dron.jpg" }) {
@@ -1045,7 +1093,7 @@ function head({ lang, title, description, canonical, alternates, a, scripts = []
     .map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${href}">`)
     .join("\n");
   return `<!doctype html>
-<html lang="${LANGS[lang].htmlLang}">
+<html lang="${LANGS[lang].htmlLang}"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1064,7 +1112,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-co
 <link rel="preload" href="${a}fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${a}fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}styles.css?v=${V}">
-${["js/site.js", ...scripts].map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
+${["js/site.js", ...(GA_ID ? ["js/consent.js"] : []), ...scripts].map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
 }
 
 function render(lang, page) {

@@ -596,3 +596,15 @@ dialog.lightbox.used .lb-hint { opacity: 0; }
 .legal-updated { font-size: 14px; color: var(--laku-soft); margin-top: var(--space-6); }
 .foot-legal { display: inline-flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-left: var(--space-4); }
 .foot-legal a { color: inherit; }
+
+/* Cookie consent banner (js/consent.js) */
+.consent { position: fixed; z-index: 50; right: var(--space-4); bottom: var(--space-4); width: min(380px, calc(100% - 2 * var(--space-4))); background: var(--zuri); color: var(--itsaso); border: var(--rule); border-radius: var(--radius); padding: var(--space-4) var(--space-5); box-shadow: 0 8px 24px rgb(15 46 51 / .18); }
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 var(--space-4); font-size: 15px; line-height: 1.5; }
+.consent a { color: var(--laku); }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.consent .btn { font-size: 16px; padding: var(--space-2) var(--space-4); text-align: center; cursor: pointer; }
+.link-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: var(--space-4) 0; }
+.legal-table th, .legal-table td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: var(--hairline); vertical-align: top; }
+@media (max-width: 560px) { .legal-table { display: block; overflow-x: auto; } }
