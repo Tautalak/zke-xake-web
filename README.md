@@ -28,7 +28,7 @@ data/*.json        Kluba chapters: photo galleries (liga-2013, sari-banaketa-201
 
 1. Edit text in `build.mjs` (each page has an `eu` and an `es` block; shared strings are in `T`).
 2. Run `node build.mjs`.
-3. Commit the generated files and push. GitHub Pages serves them as they are.
+3. Commit the generated files and push. Vercel deploys them as they are.
 
 ## Local preview
 
@@ -55,6 +55,6 @@ Any static host works (GitHub Pages, Vercel, Netlify). For GitHub Pages: Setting
 
 ## Notes
 
-- The site URL `https://xakezarautz.eus/` (Vercel; formerly GitHub Pages at `https://tautalak.github.io/zke-xake-web/`) is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD and `404.html`. All except `robots.txt` come from `SITE` and `BASE_PATH` in `build.mjs`: change those two constants (and `robots.txt` by hand) if the site moves to its own domain.
+- The site URL `https://xakezarautz.eus/` (Vercel; GitHub Pages was disabled on 2026-12-17) is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD and `404.html`. All except `robots.txt` come from `SITE` and `BASE_PATH` in `build.mjs`: change those two constants (and `robots.txt` by hand) if the site moves to its own domain.
 - Background videos (hero, ambience band) are attached by `js/bg-video.js` when they scroll into view and only when the visitor has not enabled reduced motion or data saver; otherwise only the poster image is shown.
 - CSS and JS are referenced with a `?v=` suffix (constant `V` in `build.mjs`) so browsers fetch the new version after a deploy. Bump it when you change `styles.css` or anything in `js/`, then rebuild.

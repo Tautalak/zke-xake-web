@@ -142,7 +142,7 @@ const PAGES = {
             "<b>Lege oinarria.</b> Irudietarako, argazkian agertzen direnen baimena, edo adingabeen kasuan gurasoena edo legezko arduradunena. Zure mezuetarako, zuk zeuk harremana hasi izana eta zure eskaera kudeatzea.",
             "<b>Zenbat denbora.</b> Argazkiak klubaren historiaren parte dira eta argitaratuta jarraituko dute, norbaitek kentzeko eskatzen duen arte. Mezuak behar den denboran gordetzen ditugu.",
             "<b>Webgunearen estatistikak.</b> Cookieak onartzen badituzu bakarrik, Google Analytics erabiltzen dugu: zein orri ikusten diren, gutxi gorabeherako kokapena (herrialdea edo hiria), gailua, nabigatzailea eta nondik iritsi zaren. Ez dugu jakiten nor zaren. Lege oinarria zure baimena da, eta edozein unetan kendu dezakezu orri bakoitzaren beheko \"Cookie hobespenak\" estekan. Datuak 14 hilabetez gordetzen dira.",
-            "<b>Norekin partekatzen ditugu.</b> Webgunea hosting zerbitzu batean dago (Vercel, eta GitHub Pages), eta horiek zerbitzariaren erregistro teknikoak (IP helbidea, adibidez) jaso ditzakete. Estatistikak onartzen badituzu, Google Ireland Limited-ek tratatzen ditu gure izenean. Zerbitzu horiek datuak Europar Batasunetik kanpo (AEB) trata ditzakete, RGPDk eskatzen dituen bermeekin (EB-AEB Datuen Pribatutasun Esparrua eta klausula kontraktual estandarrak).",
+            "<b>Norekin partekatzen ditugu.</b> Webgunea hosting zerbitzu batean dago (Vercel), eta horrek zerbitzariaren erregistro teknikoak (IP helbidea, adibidez) jaso ditzakete. Estatistikak onartzen badituzu, Google Ireland Limited-ek tratatzen ditu gure izenean. Zerbitzu horiek datuak Europar Batasunetik kanpo (AEB) trata ditzakete, RGPDk eskatzen dituen bermeekin (EB-AEB Datuen Pribatutasun Esparrua eta klausula kontraktual estandarrak).",
             "<b>Zure eskubideak.</b> Zure datuak ikusteko, zuzentzeko, ezabatzeko, aurka egiteko, mugatzeko eta eramateko eskubidea duzu. Argazki batean agertzen bazara eta kentzea nahi baduzu, idatzi " + mail + " helbidera eta kenduko dugu. Ados ez bazaude, Datuak Babesteko Espainiako Agentziari (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>) erreklamazioa egin diezaiokezu.",
           ]],
           ["cookieak", "Cookie politika", [
@@ -188,7 +188,7 @@ const PAGES = {
             "<b>Base legal.</b> Para las imágenes, el consentimiento de quienes aparecen o, en el caso de menores, de sus padres, madres o tutores. Para tus mensajes, que tú inicias el contacto y la gestión de tu petición.",
             "<b>Cuánto tiempo.</b> Las fotos forman parte de la historia del club y seguirán publicadas mientras nadie pida retirarlas. Los mensajes los guardamos el tiempo necesario para atenderlos.",
             "<b>Estadísticas de la web.</b> Solo si aceptas las cookies, usamos Google Analytics: qué páginas se ven, ubicación aproximada (país o ciudad), dispositivo, navegador y desde dónde llegas. No sabemos quién eres. La base legal es tu consentimiento, y puedes retirarlo en cualquier momento en el enlace \"Preferencias de cookies\" al pie de cada página. Los datos se conservan 14 meses.",
-            "<b>Con quién los compartimos.</b> La web está alojada en un servicio de hosting (Vercel, y GitHub Pages), que puede recibir registros técnicos del servidor (como la dirección IP). Si aceptas las estadísticas, las trata Google Ireland Limited por cuenta nuestra. Estos servicios pueden tratar datos fuera de la Unión Europea (EE. UU.) con las garantías que exige el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).",
+            "<b>Con quién los compartimos.</b> La web está alojada en un servicio de hosting (Vercel), que puede recibir registros técnicos del servidor (como la dirección IP). Si aceptas las estadísticas, las trata Google Ireland Limited por cuenta nuestra. Estos servicios pueden tratar datos fuera de la Unión Europea (EE. UU.) con las garantías que exige el RGPD (Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo).",
             "<b>Tus derechos.</b> Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo y pedir su portabilidad. Si apareces en una foto y quieres que la retiremos, escribe a " + mail + " y la quitaremos. Si no estás de acuerdo con cómo lo gestionamos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es/\" rel=\"noopener\">aepd.es</a>).",
           ]],
           ["cookieak", "Política de cookies", [
@@ -1152,7 +1152,7 @@ ${footer(lang, a)}
 `;
 }
 
-// 404: one bilingual page at the root; GitHub Pages serves it for any path,
+// 404: one bilingual page at the root; the host (Vercel) serves it for any path,
 // so every URL is absolute to the site root.
 function render404() {
   const abs = (html) => html.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:)([^"]+)"/g, `$1="${BASE_PATH}$2"`);
