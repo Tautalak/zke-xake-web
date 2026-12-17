@@ -452,6 +452,7 @@ figcaption .dl { display: inline-block; padding: 10px 0; }
 
 /* Tiers */
 .tiers-head { display: grid; gap: var(--space-6); align-items: center; }
+#babesleak .tiers-head h2 { font-size: clamp(40px, 5.9vw, 76px); line-height: .95; margin: 0; }
 .shirt { margin: 0; }
 .shirt img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .shirt figcaption { text-align: center; margin-top: var(--space-2); font-size: 14px; color: var(--laku-soft); }

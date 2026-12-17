@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const SITE = "https://tautalak.github.io/zke-xake-web/";
 const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
-const V = "20261217c"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261217d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -587,9 +587,6 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         description: "Babestu Zarautzen xakea: babesle mailak, txapelketak, eskola eta Xake Festa.",
         h1: "Babesleak",
         h2: "Enpresa bakoitzarentzat bere neurria",
-        intro: [
-          "Zarauzko xake kluba 4 modutara babestu daiteke. Peoiak guztiz beharrezkoak diren gerlari nekaezinak dira, zaldiak gertuko laukietara salto egiten dute, erregina gertuko nahiz urrutiko jokaldietan aditua da eta erregea da hilezkorra den pieza giltzarria.",
-        ],
         season: "denboraldiko",
         shirtAlt: "Klubaren kamiseta beltza, lauki zuriekin eta ZKEren armarriarekin, aurretik eta atzetik ikusita; atzean Zarautz K.E. dio.",
         shirtCap: "Klubaren kamiseta",
@@ -642,9 +639,6 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
         description: "Patrocina el ajedrez en Zarautz: niveles de patrocinio, torneos, escuela y Xake Festa.",
         h1: "Patrocinadores",
         h2: "Un nivel para cada tamaño de empresa",
-        intro: [
-          "Al club de ajedrez de Zarautz se le puede patrocinar de 4 maneras. Los peones son guerreros incansables e imprescindibles, los caballos saltan a las casillas cercanas, la dama domina tanto las jugadas cortas como las largas y el rey es la pieza clave, la que nunca cae.",
-        ],
         season: "por temporada",
         shirtAlt: "Camiseta negra del club, con rombos blancos y el escudo del ZKE, vista de frente y de espaldas; detrás pone Zarautz K.E.",
         shirtCap: "La camiseta del club",
@@ -752,7 +746,6 @@ ${c.why.map(([h, p], i) => `        <div><img src="${a}${c.whyImgs[i][0]}${c.why
       <div class="tiers-head">
         <div>
           <h2>${c.h2}</h2>
-${c.intro.map((p) => `          <p class="places-lead">${p}</p>`).join("\n")}
         </div>
         <figure class="shirt">
           <img src="${a}media/kamiseta.jpg" width="561" height="240" alt="${c.shirtAlt}" loading="lazy" decoding="async">
