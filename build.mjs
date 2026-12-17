@@ -1053,7 +1053,6 @@ function head({ lang, title, description, canonical, alternates, a, scripts = []
 <meta name="description" content="${description}">
 <link rel="icon" href="${a}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${a}apple-touch-icon.png">
-<link rel="manifest" href="${a}manifest.webmanifest">
 ${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + "\n" : ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="ZKE Xake Taldea">
 <meta property="og:title" content="${title}">
