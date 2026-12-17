@@ -401,7 +401,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
+        posterAlt: "Tautalak Series lehen edizioaren kartela, Zarautz eta inguruko jendearentzat: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
         posterLink: "Kartela deskargatu (PDF, A3)",
         aboutH: "Zer da Tautalak Series?",
         about: [
@@ -415,7 +415,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
+        posterAlt: "Cartel de la primera edición de Tautalak Series, para gente de Zarautz y alrededores: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
         posterLink: "Descargar el cartel (PDF, A3)",
         aboutH: "¿Qué es Tautalak Series?",
         about: [
@@ -447,11 +447,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           location: { "@type": "Place", name: "Zarautz", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=4",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=5",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=4"><img src="${a}kartelak/tautalak-series-1.jpg?v=4" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=4 800w, ${a}kartelak/tautalak-series-1.jpg?v=4 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=4" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=5"><img src="${a}kartelak/tautalak-series-1.jpg?v=5" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=5 800w, ${a}kartelak/tautalak-series-1.jpg?v=5 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=5" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
