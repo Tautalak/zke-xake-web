@@ -28,7 +28,7 @@ DTEND;TZID=Europe/Madrid:20270207T200000
 RRULE:FREQ=MONTHLY;BYDAY=1SU
 SUMMARY:Tautalak Series (xake txapelketa / torneo de ajedrez)
 LOCATION:Zarautz (lekua zehazteke)
-DESCRIPTION:Hileko lehen igandea. Izen-ematea 16:45ean, 5 €. Lekua zehazteke; egiaztatu: https://tautalak.github.io/zke-xake-web/txapelketak.html
-URL:https://tautalak.github.io/zke-xake-web/txapelketak.html
+DESCRIPTION:Hileko lehen igandea. Izen-ematea 16:45ean, 5 €. Lekua zehazteke; egiaztatu: https://xakezarautz.eus/txapelketak.html
+URL:https://xakezarautz.eus/txapelketak.html
 END:VEVENT
 END:VCALENDAR

@@ -8,8 +8,8 @@
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
-const SITE = "https://tautalak.github.io/zke-xake-web/";
-const BASE_PATH = "/zke-xake-web/"; // used by 404.html, which GitHub Pages serves from any path
+const SITE = "https://xakezarautz.eus/";
+const BASE_PATH = "/"; // used by 404.html, which the host serves from any path
 const V = "20261217d"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 

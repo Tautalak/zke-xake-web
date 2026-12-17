@@ -1,6 +1,6 @@
 # Handoff spec: ZKE Xake Taldea website
 
-Status: live at https://tautalak.github.io/zke-xake-web/ (Basque at `/`, Spanish at `/es/`).
+Status: live at https://xakezarautz.eus/ (Vercel; GitHub Pages copy at https://tautalak.github.io/zke-xake-web/) (Basque at `/`, Spanish at `/es/`).
 Source of truth: `build.mjs` (content + markup), `styles.css` (all styling), `js/*.js` (behaviour), `data/*.json` (Kluba chapters).
 Values below are taken from the code as of 2026-12-07. If the code and this file disagree, the code wins; update this file.
 
