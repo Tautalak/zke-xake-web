@@ -1,8 +1,8 @@
 {
   "name": "ZKE Xake Taldea",
   "short_name": "ZKE Xake",
-  "start_url": "/zke-xake-web/",
-  "scope": "/zke-xake-web/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#eef1ee",
   "theme_color": "#0f2e33",
