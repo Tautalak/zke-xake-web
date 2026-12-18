@@ -1210,11 +1210,14 @@ ${urls.join("\n")}
 
 // ---------------------------------------------------------------------------
 mkdirSync("es", { recursive: true });
+// Point links at folders, not index.html, so "/" and "/index.html" count as one page (vercel.json also 301s the latter)
+const cleanIndex = (html) => html.replace(/href="((?:\.\.\/|\/)?(?:es\/)?)index\.html(#[^"]*)?"/g, (_, dir, hash = "") => `href="${dir || "./"}${hash}"`);
+
 for (const lang of ["eu", "es"]) {
   for (const page of [...ORDER, ...EXTRA]) {
-    writeFileSync(LANGS[lang].dir + file(page), render(lang, page));
+    writeFileSync(LANGS[lang].dir + file(page), cleanIndex(render(lang, page)));
   }
 }
-writeFileSync("404.html", render404());
+writeFileSync("404.html", cleanIndex(render404()));
 writeFileSync("sitemap.xml", sitemap());
 console.log(`Built ${(ORDER.length + EXTRA.length) * 2} pages (${GALLERIES.length} gallery section(s) on Kluba) + 404.html + sitemap.xml`);
