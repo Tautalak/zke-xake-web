@@ -401,11 +401,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela, Zarautz eta inguruko jendearentzat: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
+        posterAlt: "Tautalak Series lehen edizioaren kartela, Urola Kostakoentzat bakarrik: igandea, otsailak 7, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
         posterLink: "Kartela deskargatu (PDF, A3)",
         aboutH: "Zer da Tautalak Series?",
         about: [
-          "Zarautzen jokatzen den txapelketa sorta bat da, eta edonor apunta daiteke: edozein herritakoa eta edozein mailatakoa.",
+          "Zarautzen jokatzen den txapelketa sorta bat da, eta Urola Kostako edonor apunta daiteke, edozein mailatakoa.",
           "Txapelketa bakoitza ezberdina izango da. Egun batean alfilik gabe jokatuko dugu, beste batean piezak ausaz jarrita… Ez da beti xake klasikoa izango, beti berak irabaz ez dezaten.",
           "Lehen hiru sailkatuek saria izango dute, baina ausazko sari asko ere banatuko ditugu.",
           "Ez da larunbat goizeko bost orduko txapelketa tipikoa: giro lasaia, eta jokatu bitartean zerbait edan dezakezu. Helburua ondo pasatzea da.",
@@ -415,11 +415,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series, para gente de Zarautz y alrededores: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
+        posterAlt: "Cartel de la primera edición de Tautalak Series, solo para gente de Urola Kosta: domingo 7 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
         posterLink: "Descargar el cartel (PDF, A3)",
         aboutH: "¿Qué es Tautalak Series?",
         about: [
-          "Una serie de torneos en Zarautz abierta a todo el mundo: de cualquier pueblo y de cualquier nivel.",
+          "Una serie de torneos en Zarautz abierta a cualquier persona de Urola Kosta, de cualquier nivel.",
           "Cada torneo será distinto. Un día jugaremos sin alfiles, otro con las piezas colocadas al azar… No todo será ajedrez clásico, para que no ganen siempre los mismos.",
           "Habrá premios para los tres primeros, pero también muchos premios al azar.",
           "Nada del típico torneo de cinco horas un sábado por la mañana: ambiente relajado, y puedes tomarte algo mientras juegas. El objetivo es pasarlo bien.",
@@ -447,11 +447,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           location: { "@type": "Place", name: "Zarautz", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=5",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=6",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=5"><img src="${a}kartelak/tautalak-series-1.jpg?v=5" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=5 800w, ${a}kartelak/tautalak-series-1.jpg?v=5 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=5" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=6"><img src="${a}kartelak/tautalak-series-1.jpg?v=6" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=6 800w, ${a}kartelak/tautalak-series-1.jpg?v=6 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=6" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
