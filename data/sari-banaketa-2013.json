@@ -6,13 +6,13 @@
   "source": "https://zkexake.wordpress.com/sari-banaketa-argazkiak/",
   "eu": {
     "title": "2014",
-    "intro": "2014ko gazte txapelketa klubeko egoitzan.",
+    "intro": "2014ko gazte txapelketa klubeko egoitzan, eta klubeko beste argazki bat.",
     "sourceLabel": "Jatorrizko argitalpena",
     "more": "Argazkiak ikusi"
   },
   "es": {
     "title": "2014",
-    "intro": "Torneo juvenil de 2014 en la sede del club.",
+    "intro": "Torneo juvenil de 2014 en la sede del club, y otra foto del club.",
     "sourceLabel": "Publicación original",
     "more": "Ver las fotos"
   },
@@ -308,6 +308,13 @@
       "caption_es": "",
       "file": "fotos/2013/dsc_0224",
       "original": "https://zkexake.wordpress.com/wp-content/uploads/2013/12/dsc_0224.jpg"
+    },
+    {
+      "file": "fotos/2014/zke-2014-01",
+      "date": "2014",
+      "original": "",
+      "caption_eu": "Bi jokalari eskua ematen partida hasi aurretik, klubeko egoitzan, 2014.",
+      "caption_es": "Dos jugadores se dan la mano antes de la partida, en la sede del club, 2014."
     }
   ]
 }

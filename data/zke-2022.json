@@ -1,0 +1,28 @@
+{
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photo from the user (WhatsApp), in fotos/2022/.",
+  "published": true,
+  "slug": "zke-2022",
+  "date": "2022",
+  "source": "",
+  "eu": {
+    "title": "2022",
+    "intro": "Covid garaian ere jokatzen jarraitu genuen, maskarekin.",
+    "more": "Argazkia ikusi",
+    "sourceLabel": ""
+  },
+  "es": {
+    "title": "2022",
+    "intro": "En la época del covid seguimos jugando, con mascarilla.",
+    "more": "Ver la foto",
+    "sourceLabel": ""
+  },
+  "photos": [
+    {
+      "file": "fotos/2022/zke-2022-01",
+      "date": "2022",
+      "original": "",
+      "caption_eu": "Ukondoz agurtzen partida hasi aurretik, covid garaian, klubeko egoitzan, 2022.",
+      "caption_es": "Saludo con el codo antes de la partida, en la época del covid, en la sede del club, 2022."
+    }
+  ]
+}
