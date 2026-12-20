@@ -1,22 +1,29 @@
 {
-  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photo from the user (WhatsApp), in fotos/2022/.",
+  "_help": "Shown as a collapsed chapter on the Kluba page (both languages). Edit and run `node build.mjs`. 'published': false hides it. Photos from the user (WhatsApp; 02 is a cropped phone screenshot), in fotos/2022/.",
   "published": true,
   "slug": "zke-2022",
   "date": "2022",
   "source": "",
   "eu": {
     "title": "2022",
-    "intro": "Covid garaian ere jokatzen jarraitu genuen, maskarekin.",
-    "more": "Argazkia ikusi",
+    "intro": "Gipuzkoako blitz txapeldunak! Eta covid garaian ere jokatzen jarraitu genuen, maskarekin.",
+    "more": "Argazkiak ikusi",
     "sourceLabel": ""
   },
   "es": {
     "title": "2022",
-    "intro": "En la época del covid seguimos jugando, con mascarilla.",
-    "more": "Ver la foto",
+    "intro": "¡Campeones de Gipuzkoa de blitz! Y en la época del covid seguimos jugando, con mascarilla.",
+    "more": "Ver las fotos",
     "sourceLabel": ""
   },
   "photos": [
+    {
+      "file": "fotos/2022/zke-2022-02",
+      "date": "2022",
+      "original": "",
+      "caption_eu": "Gipuzkoako blitz txapeldunak, garaikurrarekin, 2022.",
+      "caption_es": "Campeones de Gipuzkoa de blitz, con el trofeo, 2022."
+    },
     {
       "file": "fotos/2022/zke-2022-01",
       "date": "2022",
