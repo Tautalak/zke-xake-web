@@ -447,11 +447,11 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           location: { "@type": "Place", name: "Arkaitz Mendi elkarte gastronomikoa", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=10",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=11",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=10"><img src="${a}kartelak/tautalak-series-1.jpg?v=10" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=10 800w, ${a}kartelak/tautalak-series-1.jpg?v=10 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=10" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=11"><img src="${a}kartelak/tautalak-series-1.jpg?v=11" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=11 800w, ${a}kartelak/tautalak-series-1.jpg?v=11 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=11" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
