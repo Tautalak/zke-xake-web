@@ -406,7 +406,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         aboutH: "Zer da Tautalak Series?",
         about: [
           "Tautalak Series Santa Marinako Arkaitz Mendi elkarte gastronomikoan jokatuko den blitz txapelketa serie bat da. Otsailetik uda arte jokatuko da, hilabetean behin.",
-          "Gure helburua Zarautzen xakea sustatzea da, eta horretarako betiko formatu klasikotik irten gara. Honen helburua suerteak partidetan gehiago eragitea da, betiko lau jokalariek beti irabaz ez dezaten. Besteak beste, formatu hauek egongo dira: Chess960, Hand and Brain, 3check, King of the Hill eta pasapiezas.",
+          "Gure helburua Zarautzen xakea sustatzea da, eta horretarako betiko formatu klasikotik irten gara. Honen helburua suerteak partidetan gehiago eragitea da, betiko lau jokalariek beti irabaz ez dezaten. Besteak beste, formatu hauek egon daitezke: Chess960, Hand and Brain, 3check, King of the Hill eta pasapiezas.",
         ],
       },
       es: {
@@ -418,7 +418,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         aboutH: "¿Qué es Tautalak Series?",
         about: [
           "Tautalak Series es una serie de torneos de blitz que se jugará en la sociedad gastronómica Arkaitz Mendi, en Santa Marina. Se jugará de febrero a verano, una vez al mes.",
-          "Nuestro objetivo es promover el ajedrez en Zarautz, y para ello hemos salido del formato clásico de siempre. El objetivo es que la suerte influya más en las partidas, para que no ganen siempre los cuatro de siempre. Entre otros, habrá estos formatos: Chess960, Hand and Brain, 3check, King of the Hill y pasapiezas.",
+          "Nuestro objetivo es promover el ajedrez en Zarautz, y para ello hemos salido del formato clásico de siempre. El objetivo es que la suerte influya más en las partidas, para que no ganen siempre los cuatro de siempre. Entre otros, puede haber estos formatos: Chess960, Hand and Brain, 3check, King of the Hill y pasapiezas.",
         ],
       },
     }[l];
