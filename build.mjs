@@ -244,7 +244,7 @@ ${ps.map((x) => (x.trim().startsWith("<ul") ? `        ${x}` : `        <p>${x}<
         crestAlt: "Zarauzko Kirol Elkartearen armarria",
         nextH: "Hurrengoa",
         nextTag: "Hilabeteko lehen igandea",
-        nextText: "Lehen edizioa: igandea, otsailak 21, 17:00. Lekua: zehazteke. Hileroko txapelketa, ezusteko sariekin.",
+        nextText: "Lehen edizioa: igandea, otsailak 21, 17:00. Lekua: Arkaitz Mendi elkarte gastronomikoa. Hileroko txapelketa, ezusteko sariekin.",
         nextMore: "Informazio gehiago",
         nextAll: "Txapelketak",
         countdown: "Hurrengo edizioa: {d}. {n} egun falta dira.|Hurrengo edizioa: {d}. Gaur da!|Hurrengo edizioa: {d}. Bihar da!",
@@ -280,7 +280,7 @@ ${ps.map((x) => (x.trim().startsWith("<ul") ? `        ${x}` : `        <p>${x}<
         crestAlt: "Escudo de Zarautz Kirol Elkartea",
         nextH: "Próxima cita",
         nextTag: "Primer domingo de cada mes",
-        nextText: "Primera edición: domingo 21 de febrero, 17:00. Lugar: por confirmar. Torneo mensual con premios sorpresa.",
+        nextText: "Primera edición: domingo 21 de febrero, 17:00. Lugar: sociedad gastronómica Arkaitz Mendi. Torneo mensual con premios sorpresa.",
         nextMore: "Más información",
         nextAll: "Torneos",
         countdown: "Próxima edición: {d}. Faltan {n} días.|Próxima edición: {d}. ¡Es hoy!|Próxima edición: {d}. ¡Es mañana!",
@@ -401,7 +401,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko xake txapelketa Zarautzen, hilabeteko lehen igandean.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela, Urola Kostakoentzat bakarrik: igandea, otsailak 21, 17:00. Lekua: zehazteke. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
+        posterAlt: "Tautalak Series lehen edizioaren kartela, Urola Kostakoentzat bakarrik: igandea, otsailak 21, 17:00. Lekua: Arkaitz Mendi elkarte gastronomikoa. Izen-ematea 16:45ean, 5 €. Sari sorpresak. xakezarautz.eus",
         posterLink: "Kartela deskargatu (PDF, A3)",
         aboutH: "Zer da Tautalak Series?",
         about: [
@@ -415,7 +415,7 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de ajedrez en Zarautz, el primer domingo de cada mes.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series, solo para gente de Urola Kosta: domingo 21 de febrero, 17:00. Lugar: por confirmar. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
+        posterAlt: "Cartel de la primera edición de Tautalak Series, solo para gente de Urola Kosta: domingo 21 de febrero, 17:00. Lugar: sociedad gastronómica Arkaitz Mendi. Inscripción a las 16:45, 5 €. Premios sorpresa. xakezarautz.eus",
         posterLink: "Descargar el cartel (PDF, A3)",
         aboutH: "¿Qué es Tautalak Series?",
         about: [
@@ -444,14 +444,14 @@ ${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i
           startDate: "2027-02-21T17:00:00+01:00",
           eventStatus: "https://schema.org/EventScheduled",
           eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-          location: { "@type": "Place", name: "Zarautz", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
+          location: { "@type": "Place", name: "Arkaitz Mendi elkarte gastronomikoa", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=7",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=8",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=7"><img src="${a}kartelak/tautalak-series-1.jpg?v=7" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=7 800w, ${a}kartelak/tautalak-series-1.jpg?v=7 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=7" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=8"><img src="${a}kartelak/tautalak-series-1.jpg?v=8" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=8 800w, ${a}kartelak/tautalak-series-1.jpg?v=8 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=8" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
