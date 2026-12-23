@@ -23,8 +23,8 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:tautalak-series@zke-xake-taldea
 DTSTAMP:20261223T000000Z
-DTSTART;TZID=Europe/Madrid:20270221T170000
-DTEND;TZID=Europe/Madrid:20270221T200000
+DTSTART;TZID=Europe/Madrid:20270221T163000
+DTEND;TZID=Europe/Madrid:20270221T193000
 SUMMARY:Tautalak Series (xake txapelketa / torneo de ajedrez)
 LOCATION:Arkaitz Mendi elkarte gastronomikoa\, Zarautz
 DESCRIPTION:Lehen edizioa. Chess960\, 5+3 erritmoan. Izen-ematea WhatsAppez 634 414 278 zenbakira\, 5 €. Informazio gehiago: https://xakezarautz.eus/txapelketak.html
