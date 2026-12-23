@@ -152,7 +152,7 @@ Below 900px the menu collapses into a button (`max-width: 899px`). The photo-hea
 | Hero video | playing / paused | Visible "Gelditu / Jarraitu" toggle with `aria-pressed` |
 | Ambience band video | playing / paused | Click/tap on the band toggles; button only visible on keyboard focus (design choice) |
 | Mobile menu | open | Button shows ✕, `aria-expanded="true"`; Esc closes and returns focus |
-| Countdown | before 7 Feb 2027 | "Hurrengo edizioa: igandea, otsailak 7. N egun falta dira." |
+| Countdown | before 21 Feb 2027 | "Hurrengo edizioa: igandea, otsailak 21. N egun falta dira." |
 | Countdown | after first edition | Computes the next first Sunday of the month; "Gaur da!" / "Bihar da!" on the day and the day before |
 
 There are no forms, loading spinners or disabled states on the site.
