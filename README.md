@@ -14,11 +14,13 @@ build.mjs          content (both languages) + layout -> generates all HTML, 404.
 index.html …       generated Basque pages (do not edit by hand)
 es/*.html          generated Spanish pages (do not edit by hand)
 styles.css         shared styles
-js/bg-video.js     background video loader + pause button (home only)
+js/eszena.js       home hero: 3D chess scene lit by the pointer (three.js, in js/vendor/)
+js/jokoa.js        home minigame: three mate puzzles
+js/bg-video.js     background video loader + pause button (not used at the moment)
 js/lightbox.js     in-page photo viewer for gallery links (Kluba)
 fotos/             photos per year: <name>.jpg (viewer), <name>-sm.jpg (grid, 800 px), <name>-xs.jpg (previews, 320 px)
 media/             background videos (hero, Giroa) and posters
-fonts/             self-hosted Big Shoulders Display + Figtree (SIL OFL)
+fonts/             self-hosted Piazzolla (SIL OFL)
 docs/HANDOFF.md    design handoff spec (tokens, components, states, responsive, a11y)
 robots.txt, favicon.png, apple-touch-icon.png (club crest)
 data/*.json        Kluba chapters: photo galleries (liga-2013, sari-banaketa-2013, zke-2015…zke-2018, zke-2026; optional "videos": [{id, date, eu, es}] adds YouTube links; order set in GALLERIES in build.mjs) and the Facebook archive (facebook-artxiboa, unpublished)
@@ -56,5 +58,5 @@ Any static host works (GitHub Pages, Vercel, Netlify). For GitHub Pages: Setting
 ## Notes
 
 - The site URL `https://xakezarautz.eus/` (Vercel; GitHub Pages was disabled on 2026-12-17) is hardcoded in `sitemap.xml`, `robots.txt`, the `canonical`/Open Graph tags of every page, the JSON-LD and `404.html`. All except `robots.txt` come from `SITE` and `BASE_PATH` in `build.mjs`: change those two constants (and `robots.txt` by hand) if the site moves to its own domain.
-- Background videos (hero, ambience band) are attached by `js/bg-video.js` when they scroll into view and only when the visitor has not enabled reduced motion or data saver; otherwise only the poster image is shown.
+- The home hero is a 3D scene (`js/eszena.js`). With reduced motion, data saver or no WebGL, the still images `media/eszena.jpg` and `media/eszena-mugikorra.jpg` stay instead.
 - CSS and JS are referenced with a `?v=` suffix (constant `V` in `build.mjs`) so browsers fetch the new version after a deploy. Bump it when you change `styles.css` or anything in `js/`, then rebuild.

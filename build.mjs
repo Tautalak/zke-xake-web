@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 const SITE = "https://xakezarautz.eus/";
 const GA_ID = "G-HR67HDLNH2"; // Google Analytics 4 measurement ID; loaded only after cookie consent (js/consent.js)
 const BASE_PATH = "/"; // used by 404.html, which the host serves from any path
-const V = "20261217f"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
+const V = "20261226a"; // cache-busting suffix for CSS/JS: bump when styles.css or js/ change
 const SHOW_CLUB_TEXT = false; // Kluba page: club text + history timeline (removed on request)
 
 const PHONE = { href: "tel:+34634414278", text: "634 41 42 78" };
@@ -29,6 +29,7 @@ const LANGS = {
 // Optional per sponsor: url (website), logo (file in babesleak/) with w and h (pixel size).
 // Chess piece silhouettes, Staunton style, drawn for this site (inline SVG so they never render as emoji).
 const PIECES = {
+  "rook": "<svg class=\"piece\" viewBox=\"0 0 112 228\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M27 40H42V54H49V40H63V54H70V40H85V74L77 82C76 100 78 122 82 138C84 146 87 149 92 151V163L83 167C88 178 97 188 106 194V205L102 208L110 212V224L108 228H4L2 224V212L10 208L6 205V194C15 188 24 178 29 167L20 163V151C25 149 28 146 30 138C34 122 36 100 35 82L27 74Z\"/></svg>",
   "king": "<svg class=\"piece\" viewBox=\"0 0 112 228\" aria-hidden=\"true\" focusable=\"false\"><path fill-rule=\"evenodd\" d=\"M65.0 40.0C65.0 41.0 65.0 45.0 65.0 46.0C66.8 46.3 72.8 46.5 76.0 48.0C79.2 49.5 83.0 52.2 84.0 55.0C85.0 57.8 82.3 63.3 82.0 65.0C81.0 65.7 77.0 68.3 76.0 69.0C77.8 69.7 85.2 72.3 87.0 73.0C87.0 74.2 87.0 78.8 87.0 80.0C85.3 80.7 78.7 83.3 77.0 84.0C76.7 86.7 74.8 92.3 75.0 100.0C75.2 107.7 76.8 121.7 78.0 130.0C79.2 138.3 79.7 145.8 82.0 150.0C84.3 154.2 90.3 154.2 92.0 155.0C92.0 156.3 92.0 161.7 92.0 163.0C90.5 163.7 84.5 166.3 83.0 167.0C83.8 168.5 85.2 172.2 88.0 176.0C90.8 179.8 97.0 187.0 100.0 190.0C103.0 193.0 105.0 193.3 106.0 194.0C106.0 195.8 106.0 203.2 106.0 205.0C105.3 205.5 102.7 207.5 102.0 208.0C103.3 208.7 108.7 211.3 110.0 212.0C110.0 214.0 110.0 222.0 110.0 224.0C109.7 224.7 108.3 227.3 108.0 228.0C90.7 228.0 21.3 228.0 4.0 228.0C3.7 227.3 2.3 224.7 2.0 224.0C2.0 222.0 2.0 214.0 2.0 212.0C3.3 211.3 8.7 208.7 10.0 208.0C9.3 207.5 6.7 205.5 6.0 205.0C6.0 203.2 6.0 195.8 6.0 194.0C7.0 193.3 9.0 193.0 12.0 190.0C15.0 187.0 21.2 179.8 24.0 176.0C26.8 172.2 28.2 168.5 29.0 167.0C27.5 166.3 21.5 163.7 20.0 163.0C20.0 161.7 20.0 156.3 20.0 155.0C21.7 154.2 27.7 154.2 30.0 150.0C32.3 145.8 32.8 138.3 34.0 130.0C35.2 121.7 36.8 107.7 37.0 100.0C37.2 92.3 35.3 86.7 35.0 84.0C33.3 83.3 26.7 80.7 25.0 80.0C25.0 78.8 25.0 74.2 25.0 73.0C26.8 72.3 34.2 69.7 36.0 69.0C35.0 68.3 31.0 65.7 30.0 65.0C29.7 63.3 27.0 57.8 28.0 55.0C29.0 52.2 32.8 49.5 36.0 48.0C39.2 46.5 45.2 46.3 47.0 46.0C47.0 45.0 47.0 41.0 47.0 40.0C50.0 40.0 62.0 40.0 65.0 40.0Z\"/><path fill-rule=\"evenodd\" d=\"M51 4H61V15H72V26H61V47H51V26H40V15H51Z\"/></svg>",
   "queen": "<svg class=\"piece\" viewBox=\"0 0 112 210\" aria-hidden=\"true\" focusable=\"false\"><path fill-rule=\"evenodd\" d=\"M60.0 16.0C62.0 16.5 62.7 17.8 64.0 19.0C65.3 20.2 67.3 22.3 68.0 23.0C68.8 22.5 72.2 20.5 73.0 20.0C73.8 21.5 77.2 27.5 78.0 29.0C79.5 27.5 85.5 21.5 87.0 20.0C86.5 22.3 84.5 31.7 84.0 34.0C83.0 35.7 80.0 41.3 78.0 44.0C76.0 46.7 73.0 49.0 72.0 50.0C73.8 50.7 81.2 53.3 83.0 54.0C83.0 55.2 83.0 59.8 83.0 61.0C81.3 61.7 74.7 64.3 73.0 65.0C72.7 67.8 70.8 74.2 71.0 82.0C71.2 89.8 72.7 103.5 74.0 112.0C75.3 120.5 76.3 128.7 79.0 133.0C81.7 137.3 88.2 137.2 90.0 138.0C90.0 139.3 90.0 144.7 90.0 146.0C88.5 146.7 82.5 149.3 81.0 150.0C82.2 151.3 84.8 154.3 88.0 158.0C91.2 161.7 97.0 169.0 100.0 172.0C103.0 175.0 105.0 175.3 106.0 176.0C106.0 177.8 106.0 185.2 106.0 187.0C105.3 187.5 102.7 189.5 102.0 190.0C103.3 190.7 108.7 193.3 110.0 194.0C110.0 196.0 110.0 204.0 110.0 206.0C109.7 206.7 108.3 209.3 108.0 210.0C90.7 210.0 21.3 210.0 4.0 210.0C3.7 209.3 2.3 206.7 2.0 206.0C2.0 204.0 2.0 196.0 2.0 194.0C3.3 193.3 8.7 190.7 10.0 190.0C9.3 189.5 6.7 187.5 6.0 187.0C6.0 185.2 6.0 177.8 6.0 176.0C7.0 175.3 9.0 175.0 12.0 172.0C15.0 169.0 20.8 161.7 24.0 158.0C27.2 154.3 29.8 151.3 31.0 150.0C29.5 149.3 23.5 146.7 22.0 146.0C22.0 144.7 22.0 139.3 22.0 138.0C23.8 137.2 30.3 137.3 33.0 133.0C35.7 128.7 36.7 120.5 38.0 112.0C39.3 103.5 40.8 89.8 41.0 82.0C41.2 74.2 39.3 67.8 39.0 65.0C37.3 64.3 30.7 61.7 29.0 61.0C29.0 59.8 29.0 55.2 29.0 54.0C30.8 53.3 38.2 50.7 40.0 50.0C39.0 49.0 36.0 46.7 34.0 44.0C32.0 41.3 29.0 35.7 28.0 34.0C27.5 31.7 25.5 22.3 25.0 20.0C26.5 21.5 32.5 27.5 34.0 29.0C34.8 27.5 38.2 21.5 39.0 20.0C39.8 20.5 43.2 22.5 44.0 23.0C44.7 22.3 46.7 20.2 48.0 19.0C49.3 17.8 50.0 16.5 52.0 16.0C54.0 15.5 58.0 15.5 60.0 16.0Z\"/><path fill-rule=\"evenodd\" d=\"M56 0a9 9 0 1 1 0 18a9 9 0 1 1 0-18Z\"/></svg>",
   "knight": "<svg class=\"piece\" viewBox=\"0 0 112 222\" aria-hidden=\"true\" focusable=\"false\"><path fill-rule=\"evenodd\" d=\"M92 158C98 136 98 112 92 92C87 74 86 56 78 42C74 34 69 29 64 26C66 18 66 10 63 2C57 7 52 13 48 19C44 21 40 23 37 25L8 62C4 67 2 71 2 76L2 85C2 88 4 90 7 90L19 90L14 95C19 99 25 101 31 101C41 101 48 97 52 89C52 100 46 108 40 116C30 128 22 140 21 150C21 154 21 156 20 158L20 166L24 170L24 170L12 184L6 188L6 199L10 202L2 206L2 218L4 222L108 222L110 218L110 206L102 202L106 199L106 188L100 184L88 170L88 170L92 166ZM38 40c2.6 0 4.2 1.6 4.2 3.6s-1.6 3.4-4.2 3.4-4.4-1.6-4.4-3.6 1.8-3.4 4.4-3.4ZM8 77a2.4 2.4 0 1 1 0 .1Z\"/></svg>",
@@ -48,7 +49,7 @@ const T = {
     menu: "Menua",
     langLabel: "Hizkuntza",
     switchTitle: "Gaztelaniaz",
-    nav: { index: "Hasiera", txapelketak: "Txapelketak", kluba: "Kluba", eskola: "Eskola", babesleak: "Babesleak", harremana: "Harremana" },
+    nav: { index: "Hasiera", txapelketak: "Txapelketak", kluba: "Kluba", eskola: "Klaseak", babesleak: "Babesleak", harremana: "Harremana" },
     footer: {
       contact: "Harremana",
       office: "Klubaren egoitza",
@@ -76,7 +77,7 @@ const T = {
     menu: "Menú",
     langLabel: "Idioma",
     switchTitle: "Euskaraz",
-    nav: { index: "Inicio", txapelketak: "Torneos", kluba: "Club", eskola: "Escuela", babesleak: "Patrocinadores", harremana: "Contacto" },
+    nav: { index: "Inicio", txapelketak: "Torneos", kluba: "Club", eskola: "Clases", babesleak: "Patrocinadores", harremana: "Contacto" },
     footer: {
       contact: "Contacto",
       office: "Sede del club",
@@ -233,164 +234,199 @@ ${ps.map((x) => (x.trim().startsWith("<ul") ? `        ${x}` : `        <p>${x}<
     const c = {
       eu: {
         title: "ZKE Xake Taldea · Zarautz",
-        description: "Zarauzko Kirol Elkartearen xake saila, 1945etik. Klasea asteartero.",
-        credit: "2026ko ekainaren 20ko txapelketa, airetik",
-        kicker: "Zarauzko Kirol Elkartearen xake saila",
-        h1: "Xakean jokatzen dugu Zarautzen.",
-        h1sub: "1945etik hona.",
-        lead: "Zarauzko Kirol Elkartearen xake saila gara. Gipuzkoako ligan lehiatzen dugu, txapelketak antolatzen ditugu eta ikasi nahi duen edonori irakasten diogu jokatzen. Bisitatu gaitzazu eta hasieratik irakatsiko dizugu jokatzen. Jokalari guztiak dira ongi etorriak gure eskolan.",
-        cta1: "Etorri jokatzera",
-        cta2: "Eskola",
-        crestAlt: "Zarauzko Kirol Elkartearen armarria",
-        nextH: "Hurrengoa",
-        nextTag: "Hilean behin, otsailetik uda arte",
-        nextText: "Lehen edizioa: igandea, otsailak 21, 17:00. Lekua: Arkaitz Mendi elkarte gastronomikoa. Chess960, 5+3 erritmoan. Hileroko txapelketa, ezusteko sariekin.",
-        nextMore: "Informazio gehiago",
-        nextAll: "Txapelketak",
-        countdown: "Hurrengo edizioa: {d}. {n} egun falta dira.|Hurrengo edizioa: {d}. Gaur da!|Hurrengo edizioa: {d}. Bihar da!",
-        whenH: "Noiz eta non",
-        photoAlt: "Bi jokalari posizioa aztertzen 2026ko ekaineko txapelketan",
-        dt: ["Lekua", "Klasea", "Liga", "Kuota"],
-        place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Asteartea, 18:00–20:00. <a href="eskola.html">Eskola</a>`,
-        league: `Bi talde 2027ko Gipuzkoako Ligan: ZKE Zarautz A Lehen mailan eta B Bigarren mailan. Etxeko partidak lokal berean jokatzen dira.`,
-        fee: "5 € hilean",
-        note: "Lehen aldiz etortzeko ez duzu abisatu beharrik: etorri gogoz eta aurkari bat bilatuko dizugu.",
-        ambience: "Txapelketaren giroa",
-        schoolH: "Eskola",
-        school: [["Xake klaseak", "Asteartero · 18:00–20:00"]],
-        schoolMore: "Kartela ikusi",
-        mosaicH: "Klubaren bizitza",
-        mosaicMore: "Argazki guztiak",
-        mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
-        manifesto: "Zerotik irakatsiko dizugu.",
-        manifestoSub: "Etorri asteartean, 18:00etatik 20:00etara, Kale Nagusia 7an. Ondo pasatzea da helburua.",
-        wa: "Idatzi WhatsAppez",
+        description: "Zarauzko Kirol Elkartearen xake saila, 1945etik. Klaseak asteartero.",
+        h1: "Zarautzen xakean, 1945etik.",
+        lead: "Jokatzen irakasten dugu, txapelketak antolatzen ditugu eta ligan lehiatzen gara.",
+        cta1: "Klaseen ordua eta prezioa",
+        cta2: "Matea aurkitu",
+        whyH: "Zertara zatoz?",
+        ways: [
+          { h: "Ikasi", p: ["Zerotik irakatsiko dizugu."], a: "Klaseen kartela ikusi", href: "eskola.html" },
+          { h: "Txapelketan jokatu", p: ["Tautalak Series: hilean behin, otsailetik uda arte.", "Lehen edizioa Urola Kostakoentzat bakarrik da."], a: "Nola eman izena", href: "txapelketak.html#tautalak-series", next: "Lehenengoa: igandea, otsailak 21, 17:00." },
+          { h: "Ligan lehiatu", p: ["Bi talde ditugu 2027ko Gipuzkoako Ligan: A Lehen mailan eta B Bigarren mailan."], a: "Taldean sartzeko, idatzi WhatsAppez", href: "https://wa.me/34634414278" },
+        ],
+        countdown: "Hurrengoa: {d}, 17:00. {n} egun falta dira.|Hurrengoa: gaur, 17:00etan.|Hurrengoa: bihar, 17:00etan.",
+        gameH: "Zure txanda da",
+        gameBoard: "Xake-taula",
+        hint: "Pista eman",
+        nextP: "Hurrengo matea",
+        gameEnd: "Klaseen ordua eta prezioa",
+        game: {
+          start: "Zuriak zara. Sakatu pieza bat, eta gero laukia.",
+          wrong: "Hori ez da matea. Saiatu berriro.",
+          half: "Dama eman duzu! Beltzek hartu beste aukerarik ez dute.",
+          end: "Hiru mate! Hurrengoa benetako taula batean, asteartean.",
+          white: "zuria", black: "beltza",
+          pieces: { k: "erregea", q: "dama", r: "gaztelua", n: "zaldia", p: "peoia" },
+          puzzles: [
+            { what: "Mate jokaldi batean", won: "Xake mate! Peoiek itxi diote bidea beren erregeari.", hints: ["Errege beltzak ezin du aurrera egin. Eraso azken lerrotik."] },
+            { what: "Mate zaldiarekin", won: "Xake mate! Zaldiak bakarrik egiten du salto besteen gainetik.", hints: ["Zaldiak L forman egiten du salto. Bilatu xakea ematen duen laukia."] },
+            { what: "Mate bi jokalditan", won: "", hints: ["Eman dama erregearen ondoan. Zaldiak babesten du.", "Aurreko matea bera da."] },
+          ],
+        },
+        histH: "Klubaren historia",
+        histMore: "Argazki guztiak ikusi",
+        hist: [
+          ["1973", "fotos/1973/artxiboa-004777-sm.jpg", 480, 324, "Maisu bat, aurkari asko: simultanea klubean."],
+          ["1975", "fotos/1975/gipuzkoa-1975-sm.jpg", 480, 341, "Leontxo García garaile, gurean jokatutako Gipuzkoako txapelketan."],
+          ["1990", "fotos/1990/artxiboa-002357-sm.jpg", 480, 323, "Euskadiko emakumeen txapelketa."],
+          ["2026", "fotos/2026/zke-2026-3180-sm.jpg", 800, 533, "Ekaineko txapelketa, plazan."],
+        ],
+        whenH: "Klaseak, asteartero",
+        clock: "Xake-erloju bat: ezkerreko orratzek 18:00ak markatzen dituzte, eta eskuinekoek 20:00ak",
+        facts: [
+          ["Ordua", "<b>18:00–20:00</b>"],
+          ["Hasiera", "2027ko urtarrilaren 12an"],
+          ["Lekua", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`],
+          ["Prezioa", `<b>5 €</b> ${todo("hilean? berresteke")}`],
+        ],
+        manifesto: "Etorri, eta jokatu.",
+        manifestoSub: "Lehen aldiz ez duzu abisatu beharrik: aurkari bat bilatuko dizugu.",
+        wa: "Galdetu WhatsAppez",
+        ig: "Instagram ikusi",
       },
       es: {
         title: "ZKE Xake Taldea · Ajedrez en Zarautz",
-        description: "Sección de ajedrez de Zarautz Kirol Elkartea desde 1945. Clase los martes.",
-        credit: "Torneo del 20 de junio de 2026, desde el aire",
-        kicker: "Sección de ajedrez de Zarautz Kirol Elkartea",
-        h1: "Jugamos al ajedrez en Zarautz.",
-        h1sub: "Desde 1945.",
-        lead: "Somos la sección de ajedrez de Zarautz Kirol Elkartea. Competimos en la liga guipuzcoana, organizamos torneos y enseñamos a jugar a quien quiera aprender. Visítanos y te enseñamos a jugar desde el inicio. Todos los jugadores son bienvenidos en nuestra escuela.",
-        cta1: "Ven a jugar",
-        cta2: "Escuela",
-        crestAlt: "Escudo de Zarautz Kirol Elkartea",
-        nextH: "Próxima cita",
-        nextTag: "Una vez al mes, de febrero a verano",
-        nextText: "Primera edición: domingo 21 de febrero, 17:00. Lugar: sociedad gastronómica Arkaitz Mendi. Chess960, ritmo 5+3. Torneo mensual con premios sorpresa.",
-        nextMore: "Más información",
-        nextAll: "Torneos",
-        countdown: "Próxima edición: {d}. Faltan {n} días.|Próxima edición: {d}. ¡Es hoy!|Próxima edición: {d}. ¡Es mañana!",
-        whenH: "Cuándo y dónde",
-        photoAlt: "Dos jugadoras analizan la posición en el torneo de junio de 2026",
-        dt: ["Lugar", "Clase", "Liga", "Cuota"],
-        place: `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.</a>`,
-        klass: `Martes, 18:00–20:00. <a href="eskola.html">Escuela</a>`,
-        league: `Dos equipos en la Liga Guipuzcoana 2027: ZKE Zarautz A en Primera y B en Segunda. Las partidas en casa se juegan en el mismo local.`,
-        fee: "5 € al mes",
-        note: "La primera vez no hace falta avisar: pásate, trae ganas y te buscamos rival.",
-        ambience: "El ambiente del torneo",
-        schoolH: "Escuela",
-        school: [["Clases de ajedrez", "Todos los martes · 18:00–20:00"]],
-        schoolMore: "Ver el cartel",
-        mosaicH: "La vida del club",
-        mosaicMore: "Todas las fotos",
-        mosaic: [["fotos/2026/haurrak-2026-01", "2026"], ["fotos/2017-xake-festa/xake-festa-2017-02", "2017"], ["fotos/1981/artxiboa-011266", "1981"], ["fotos/2018/zke-2018-09", "2018"]],
-        manifesto: "Te enseñamos desde cero.",
-        manifestoSub: "Ven un martes, de 18:00 a 20:00, a Kale Nagusia 7. El objetivo es pasarlo bien.",
-        wa: "Escríbenos por WhatsApp",
+        description: "Sección de ajedrez de Zarautz Kirol Elkartea desde 1945. Clases los martes.",
+        h1: "Ajedrez en Zarautz desde 1945.",
+        lead: "Enseñamos a jugar, organizamos torneos y competimos en la liga.",
+        cta1: "Horario y precio de las clases",
+        cta2: "Encuentra el mate",
+        whyH: "¿A qué vienes?",
+        ways: [
+          { h: "A aprender", p: ["Te enseñamos desde cero."], a: "Ver el cartel de las clases", href: "eskola.html" },
+          { h: "A jugar torneos", p: ["Tautalak Series: una vez al mes, de febrero a verano.", "La primera edición es solo para gente de Urola Kosta."], a: "Cómo inscribirse", href: "txapelketak.html#tautalak-series", next: "El primero: domingo 21 de febrero, 17:00." },
+          { h: "A competir en la liga", p: ["Tenemos dos equipos en la Liga Guipuzcoana 2027: el A en Primera y el B en Segunda."], a: "Para entrar en el equipo, escribe por WhatsApp", href: "https://wa.me/34634414278" },
+        ],
+        countdown: "Próximo: {d}, 17:00. Faltan {n} días.|Próximo: hoy a las 17:00.|Próximo: mañana a las 17:00.",
+        gameH: "Te toca mover",
+        gameBoard: "Tablero de ajedrez",
+        hint: "Dame una pista",
+        nextP: "Siguiente mate",
+        gameEnd: "Horario y precio de las clases",
+        game: {
+          start: "Llevas las blancas. Toca una pieza y después la casilla.",
+          wrong: "Eso no es mate. Prueba otra vez.",
+          half: "¡Has entregado la dama! Las negras solo pueden capturarla.",
+          end: "¡Tres mates! El siguiente, en un tablero de verdad, el martes.",
+          white: "blanco", black: "negro",
+          pieces: { k: "rey", q: "dama", r: "torre", n: "caballo", p: "peón" },
+          puzzles: [
+            { what: "Mate en una jugada", won: "¡Jaque mate! Sus propios peones encierran al rey.", hints: ["El rey negro no puede avanzar. Atácalo por la última fila."] },
+            { what: "Mate con el caballo", won: "¡Jaque mate! Solo el caballo salta por encima de las demás piezas.", hints: ["El caballo salta en L. Busca la casilla que da jaque."] },
+            { what: "Mate en dos jugadas", won: "", hints: ["Entrega la dama junto al rey. El caballo la protege.", "Es el mismo mate de antes."] },
+          ],
+        },
+        histH: "Historia del club",
+        histMore: "Ver todas las fotos",
+        hist: [
+          ["1973", "fotos/1973/artxiboa-004777-sm.jpg", 480, 324, "Un maestro contra muchos: simultánea en el club."],
+          ["1975", "fotos/1975/gipuzkoa-1975-sm.jpg", 480, 341, "Leontxo García gana el Campeonato de Gipuzkoa, jugado en nuestra casa."],
+          ["1990", "fotos/1990/artxiboa-002357-sm.jpg", 480, 323, "Campeonato femenino de Euskadi."],
+          ["2026", "fotos/2026/zke-2026-3180-sm.jpg", 800, 533, "Torneo de junio, en la plaza."],
+        ],
+        whenH: "Clases, todos los martes",
+        clock: "Un reloj de ajedrez: la esfera izquierda marca las 18:00 y la derecha, las 20:00",
+        facts: [
+          ["Hora", "<b>18:00–20:00</b>"],
+          ["Empiezan", "El 12 de enero de 2027"],
+          ["Lugar", `<a href="${MAP}" rel="noopener">Kale Nagusia 7, 1.º</a>`],
+          ["Precio", `<b>5 €</b> ${todo("¿al mes? por confirmar")}`],
+        ],
+        manifesto: "Ven y juega.",
+        manifestoSub: "La primera vez no hace falta avisar: te buscamos rival.",
+        wa: "Pregunta por WhatsApp",
+        ig: "Ver Instagram",
       },
     }[l];
+    // One small board per way in: piece, start square, target square (column, row from the top)
+    const MINI = [["y", "pawn", 1, 3, 1, 1, ""], ["w", "knight", 1, 3, 2, 1, "zaldi"], ["b", "queen", 0, 3, 3, 0, ""]];
+    const dial = (x, h) => `<g transform="translate(${x} 150)"><circle r="92" fill="#fff" stroke="#161616" stroke-width="8"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0-78V-${i % 3 ? 70 : 60}" stroke="#161616" stroke-width="${i % 3 ? 4 : 8}" transform="rotate(${i * 30})"/>`).join("")}<path d="M0 10V-40" stroke="#161616" stroke-width="12" stroke-linecap="round" transform="rotate(${h * 30})"/><path d="M0 12V-62" stroke="#161616" stroke-width="7" stroke-linecap="round"/><circle r="9" fill="#f2d715" stroke="#161616" stroke-width="4"/></g>`;
+    const symbols = ["king", "queen", "rook", "knight", "pawn"].map((k) => {
+      const h = +PIECES[k].match(/viewBox="0 0 112 (\d+)"/)[1];
+      return `<g id="p-${k}" transform="translate(0 ${228 - h})">${PIECES[k].replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>`;
+    }).join("");
     return {
       title: c.title,
       description: c.description,
-      scripts: ["js/bg-video.js", "js/countdown.js"],
+      scripts: ["js/eszena.js", "js/jokoa.js", "js/countdown.js"],
       jsonLd: true,
       body: `  <div class="hero">
-    <!-- Source is attached by js/bg-video.js, so visitors with reduced motion or data saver only get the poster. -->
-    <video class="hero-bg bg-video" muted loop playsinline preload="none" poster="${a}media/plaza-dron.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/plaza-dron.mp4"></video>
-    <button type="button" class="hero-toggle bg-toggle" hidden aria-pressed="false" data-pause="${T[l].pause}" data-play="${T[l].play}">${T[l].pause}</button>
-    <p class="hero-credit">${c.credit}</p>
     <div class="wrap">
-      <div>
-        <p class="kicker">${c.kicker}</p>
-        <h1>${c.h1}<span>${c.h1sub}</span></h1>
-        <p class="lead">${c.lead}</p>
-        <div class="actions">
-          <a class="btn primary" href="#noiz">${c.cta1}</a>
-          <a class="btn" href="eskola.html">${c.cta2}</a>
-        </div>
+      <h1>${c.h1}</h1>
+      <p class="lead">${c.lead}</p>
+      <div class="actions">
+        <a class="btn primary" href="#noiz">${c.cta1}</a>
+        <a class="btn" href="#jokoa">${c.cta2}</a>
       </div>
-
-      <figure class="crest">
-        <img src="${a}media/zke-armarria.png" width="281" height="349" alt="${c.crestAlt}" fetchpriority="high" decoding="async">
-      </figure>
     </div>
+    <div class="eszena" data-eszena></div>
   </div>
 
-  <section id="hurrengoa">
-    <div class="wrap">
-      <div class="row-head"><h2>${c.nextH}</h2><a class="more" href="txapelketak.html">${c.nextAll}</a></div>
-      <a class="teaser" href="txapelketak.html#tautalak-series">
+  <section id="zertara">
+    <div class="wrap"><div class="row-head"><h2>${c.whyH}</h2></div></div>
+    <div class="aukerak">
+${c.ways.map((w, i) => {
+  const [tone, piece, x, y, tx, ty, cls] = MINI[i];
+  return `      <article class="aukera ${tone} ${cls}">
+        <div class="mini" aria-hidden="true"><i class="to" style="--x:${tx};--y:${ty}"></i><span class="pz" style="--x:${x};--y:${y};--tx:${tx};--ty:${ty}">${PIECES[piece]}</span></div>
         <div>
-          <span class="tag open">${c.nextTag}</span><br>
-          <b>Tautalak Series</b>
-          <p>${c.nextText}</p>
-          <p class="countdown" data-countdown="2027-02-21" data-fmt="${c.countdown}" hidden></p>
+          <h3>${w.h}</h3>
+${w.p.map((t) => `          <p>${t}</p>`).join("\n")}
+${w.next ? `          <p data-countdown="2027-02-21" data-until="2027-06-30" data-fmt="${c.countdown}">${w.next}</p>\n` : ""}          <a href="${w.href}"${/^http/.test(w.href) ? ' rel="noopener"' : ""}>${w.a}</a>
         </div>
-        <i>${c.nextMore}</i>
-      </a>
+      </article>`;
+}).join("\n")}
     </div>
   </section>
 
-  <section id="eskola-teaser">
+  <!-- Shown by js/jokoa.js; without JavaScript the section stays out of the page -->
+  <section id="jokoa" hidden>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${symbols}</defs></svg>
+    <script type="application/json" data-testuak>${JSON.stringify(c.game)}</script>
+    <div class="wrap joko-grid">
+      <div>
+        <h2>${c.gameH}</h2>
+        <p class="joko-zer"></p>
+        <p class="joko-esan" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn" data-pista>${c.hint}</button>
+          <button type="button" class="btn primary" data-hurrengoa hidden>${c.nextP}</button>
+          <a class="btn primary" href="#noiz" data-amaiera hidden>${c.gameEnd}</a>
+        </div>
+      </div>
+      <div class="taula" role="group" aria-label="${c.gameBoard}"></div>
+    </div>
+  </section>
+
+  <section id="historia">
     <div class="wrap">
-      <div class="row-head"><h2>${c.schoolH}</h2><a class="more" href="eskola.html">${c.schoolMore}</a></div>
-      <ul class="school-cards">
-${c.school.map(([n, when]) => `        <li><b>${n}</b><span>${when}</span></li>`).join("\n")}
+      <div class="row-head"><h2>${c.histH}</h2><a class="more" href="kluba.html">${c.histMore}</a></div>
+      <ul class="urteak">
+${c.hist.map(([y, src, w, h, text]) => `        <li><a href="kluba.html#zke-${y}"><img src="${a}${src}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><b>${y}</b><span>${text}</span></a></li>`).join("\n")}
       </ul>
     </div>
   </section>
 
   <section id="noiz">
-    <div class="wrap">
-      <div class="row-head"><h2>${c.whenH}</h2></div>
-      <div class="when-grid">
-        <div>
-          <dl class="facts">
-            <div><dt>${c.dt[0]}</dt><dd>${c.place}, Zarautz</dd></div>
-            <div><dt>${c.dt[2]}</dt><dd>${c.league}</dd></div>
-          </dl>
-          <p class="note" style="margin-top:16px">${c.note}</p>
-        </div>
-        <img class="when-photo" src="${a}fotos/2026/zke-2026-3180-sm.jpg" width="800" height="533" alt="${c.photoAlt}" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <section id="argazkiak">
-    <div class="wrap">
-      <div class="row-head"><h2>${c.mosaicH}</h2><a class="more" href="kluba.html">${c.mosaicMore}</a></div>
-      <div class="mosaic">
-${c.mosaic.map(([f, y], i) => `        <a href="kluba.html#zke-${y}" class="m${i + 1}"><img src="${a}${f}${i === 0 ? "" : "-sm"}.jpg"${i === 0 ? ` srcset="${a}${f}-sm.jpg 800w, ${a}${f}.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw"` : ""} alt="" loading="lazy" decoding="async"><span>${y}</span></a>`).join("\n")}
+    <div class="wrap noiz-grid">
+      <svg class="erlojua" viewBox="0 0 560 330" role="img" aria-label="${c.clock}"><path d="M120 36V14M440 36V14" stroke="#161616" stroke-width="16"/><path d="M84 12H156M404 22H476" stroke="#161616" stroke-width="20" stroke-linecap="round"/><path d="M40 36H520Q540 36 542 56L556 290Q556 310 536 310H24Q4 310 4 290L18 56Q20 36 40 36Z" fill="#f2d715" stroke="#161616" stroke-width="8"/><path d="M60 310v16M500 310v16" stroke="#161616" stroke-width="28"/>${dial(150, 18)}${dial(410, 20)}<path d="M4 272H556" stroke="#161616" stroke-width="8"/></svg>
+      <div>
+        <h2>${c.whenH}</h2>
+        <dl class="facts">
+${c.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
+        </dl>
       </div>
     </div>
   </section>
 
   <section class="manifesto">
+    ${PIECES.knight}
     <div class="wrap">
       <p class="big">${c.manifesto}</p>
       <p>${c.manifestoSub}</p>
-      <p class="manifesto-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">${c.wa}</a> <a class="btn" href="${INSTAGRAM.href}" rel="noopener">Instagram</a></p>
+      <p class="manifesto-actions"><a class="btn primary" href="https://wa.me/34634414278" rel="noopener">${c.wa}</a> <a class="btn" href="${INSTAGRAM.href}" rel="noopener">${c.ig}</a></p>
     </div>
-  </section>
-
-  <section id="giroa" class="band" aria-label="${c.ambience}">
-    <video class="bg-video" muted loop playsinline preload="none" poster="${a}media/mesas-osmo.jpg" aria-hidden="true" tabindex="-1" data-src="${a}media/mesas-fondo.mp4"></video>
-    <button type="button" class="bg-toggle band-toggle" hidden aria-pressed="false" data-pause="${T[l].pause}" data-play="${T[l].play}">${T[l].pause}</button>
   </section>`,
     };
   },
@@ -576,16 +612,16 @@ ${GALLERIES.map((g) => `      <a href="#${g.slug}">${esc(g[l].title)}</a>`).join
   eskola: (l, a) => {
     const c = {
       eu: {
-        title: "Eskola · ZKE Xake Taldea",
+        title: "Klaseak · ZKE Xake Taldea",
         description: "Zarauzko Kirol Elkartearen xake klaseak: asteartero 18:00etatik 20:00etara, Kale Nagusia 7an.",
-        h1: "Eskola",
+        h1: "Klaseak",
         posterAlt: "Xake klaseen kartela, belaunaldi ezberdinetako jokalariak plazan xakean jokatzen agertzen diren argazkiarekin: ZKE Xake Taldea, Zarautz. Asteartero, 18:00–20:00, 2027ko urtarrilaren 12tik aurrera. Non: Kale Nagusia 7, 1., Zarautz. Informazio gehiago: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Kartela deskargatu (PDF, A4)",
       },
       es: {
-        title: "Escuela · ZKE Xake Taldea",
+        title: "Clases · ZKE Xake Taldea",
         description: "Clases de ajedrez de Zarautz Kirol Elkartea: los martes de 18:00 a 20:00, en Kale Nagusia 7.",
-        h1: "Escuela",
+        h1: "Clases",
         posterAlt: "Cartel de las clases de ajedrez, con una foto de jugadores de distintas generaciones jugando en la plaza: ZKE Xake Taldea, Zarautz. Los martes, de 18:00 a 20:00, a partir del 12 de enero de 2027. Dónde: Kale Nagusia 7, 1.º, Zarautz. Más información: 634 414 278, xakezarautz@gmail.com, xakezarautz.eus.",
         posterLink: "Descargar el cartel (PDF, A4)",
       },
@@ -1010,7 +1046,7 @@ function header(lang, page, a, { other, otherHref }) {
   const o = LANGS[other];
   return `<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-md.png" width="193" height="240" alt="">ZKE Xake Taldea <small>Zarautz</small></a>
+    <a class="brand" href="index.html"><img class="mark" src="${a}media/zke-armarria-md.png" width="193" height="240" alt="">ZKE Xake Taldea</a>
     <nav class="lang" aria-label="${t.langLabel}">
       <span aria-current="true">${LANGS[lang].label}</span>
       <a href="${otherHref}" hreflang="${o.htmlLang}" lang="${o.htmlLang}" title="${t.switchTitle}">${o.label}<span class="sr-only"> (${o.htmlLang === "es" ? "castellano" : "euskara"})</span></a>
@@ -1106,9 +1142,8 @@ ${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}${alt ? alt + 
 ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${SITE}${ogImage}">
 <meta property="og:locale" content="${LANGS[lang].locale}">
 <meta name="twitter:card" content="summary_large_image">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#0f2e33">
-<link rel="preload" href="${a}fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${a}fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="#161616">
+<link rel="preload" href="${a}fonts/piazzolla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}styles.css?v=${V}">
 ${["js/site.js", ...(GA_ID ? ["js/consent.js"] : []), ...scripts].map((s) => `<script src="${a}${s}?v=${V}" defer></script>\n`).join("")}${ld ? jsonLd(lang) : ""}</head>`;
 }

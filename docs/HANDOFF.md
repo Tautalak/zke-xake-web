@@ -4,6 +4,14 @@ Status: live at https://xakezarautz.eus/ (Vercel; GitHub Pages disabled) (Basque
 Source of truth: `build.mjs` (content + markup), `styles.css` (all styling), `js/*.js` (behaviour), `data/*.json` (Kluba chapters).
 Values below are taken from the code as of 2026-12-07. If the code and this file disagree, the code wins; update this file.
 
+## Update 2026-12-26 (takes precedence over the sections below)
+
+- **Colour:** only `--beltza` #161616, `--horia` #f2d715 and `--zuria` #ffffff. No tints. Yellow is a surface, or text on black; never text on white (contrast 1.4:1).
+- **Type:** Piazzolla (variable, self-hosted) for everything.
+- **Home:** hero with one 3D scene that answers to the pointer (`js/eszena.js`), "Zertara zatoz?" with three ways in, minigame (`js/jokoa.js`), four photos of the club's history, class times and price, closing band. The background videos are no longer used.
+- **Copy:** one idea once; a link says what it opens. The town's name appears once on the home page body.
+- **Pending:** the period of the 5 € class fee (`todo()` in `build.mjs`); posters in `kartelak/` still use the old colours and typeface.
+
 ## Overview
 
 Website for the chess section of Zarautz Kirol Elkartea (founded 1945). Audiences, in order:

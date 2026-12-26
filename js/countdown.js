@@ -1,5 +1,5 @@
 // Next Tautalak Series edition: the first Sunday of each month, from the first edition on.
-// The static text in the page stays as the fallback; this only adds the countdown line.
+// The static text in the page stays as the fallback; this only replaces that line with the countdown.
 const el = document.querySelector("[data-countdown]");
 if (el) {
   const first = new Date(el.dataset.countdown + "T00:00:00");
@@ -15,6 +15,8 @@ if (el) {
     next = firstSunday(today.getFullYear(), today.getMonth());
     if (next < today) next = firstSunday(today.getFullYear(), today.getMonth() + 1);
   }
+  // The series ends in summer (data-until): after that, say nothing rather than guess
+  const over = el.dataset.until && next > new Date(el.dataset.until + "T00:00:00");
   const days = Math.round((next - today) / 864e5);
   const lang = document.documentElement.lang;
   // Spelled out by hand: not every browser ships Basque date names.
@@ -29,5 +31,5 @@ if (el) {
     : `${N.d[next.getDay()]} ${next.getDate()} de ${N.m[next.getMonth()]}`;
   const [many, todayTxt, tomorrow] = el.dataset.fmt.split("|");
   el.textContent = (days === 0 ? todayTxt : days === 1 ? tomorrow : many).replace("{d}", date).replace("{n}", days);
-  el.hidden = false;
+  el.hidden = Boolean(over);
 }
