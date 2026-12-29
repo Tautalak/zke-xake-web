@@ -437,7 +437,7 @@ ${c.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).joi
         title: "Txapelketak · ZKE Xake Taldea",
         description: "Tautalak Series: hileroko blitz txapelketa Zarautzen, Arkaitz Mendi elkartean, otsailetik uda arte.",
         h1: "Txapelketak",
-        posterAlt: "Tautalak Series lehen edizioaren kartela, Urola Kostakoentzat bakarrik, Chess960, 5+3 erritmoan: igandea, otsailak 21, 17:00. Lekua: Arkaitz Mendi elkarte gastronomikoa. Izen-ematea WhatsAppez 634 414 278 zenbakira, 5 €. Sari sorpresak. xakezarautz.eus",
+        posterAlt: "Tautalak Series lehen edizioaren kartela, Urola Kostakoentzat bakarrik, Chess960, 5+3 erritmoan: igandea, otsailak 21, 17:00. Lekua: Arkaitz Mendi elkarte gastronomikoa. Izen-ematea WhatsAppez 634 414 278 zenbakira, 5 €. Sari sorpresak, Gracie Barra Zarautzen eskutik. xakezarautz.eus",
         posterLink: "Kartela deskargatu (PDF, A3)",
         aboutH: "Zer da Tautalak Series?",
         about: [
@@ -449,7 +449,7 @@ ${c.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).joi
         title: "Torneos · ZKE Xake Taldea",
         description: "Tautalak Series: torneo mensual de blitz en Zarautz, en la sociedad Arkaitz Mendi, de febrero a verano.",
         h1: "Torneos",
-        posterAlt: "Cartel de la primera edición de Tautalak Series, solo para gente de Urola Kosta, Chess960, ritmo 5+3: domingo 21 de febrero, 17:00. Lugar: sociedad gastronómica Arkaitz Mendi. Inscripción por WhatsApp al 634 414 278, 5 €. Premios sorpresa. xakezarautz.eus",
+        posterAlt: "Cartel de la primera edición de Tautalak Series, solo para gente de Urola Kosta, Chess960, ritmo 5+3: domingo 21 de febrero, 17:00. Lugar: sociedad gastronómica Arkaitz Mendi. Inscripción por WhatsApp al 634 414 278, 5 €. Premios sorpresa, de la mano de Gracie Barra Zarautz. xakezarautz.eus",
         posterLink: "Descargar el cartel (PDF, A3)",
         aboutH: "¿Qué es Tautalak Series?",
         about: [
@@ -479,11 +479,11 @@ ${c.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).joi
           location: { "@type": "Place", name: "Arkaitz Mendi elkarte gastronomikoa", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=16",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=17",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=16"><img src="${a}kartelak/tautalak-series-1.jpg?v=16" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=16 800w, ${a}kartelak/tautalak-series-1.jpg?v=16 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=16" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=17"><img src="${a}kartelak/tautalak-series-1.jpg?v=17" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=17 800w, ${a}kartelak/tautalak-series-1.jpg?v=17 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=17" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
