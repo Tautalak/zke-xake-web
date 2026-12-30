@@ -51,6 +51,8 @@ xake/
 │       └── 2026/zke-2026-3180{,-sm,-xs}.jpg
 ├── dist/                       SORTUA (node build.mjs). Ez ukitu eskuz
 ├── build.mjs
+├── vercel.json
+├── .gitignore
 └── berrikuntza.md
 ```
 
@@ -65,6 +67,8 @@ Araua: **`src/`-en guk aldatzen duguna dago; `dist/` sortu egiten da, eta ez da 
 | Bidea | Zer da | Zertarako |
 |---|---|---|
 | `build.mjs` | Sortzailea (Node script-a) | `node build.mjs`: `dist/` hustu, aktiboak kopiatu, CSS-a elkartu, orriak bi hizkuntzatan sortu, sitemap.xml eta robots.txt idatzi, eta itzultzeko falta dena erakutsi. Orri-zerrenda (`ORRIAK`) eta CSS-aren ordena (`CSS`) hemen daude |
+| `vercel.json` | Vercel-en konfigurazioa | Vercel-ek `node build.mjs` exekutatu eta `dist/` argitaratzen du. `/index.html` → `/` eta `/es/index.html` → `/es/` birbideraketak |
+| `.gitignore` | Git-ek ez gordetzekoak | `dist/`, `node_modules/`, `.DS_Store` |
 | `berrikuntza.md` | Dokumentu hau | Proiektuaren egitura eta aldaketen erregistroa |
 | `dist/` | Emaitza (sortua) | Argitaratzen dena. Build bakoitzean hutsetik sortzen da |
 
@@ -141,6 +145,7 @@ Berriena goian.
 
 | Data | Aldaketa |
 |---|---|
+| 2026-12-30 | **GitHub-era igo da** (`Tautalak/zke-xake-web`, `dev` adarra, `368ca35` commita): aurreko webgunearen fitxategi guztiak `dev`-etik kendu eta proiektu hau sartu da. `main` ez da ukitu. `vercel.json` (build komandoa eta `dist/`) eta `.gitignore` gehitu dira. |
 | 2026-12-30 | Hasieratik **3D taula kendu da**: bere lekuan lauki beltza (mugikorrean, testuaren azpian; mahaigainean, atzealde beltz hutsa). Ezabatuta: `js/eszena.js`, `js/vendor/` (three.js, 655 KB) eta `irudiak/eszena-mugikorra.jpg`. Itxiera bandako ("Etorri, eta jokatu.") **zaldi handia kendu da**. `eszena.jpg` partekatzeko irudi gisa geratzen da oraingoz (ikus 3. atala). |
 | 2026-12-30 | **Lehen bi orriak**, aurreko webguneko hasieratik abiatuta, euskaraz eta gaztelaniaz: hasiera eta lege oharra. Egitura berria: `orriak/`, `osagaiak/` (head, goiburua, oina, cookie oharra, piezak), `datuak/` (konstanteak, hizkuntzak), CSS-a bost fitxategitan. `build.mjs` berria: CSS-a elkartu, bertsio automatikoa (edukiaren hash-a), sitemap.xml eta robots.txt, itzulpen falten zerrenda. Aurrekoarekiko aldaketak: menurik ez; existitzen ez diren orrietarako estekak testu nabarmendu bihurtuta; historiako argazkiek egilea dute ondoan; argazkiek eta armarriak `srcset` dute; cookie oharreko bi botoiak berdinak; GA hasieratik; babeslerik ez; prezioa "5 €"; goiburua ez da finkoa (menurik ez dagoenez, ez da behar). Mahaigainean (1440 px), 390 px-tan eta 320 px-tan probatuta. |
 | 2026-12-29 | `build.mjs` sortu da: `dist/` hustu eta `src/` kopiatzen du. Node v26.15.1 (LTS) instalatu da, eta build-a probatu da: `dist/css/` sortzen du. |
