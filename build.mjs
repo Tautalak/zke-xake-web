@@ -479,11 +479,11 @@ ${c.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).joi
           location: { "@type": "Place", name: "Arkaitz Mendi elkarte gastronomikoa", address: { "@type": "PostalAddress", addressLocality: "Zarautz", addressRegion: "Gipuzkoa", addressCountry: "ES" } },
           offers: { "@type": "Offer", price: "5", priceCurrency: "EUR" },
           organizer: { "@type": "SportsOrganization", name: "ZKE Xake Taldea", url: SITE },
-          image: SITE + "kartelak/tautalak-series-1.jpg?v=17",
+          image: SITE + "kartelak/tautalak-series-1.jpg?v=18",
         })}</script>
       <figure class="poster" id="tautalak-series">
-        <a href="${a}kartelak/tautalak-series-1.pdf?v=17"><img src="${a}kartelak/tautalak-series-1.jpg?v=17" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=17 800w, ${a}kartelak/tautalak-series-1.jpg?v=17 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
-        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=17" download>${c.posterLink}</a></figcaption>
+        <a href="${a}kartelak/tautalak-series-1.pdf?v=18"><img src="${a}kartelak/tautalak-series-1.jpg?v=18" srcset="${a}kartelak/tautalak-series-1-sm.jpg?v=18 800w, ${a}kartelak/tautalak-series-1.jpg?v=18 1600w" sizes="(min-width: 940px) 860px, 100vw" width="1600" height="2263" alt="${c.posterAlt}" fetchpriority="high" decoding="async"></a>
+        <figcaption><a class="dl" href="${a}kartelak/tautalak-series-1.pdf?v=18" download>${c.posterLink}</a></figcaption>
       </figure>
       <div class="series-about">
         <h2>${c.aboutH}</h2>
