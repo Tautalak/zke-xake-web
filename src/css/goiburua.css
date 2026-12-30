@@ -1,0 +1,22 @@
+/* ---------- Goiburua: armarria + izena ezkerrean, hizkuntza eskuinean ---------- */
+.masthead { position: relative; z-index: 2; background: var(--zuria); padding: var(--space-4) 0 14px; }
+.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px var(--space-6); }
+.brand { position: relative; display: inline-flex; align-items: center; padding-left: 92px; min-height: 34px; white-space: nowrap; font-weight: 800; font-size: 22px; line-height: 1; text-decoration: none; }
+/* Armarria goiburuaren azpitik zintzilik, txapa bat bezala */
+.mark { position: absolute; left: 0; top: -10px; z-index: 3; width: auto; height: 108px; filter: drop-shadow(0 8px 14px rgba(22, 22, 22, .28)); }
+
+.lang { display: flex; font-size: 14px; font-weight: 700; border: var(--rule); border-radius: var(--radius); overflow: hidden; }
+.lang > * { padding: 3px 9px; text-decoration: none; line-height: 1.4; }
+.lang [aria-current] { background: var(--beltza); color: var(--zuria); }
+.lang a:hover { background: var(--horia); color: var(--beltza); }
+
+@media (max-width: 899px) {
+  .mark { height: 72px; top: -6px; }
+  .brand { padding-left: 62px; font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .masthead .wrap { gap: var(--space-2); }
+  .mark { height: 46px; top: -4px; }
+  .brand { padding-left: 38px; font-size: 15px; }
+  .lang > * { padding: 3px 5px; }
+}

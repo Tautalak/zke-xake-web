@@ -1,0 +1,19 @@
+/* =====================================================================
+   Lege oharra: izenburu banda + irakurtzeko zutabe bat
+   ===================================================================== */
+.page-head { padding: clamp(40px, 6vw, 72px) 0 0; }
+.page-head::after { content: ""; display: block; height: 24px; margin-top: clamp(32px, 5vw, 56px); background: var(--checker); }
+.page-title { font-weight: 900; font-size: clamp(44px, 7.5vw, 98px); line-height: 1; margin: 0; overflow-wrap: anywhere; hyphens: auto; }
+.page-head + .page-body { padding-top: clamp(36px, 5vw, 56px); }
+
+.legal .wrap > * { max-width: 760px; }
+.legal-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-6); font-weight: 700; }
+.legal-sec { scroll-margin-top: var(--space-4); padding-top: var(--space-5); margin-top: var(--space-5); border-top: var(--hairline); }
+.legal-sec:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.legal-sec h2 { font-size: clamp(20px, 3.4vw, 29px); margin: 0 0 var(--space-4); }
+.legal-sec p, .legal-data { line-height: 1.6; margin: 0 0 var(--space-3); }
+.legal-data { padding-left: 1.1em; }
+.legal-updated { font-size: 14px; margin-top: var(--space-6); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: var(--space-4) 0; }
+.legal-table th, .legal-table td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: var(--hairline); vertical-align: top; }
+@media (max-width: 560px) { .legal-table { display: block; overflow-x: auto; } }

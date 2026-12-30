@@ -1,0 +1,103 @@
+/* ZKE Xake Taldea: oinarria
+   Orri guztiek partekatzen dutena: letra-tipoa, tokenak, oinarrizko elementuak, maketazioa,
+   botoiak, datu-zerrendak eta irisgarritasuna.
+
+   Koloreak: klubaren armarriko beltza eta horia, gehi zuria. Ez gehiago, ez tonurik.
+   Horia azalera bat da, edo testua beltzaren gainean; inoiz ez testua zuriaren gainean (1,4:1).
+   Apaingarri bakarra: xake-taularen laukiak (--checker).
+
+   Eten-puntuak (mugikorretik hasita):
+     ≤380px  telefono txikiak
+     ≥720px  bi zutabe
+     ≥900px  mahaigaina
+
+   build.mjs-ek src/css/-eko fitxategiak bakar batean elkartzen ditu (dist/css/styles.css),
+   ordena honetan: oinarria · goiburua · hasiera · lege-oharra · oina. */
+
+/* ---------- Letra-tipoa (norberak ostatatua, SIL Open Font License: ikus fonts/) ---------- */
+@font-face { font-family: "Piazzolla"; src: url("../fonts/piazzolla-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Piazzolla"; src: url("../fonts/piazzolla-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* ---------- Tokenak ---------- */
+:root {
+  --beltza: #161616;
+  --horia: #f2d715;
+  --zuria: #ffffff;
+
+  --letra: "Piazzolla", Georgia, serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-7: 36px;
+  --space-8: 48px;
+  --space-section: clamp(48px, 7vw, 88px);
+
+  --radius: 3px;
+  --rule: 2px solid var(--beltza);
+  --hairline: 1px solid var(--beltza);
+
+  --checker: repeating-conic-gradient(var(--beltza) 0 25%, transparent 0 50%) 0 0 / 24px 24px;
+  --checker-on-light: repeating-conic-gradient(var(--beltza) 0 25%, var(--zuria) 0 50%) 0 0 / 24px 24px;
+}
+
+/* ---------- Oinarrizko elementuak ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--zuria);
+  color: var(--beltza);
+  font-family: var(--letra);
+  font-size: 19px;
+  line-height: 1.5;
+}
+main { flex: 1; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--beltza); }
+a:hover { text-decoration-thickness: 3px; }
+p { margin: 0 0 1em; max-width: 36em; }
+img { max-width: 100%; }
+h1 { font-weight: 900; font-size: clamp(38px, 6.8vw, 87px); line-height: 1; letter-spacing: -0.005em; margin: 0 0 var(--space-5); text-wrap: balance; }
+h2 { font-weight: 800; font-size: clamp(27px, 3.4vw, 38px); line-height: 1; margin: 0; }
+
+/* ---------- Maketazioa ---------- */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-4); }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+section { padding: var(--space-section) 0; }
+
+/* Atalaren goiburua: izenburua ezkerrean, aukerako testua eskuinean */
+.row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-6); }
+.row-head h2 { font-size: clamp(30px, 4.1vw, 52px); }
+
+/* ---------- Botoiak ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.btn { display: inline-block; font-family: var(--letra); font-weight: 700; font-size: 17px; padding: var(--space-3) 20px; border: var(--rule); border-radius: var(--radius); text-decoration: none; color: var(--beltza); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--beltza); color: var(--zuria); }
+.btn.primary { background: var(--beltza); color: var(--zuria); }
+.btn.primary:hover { background: var(--horia); color: var(--beltza); }
+.btn[hidden] { display: none; }
+
+/* ---------- Testu nabarmendua ----------
+   Oraindik existitzen ez den orri baterako esteka izango dena: testua bai, estekarik ez.
+   Beltza horiaren gainean; azalera horian, alderantziz. */
+.nabarmen { font-weight: 700; background: var(--horia); color: var(--beltza); padding: 0 .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- Datuak: etiketa ezkerrean, balioa eskuinean (mugikorrean bata bestearen azpian) ---------- */
+.facts { display: grid; margin: 0; border-top: var(--rule); }
+.facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: var(--space-4); padding: 14px 0; border-bottom: var(--hairline); }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+@media (max-width: 719px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- Irisgarritasuna ---------- */
+.skip { position: absolute; left: var(--space-4); top: -60px; z-index: 10; background: var(--horia); color: var(--beltza); padding: var(--space-2) 14px; font-weight: 700; text-decoration: none; border-radius: var(--radius); }
+.skip:focus { top: var(--space-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--beltza); outline-offset: 3px; }

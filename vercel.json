@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/es/index.html", "destination": "/es/", "permanent": true }
